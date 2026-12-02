@@ -157,7 +157,7 @@ const GUT_DRINKS_WITH_NOTE_ARTICLE: InsightArticle = {
   navLabel: "肠道健康饮品开发",
   lead: "从原料筛选、发酵特征与胃肠耐受评估，到即饮饮料、冲调粉与条袋装的稳定性测试",
   cover: {
-    src: "/products/figma/fiber-plate.jpg",
+    src: "/products/figma/fiber-plate.webp",
     alt: "日常型肠道健康饮品配方样品与天然膳食纤维原料",
     position: "50% 50%",
   },

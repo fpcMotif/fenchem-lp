@@ -48,7 +48,7 @@ import { EASE } from "@/components/prototype/motion-constants";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
-import { LINKEDIN_PATHS, LOGO_PATHS, WECHAT_PATHS, type VectorPath } from "../variant-o/vectors";
+import { LOGO_PATHS } from "../variant-o/vectors";
 import { INTRO_REVEAL_MS, introStyles, useIntro } from "@/components/prototype/shared/intro";
 
 import { useBalancedColumns } from "./balanced-columns";
@@ -1602,24 +1602,6 @@ function ZoomReveal({
   );
 }
 
-function VectorArt({
-  paths,
-  viewBox,
-  sx,
-}: {
-  paths: readonly VectorPath[];
-  viewBox: string;
-  sx: StyleXStyles;
-}) {
-  return (
-    <svg viewBox={viewBox} aria-hidden="true" focusable="false" {...stylex.props(sx)}>
-      {paths.map((path) => (
-        <path key={path.d} d={path.d} fill={path.fill} />
-      ))}
-    </svg>
-  );
-}
-
 function useScrolledPastTop() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -2317,6 +2299,8 @@ function ProductCard({ product, index }: { product: (typeof PRODUCTS)[number]; i
         {imageFailed ? null : (
           <img
             src={product.image}
+            srcSet={product.srcSet}
+            sizes="(min-width: 1024px) 300px, 92vw"
             alt={product.english}
             loading="lazy"
             decoding="async"
@@ -2516,15 +2500,16 @@ function SiteFooter({
     <footer {...stylex.props(styles.footer)}>
       <div {...stylex.props(styles.shell, styles.inset120, styles.footerInner)}>
         <div {...stylex.props(styles.footerTop)}>
-          <img
-            src={IMAGES.footerLogo.src}
-            alt={IMAGES.footerLogo.alt}
+          <svg
+            viewBox="0 0 161 52"
             width={225}
             height={73}
-            loading="lazy"
-            decoding="async"
+            role="img"
+            aria-label={IMAGES.footerLogo.alt}
             {...stylex.props(styles.footerLogo)}
-          />
+          >
+            <use href="/prototype/brand-icons.svg#fenchem-logo" />
+          </svg>
           <nav aria-label="Footer" {...stylex.props(styles.footerColumns)}>
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.heading} {...stylex.props(styles.footerColumn)}>
@@ -2582,10 +2567,24 @@ function SiteFooter({
           }}
         >
           <a href="#top" aria-label="LinkedIn" {...stylex.props(styles.socialLink)}>
-            <VectorArt paths={LINKEDIN_PATHS} viewBox="0 0 20 20" sx={styles.socialIcon} />
+            <svg
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              focusable="false"
+              {...stylex.props(styles.socialIcon)}
+            >
+              <use href="/prototype/brand-icons.svg#icon-linkedin" />
+            </svg>
           </a>
           <a href="#top" aria-label="WeChat" {...stylex.props(styles.socialLink)}>
-            <VectorArt paths={WECHAT_PATHS} viewBox="0 0 20 20" sx={styles.socialIcon} />
+            <svg
+              viewBox="0 0 20 20"
+              aria-hidden="true"
+              focusable="false"
+              {...stylex.props(styles.socialIcon)}
+            >
+              <use href="/prototype/brand-icons.svg#icon-wechat" />
+            </svg>
           </a>
         </FooterLegal>
       </div>

@@ -317,7 +317,9 @@ export function InsightsView({ onNavigateHome }: { onNavigateHome: (target?: str
     <div id="insights-top" lang="zh-CN" {...stylex.props(kitStyles.root)}>
       <ProductsBanner title="行业洞察" label="Industry insights banner">
         <ProductsBannerImage
-          src="/products/figma/oos1-insights-banner.jpg"
+          src="/products/figma/oos1-insights-banner.webp"
+          srcSet="/products/figma/oos1-insights-banner-768.webp 768w, /products/figma/oos1-insights-banner.webp 1440w, /products/figma/oos1-insights-banner-lg.webp 2160w"
+          sizes="100vw"
           alt={INSIGHTS_PAGE.imageAlt}
         />
       </ProductsBanner>
@@ -394,8 +396,11 @@ export function InsightArticleView({
     <figure {...stylex.props(styles.articleFigure, coverEnd && styles.articleFigureEnd)}>
       <img
         src={article.cover.src}
+        srcSet={article.cover.srcSet}
+        sizes={article.cover.sizes}
         alt={article.cover.alt}
         loading="lazy"
+        decoding="async"
         {...stylex.props(styles.articleImage)}
         style={{ objectPosition: article.cover.position }}
       />

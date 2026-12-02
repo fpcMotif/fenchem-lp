@@ -17,7 +17,6 @@ import { CAMPUS_GALLERY } from "../../campus-gallery";
 import { color, font } from "../../tokens.stylex";
 
 const COUNT = CAMPUS_GALLERY.length;
-const BRAND_MARK = "/prototype/official-site/fenchem-logo.png";
 const DESKTOP = breakpoints.xl;
 const SLIDE_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const COUNTER_GRAY = "#6b7280";
@@ -405,7 +404,14 @@ export function CampusCarousel({
                 <span aria-hidden="true" {...stylex.props(styles.head, front && styles.headFront)}>
                   {front ? null : (
                     <>
-                      <img src={BRAND_MARK} alt="" {...stylex.props(styles.avatar)} />
+                      <svg
+                        viewBox="0 0 52 52"
+                        aria-hidden="true"
+                        focusable="false"
+                        {...stylex.props(styles.avatar)}
+                      >
+                        <use href="/prototype/brand-icons.svg#fenchem-emblem" />
+                      </svg>
                       {photo.caption}
                     </>
                   )}

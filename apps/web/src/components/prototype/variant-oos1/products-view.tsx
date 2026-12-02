@@ -358,7 +358,7 @@ const styles = stylex.create({
 });
 
 function CategoryHeroArt({ hero }: { hero: CategoryHero }) {
-  return hero.layers.map(({ src, box, fit, crop }, index) => {
+  return hero.layers.map(({ src, srcSet, box, fit, crop }, index) => {
     const primary = index === 0;
     return (
       <div
@@ -375,6 +375,8 @@ function CategoryHeroArt({ hero }: { hero: CategoryHero }) {
       >
         <img
           src={src}
+          srcSet={srcSet}
+          sizes={srcSet ? "100vw" : undefined}
           alt={primary ? hero.alt : ""}
           fetchPriority={primary ? "high" : "auto"}
           decoding="async"
@@ -417,6 +419,8 @@ function FiberSpotlightPanel({ spotlight }: { spotlight: FiberSpotlight }) {
         >
           <img
             src={spotlight.photo}
+            srcSet={spotlight.photoSrcSet}
+            sizes={spotlight.photoSizes}
             alt={spotlight.photoAlt}
             loading="lazy"
             decoding="async"
@@ -430,13 +434,27 @@ function FiberSpotlightPanel({ spotlight }: { spotlight: FiberSpotlight }) {
   );
 }
 
-function CardImage({ src, alt, eager }: { src: string; alt: string; eager: boolean }) {
+function CardImage({
+  src,
+  srcSet,
+  sizes,
+  alt,
+  eager,
+}: {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+  eager: boolean;
+}) {
   const [failed, setFailed] = useState(false);
   return failed ? (
     <span aria-hidden="true" {...stylex.props(styles.cardImg, styles.cardImgMissing)} />
   ) : (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
@@ -465,10 +483,22 @@ export function ProductsBanner({
   );
 }
 
-export function ProductsBannerImage({ src, alt }: { src: string; alt: string }) {
+export function ProductsBannerImage({
+  src,
+  srcSet,
+  sizes,
+  alt,
+}: {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+}) {
   return (
     <img
       src={src}
+      srcSet={srcSet}
+      sizes={sizes}
       alt={alt}
       fetchPriority="high"
       decoding="async"
@@ -568,7 +598,7 @@ export function ProductsView({
             <img
               src={FEATURED_PRODUCT.bannerImage}
               srcSet={FEATURED_PRODUCT.bannerSrcSet}
-              sizes="(min-width: 768px) clamp(1200px, 124vw, 1920px), 960px"
+              sizes="100vw"
               alt="Panorama of Fenchem products and applications in their natural form"
               fetchPriority="high"
               decoding="async"
@@ -621,6 +651,8 @@ export function ProductsView({
               </div>
               <CardImage
                 src={FEATURED_PRODUCT.mosaicImage}
+                srcSet={FEATURED_PRODUCT.mosaicSrcSet}
+                sizes="(min-width: 1280px) 654px, (min-width: 1024px) 52vw, 100vw"
                 alt={FEATURED_PRODUCT.mosaicAlt}
                 eager
               />

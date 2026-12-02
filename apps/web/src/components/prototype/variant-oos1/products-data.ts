@@ -26,6 +26,7 @@ export interface FeaturedProduct {
   tagline: string;
   items: FeaturedItem[];
   mosaicImage: string;
+  mosaicSrcSet?: string;
   mosaicAlt: string;
   bannerImage: string;
   bannerSrcSet: string;
@@ -40,6 +41,7 @@ export interface FrameBox {
 
 export interface HeroLayer {
   src: string;
+  srcSet?: string;
   box: FrameBox;
   fit: "cover" | "fill";
   crop?: { x: number; width: number };
@@ -52,6 +54,8 @@ export interface CategoryHero {
 
 export interface FiberSpotlight {
   photo: string;
+  photoSrcSet?: string;
+  photoSizes?: string;
   photoAlt: string;
   backdrop: string;
   headlineX: number;
@@ -165,11 +169,13 @@ export const FEATURED_PRODUCT: FeaturedProduct = {
   brand: "OLVE'Care™ Shea",
   tagline: "天然全形态乳木果油脂，适配任何配方剂型",
   items: FEATURED_ITEMS,
-  mosaicImage: "/products/figma/oos1-shea-mosaic.jpg",
+  mosaicImage: "/products/figma/oos1-shea-mosaic.webp",
+  mosaicSrcSet:
+    "/products/figma/oos1-shea-mosaic.webp 654w, /products/figma/oos1-shea-mosaic-lg.webp 1266w",
   mosaicAlt:
     "Six painted oil ingredients: shea textures, shea blossom, açaí, avocado and Brazil nut",
-  bannerImage: "/products/banner-1920.webp",
-  bannerSrcSet: [1280, 1920, 2880, 4096]
+  bannerImage: "/products/banner-1440.webp",
+  bannerSrcSet: [1280, 1440, 1920, 2880, 4096]
     .map((width) => `/products/banner-${width}.webp ${width}w`)
     .join(", "),
 };
@@ -181,7 +187,9 @@ export const CATEGORY_HEROES: Partial<Record<string, CategoryHero>> = {
     alt: "A young athlete stretching forward on a track, wearing earbuds",
     layers: [
       {
-        src: "/products/figma/oos1-hero-nutrition.jpg",
+        src: "/products/figma/oos1-hero-nutrition.webp",
+        srcSet:
+          "/products/figma/oos1-hero-nutrition-768.webp 768w, /products/figma/oos1-hero-nutrition.webp 1440w",
         box: { x: 0, y: 0, width: 1440, height: 446 },
         fit: "cover",
       },
@@ -191,7 +199,9 @@ export const CATEGORY_HEROES: Partial<Record<string, CategoryHero>> = {
     alt: "A woman smiling as she eats a home-cooked meal at a wooden table",
     layers: [
       {
-        src: "/products/figma/oos1-hero-functional-food.jpg",
+        src: "/products/figma/oos1-hero-functional-food.webp",
+        srcSet:
+          "/products/figma/oos1-hero-functional-food-768.webp 768w, /products/figma/oos1-hero-functional-food.webp 1440w",
         box: { x: 0, y: -1, width: 1440, height: 447 },
         fit: "cover",
       },
@@ -201,7 +211,9 @@ export const CATEGORY_HEROES: Partial<Record<string, CategoryHero>> = {
     alt: "A woman on an orange sofa smiling down at a corgi lying on the carpet",
     layers: [
       {
-        src: "/products/figma/oos1-hero-pet.jpg",
+        src: "/products/figma/oos1-hero-pet.webp",
+        srcSet:
+          "/products/figma/oos1-hero-pet-768.webp 768w, /products/figma/oos1-hero-pet.webp 1440w, /products/figma/oos1-hero-pet-lg.webp 2160w",
         box: { x: -46, y: -129, width: 1531, height: 656 },
         fit: "cover",
       },
@@ -221,7 +233,10 @@ export const SPOTLIGHT_HEADLINE = {
 
 export const FIBER_SPOTLIGHTS: Partial<Record<string, FiberSpotlight>> = {
   "human-nutrition": {
-    photo: "/products/figma/oos1-spotlight-nutrition.png",
+    photo: "/products/figma/oos1-spotlight-nutrition.webp",
+    photoSrcSet:
+      "/products/figma/oos1-spotlight-nutrition-420.webp 420w, /products/figma/oos1-spotlight-nutrition.webp 802w",
+    photoSizes: "(min-width: 1280px) 401px, 34vw",
     photoAlt: "A young woman in sportswear drinking from a supplement bottle",
     backdrop: "#c3e0ff",
     headlineX: 91,
@@ -229,7 +244,7 @@ export const FIBER_SPOTLIGHTS: Partial<Record<string, FiberSpotlight>> = {
     crop: { x: 0, y: 0, width: 100, height: 100 },
   },
   "functional-food": {
-    photo: "/products/figma/oos1-spotlight-food.png",
+    photo: "/products/figma/oos1-spotlight-food.webp",
     photoAlt: "A smiling young man drinking from a fibre drink bottle",
     backdrop: "#ffa362",
     headlineX: 67,

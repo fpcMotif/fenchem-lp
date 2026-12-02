@@ -195,7 +195,9 @@ function FiberSpotlight() {
           <p {...stylex.props(styles.slogan)}>源自纤维，不止纤维</p>
         </div>
         <img
-          src="/products/figma/fiber-plate.jpg"
+          src="/products/figma/fiber-plate.webp"
+          srcSet="/products/figma/fiber-plate.webp 470w, /products/figma/fiber-plate-lg.webp 750w"
+          sizes="(min-width: 1024px) 52vw, 100vw"
           alt="A plate of fibre-rich foods: greens, berries, legumes, grains and nuts"
           loading="lazy"
           decoding="async"
