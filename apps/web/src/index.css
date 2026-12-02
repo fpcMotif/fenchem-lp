@@ -124,37 +124,9 @@
   --color-chem: oklch(0.631 0.146 250.852); /* #3A8DDE 化工 */
   --color-nutrition: oklch(0.957 0.141 104.856); /* #FFF67F 营养 */
   --color-cosmetics-200: oklch(0.9 0.06 317.586);
-
-  /* English-site typography */
-  --font-display: "Newsreader", "Georgia", "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif;
-  --font-tech: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-
-  --shadow-ambient: 0 24px 48px -12px oklch(0.288 0.04 160.598 / 0.08);
-  --shadow-lift: 0 12px 32px -8px oklch(0.288 0.04 160.598 / 0.06);
-
-  --animate-marquee: marquee 32s linear infinite;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
 }
 
 html {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-size-adjust: 100%;
   background-color: var(--color-paper, #ffffff);
 }
 
@@ -163,17 +135,6 @@ input,
 select,
 textarea {
   font-family: inherit;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 /* @stylexswc/unplugin splices the compiled atomic StyleX CSS here (useCssPlaceholder). */

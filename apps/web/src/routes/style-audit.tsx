@@ -34,7 +34,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowRight, ChevronRight, Download, Mail, Plus, Trash2 } from "lucide-react";
 import * as React from "react";
 
+import { getRouteCssHref } from "@/lib/stylex-css-manifest";
+
 export const Route = createFileRoute("/style-audit")({
+  head: () => {
+    const href = getRouteCssHref("/style-audit");
+    return href ? { links: [{ rel: "stylesheet", href }] } : {};
+  },
   component: StyleAuditComponent,
 });
 

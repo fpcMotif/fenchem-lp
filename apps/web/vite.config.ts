@@ -6,6 +6,8 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { stylexSplitPlugin } from "./stylex-split-plugin";
+
 export default defineConfig({
   server: {
     port: process.env.PORT ? parseInt(process.env.PORT, 10) : 3001,
@@ -41,5 +43,6 @@ export default defineConfig({
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart(),
     viteReact(),
+    stylexSplitPlugin(),
   ],
 });
