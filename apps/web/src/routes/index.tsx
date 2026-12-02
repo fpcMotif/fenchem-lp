@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { Suspense } from "react";
 
 import { PrototypeSwitcher } from "@/components/prototype/prototype-switcher";
@@ -33,6 +33,9 @@ export const Route = createFileRoute("/")({
           ? search.compare
           : undefined,
     };
+  },
+  search: {
+    middlewares: [stripSearchParams({ variant: DEFAULT_VARIANT })],
   },
   component: HomeComponent,
 });
