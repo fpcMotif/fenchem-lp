@@ -18,7 +18,7 @@ export type InsightArticle = {
   title: string;
   navLabel: string | null;
   lead: string | null;
-  cover?: { src: string; alt: string; position: string };
+  cover?: { src: string; srcSet?: string; sizes?: string; alt: string; position: string };
   thesis: { label: string; statement: string } | null;
   intro: readonly string[];
   sections: readonly InsightSection[];
@@ -36,7 +36,9 @@ const GLP1_ARTICLE: InsightArticle = {
   navLabel: "GLP-1与膳食纤维",
   lead: "从饱腹管理到肠道健康支持，重新理解膳食纤维在营养中的价值",
   cover: {
-    src: "/products/figma/fiber-plate.jpg",
+    src: "/products/figma/fiber-plate.webp",
+    srcSet: "/products/figma/fiber-plate.webp 470w, /products/figma/fiber-plate-lg.webp 750w",
+    sizes: "(min-width: 1280px) 470px, 100vw",
     alt: "盛有蔬果、豆类、全谷物与坚果的均衡膳食餐盘",
     position: "50% 50%",
   },

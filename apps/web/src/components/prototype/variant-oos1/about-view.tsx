@@ -652,6 +652,8 @@ function CsrSection() {
     >
       <img
         src={ABOUT_CSR.forestImage}
+        srcSet="/prototype/about/csr-forest-768.webp 768w, /prototype/about/csr-forest.webp 1440w, /prototype/about/csr-forest-lg.webp 2000w"
+        sizes="100vw"
         alt={ABOUT_CSR.forestImageAlt}
         loading="lazy"
         decoding="async"
@@ -706,6 +708,10 @@ function Profile() {
         <Reveal as="figure" step={1} sx={styles.profilePhoto}>
           <img
             src={ABOUT_HERO.lobbyImage}
+            srcSet="/prototype/about/about-lobby-460.webp 460w, /prototype/about/about-lobby-920.webp 920w, /prototype/about/about-lobby.webp 1400w"
+            sizes="(min-width: 1024px) 460px, 100vw"
+            width={1400}
+            height={933}
             alt="Fenchem headquarters lobby with a curved ceiling and marble floor"
             loading="lazy"
             decoding="async"
@@ -729,7 +735,7 @@ export function AboutView({
       <section aria-labelledby="about-banner-title" {...stylex.props(styles.hero)}>
         <img
           src={ABOUT_BANNER.image}
-          srcSet={`/prototype/about/about-hero-campus-1200.webp 1200w, ${ABOUT_BANNER.image} 2400w`}
+          srcSet={`/prototype/about/about-hero-campus-1200.webp 1200w, /prototype/about/about-hero-campus-1440.webp 1440w, ${ABOUT_BANNER.image} 2400w`}
           sizes="100vw"
           alt={ABOUT_BANNER.alt}
           fetchPriority="high"

@@ -1,7 +1,10 @@
 export const CONTACT_BANNER = {
   title: "联系我们",
   lead: "申请试样、咨询配方或探讨定制研发，泛成技术团队随时恭候您的联络。",
-  image: "/prototype/about/campus-reception-lg.webp",
+  image: "/prototype/about/campus-reception-1440.webp",
+  imageSrcSet:
+    "/prototype/about/campus-reception.webp 900w, /prototype/about/campus-reception-1440.webp 1440w, /prototype/about/campus-reception-lg.webp 2000w",
+  imageSizes: "100vw",
   imageAlt: "泛成总部接待大厅与全球客户服务中心",
 } as const;
 

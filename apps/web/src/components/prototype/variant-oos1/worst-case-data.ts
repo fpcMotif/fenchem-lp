@@ -1445,6 +1445,7 @@ const resizeHome = ({ home, strengths }: Counts) => {
       description: "面向耐力与力量训练的营养方案",
       tags: ["蛋白质", "电解质"],
       image: content.PRODUCTS[0].image,
+      srcSet: content.PRODUCTS[0].srcSet,
     },
     {
       title: "植物基食品",
@@ -1452,6 +1453,7 @@ const resizeHome = ({ home, strengths }: Counts) => {
       description: "植物蛋白与清洁标签配料",
       tags: ["植物蛋白", "天然色素"],
       image: content.PRODUCTS[1].image,
+      srcSet: content.PRODUCTS[1].srcSet,
     },
   ];
   setList(

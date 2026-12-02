@@ -336,6 +336,8 @@ export function SubPageBanner({
   tagline,
   lead,
   image,
+  imageSrcSet,
+  imageSizes,
   imageAlt,
   imagePosition = "center 58%",
   titleId,
@@ -347,6 +349,8 @@ export function SubPageBanner({
   tagline?: string;
   lead: string;
   image: string;
+  imageSrcSet?: string;
+  imageSizes?: string;
   imageAlt: string;
   imagePosition?: string;
   titleId: string;
@@ -359,6 +363,8 @@ export function SubPageBanner({
     <section aria-labelledby={titleId} {...stylex.props(styles.banner)}>
       <img
         src={image}
+        srcSet={imageSrcSet}
+        sizes={imageSizes}
         alt={imageAlt}
         fetchPriority="high"
         decoding="async"

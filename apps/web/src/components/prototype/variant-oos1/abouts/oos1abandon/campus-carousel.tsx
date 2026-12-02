@@ -17,7 +17,6 @@ import { CAMPUS_GALLERY } from "../../campus-gallery";
 import { color, font } from "../../tokens.stylex";
 
 const COUNT = CAMPUS_GALLERY.length;
-const BRAND_MARK = "/prototype/official-site/fenchem-logo.png";
 const DESKTOP = breakpoints.xl;
 const SLIDE_EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const SLIDE_MS = 700;
@@ -400,6 +399,8 @@ export function CampusCarousel({
               >
                 <img
                   src={photo.image}
+                  srcSet={photo.srcSet || undefined}
+                  sizes="(min-width: 1280px) 600px, (min-width: 768px) min(520px, 62vw), calc(100vw - 112px)"
                   alt={photo.alt}
                   loading={approached && Math.abs(offset) <= EAGER_RANGE ? "eager" : "lazy"}
                   decoding="async"
@@ -407,7 +408,14 @@ export function CampusCarousel({
                   {...stylex.props(styles.photo, dynamic.focus(photo.focus))}
                 />
                 <span aria-hidden="true" {...stylex.props(styles.head)}>
-                  <img src={BRAND_MARK} alt="" {...stylex.props(styles.avatar)} />
+                  <svg
+                    viewBox="0 0 52 52"
+                    aria-hidden="true"
+                    focusable="false"
+                    {...stylex.props(styles.avatar)}
+                  >
+                    <use href="/prototype/brand-icons.svg#fenchem-emblem" />
+                  </svg>
                   {photo.caption}
                 </span>
               </button>

@@ -1310,6 +1310,8 @@ export function ContactView({ onNavigateHome }: { onNavigateHome: (target?: stri
         titleId="contact-banner-title"
         lead={CONTACT_BANNER.lead}
         image={CONTACT_BANNER.image}
+        imageSrcSet={CONTACT_BANNER.imageSrcSet}
+        imageSizes={CONTACT_BANNER.imageSizes}
         imageAlt={CONTACT_BANNER.imageAlt}
       />
       <SubPageNav

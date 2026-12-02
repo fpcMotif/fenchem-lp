@@ -574,7 +574,7 @@ export function SweepingOffices({
   };
   rowRef: Ref<HTMLDivElement>;
   rowInView: boolean;
-  IMAGES: { officeMap: { src: string; alt: string } };
+  IMAGES: { officeMap: { src: string; srcSet?: string; alt: string } };
   OFFICE_MAP_PINS: readonly { left: number; top: number }[];
   MAP_SWEEP_MS: number;
   MAP_PIN_STAGGER_MS: number;
@@ -596,6 +596,8 @@ export function SweepingOffices({
           >
             <img
               src={IMAGES.officeMap.src}
+              srcSet={IMAGES.officeMap.srcSet}
+              sizes="(min-width: 1024px) 611px, 92vw"
               alt={IMAGES.officeMap.alt}
               width={611}
               height={321}

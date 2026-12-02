@@ -43,6 +43,7 @@ const fromCampus = (photo: (typeof ABOUT_CAMPUS.photos)[number]): CampusPhoto =>
     srcSet:
       small && large
         ? widthSet([
+            [photo.src.replace(/\.webp$/, "-600.webp"), 600],
             [photo.src, small],
             [photo.large, large],
           ])
@@ -66,7 +67,11 @@ export const CAMPUS_GALLERY: readonly CampusPhoto[] = [
   {
     id: "lobby",
     image: ABOUT_HERO.lobbyImage,
-    srcSet: "",
+    srcSet: widthSet([
+      ["/prototype/about/about-lobby-600.webp", 600],
+      ["/prototype/about/about-lobby-920.webp", 920],
+      [ABOUT_HERO.lobbyImage, 1400],
+    ]),
     alt: LOBBY_ALT,
     caption: ABOUT_HERO.lobbyCaption,
     english: ABOUT_HERO.lobbyEnglish,
@@ -78,7 +83,9 @@ export const CAMPUS_GALLERY: readonly CampusPhoto[] = [
     id: "walkway",
     image: ABOUT_BANNER.image,
     srcSet: widthSet([
+      ["/prototype/about/about-hero-campus-600.webp", 600],
       ["/prototype/about/about-hero-campus-1200.webp", 1200],
+      ["/prototype/about/about-hero-campus-1440.webp", 1440],
       [ABOUT_BANNER.image, 2400],
     ]),
     alt: ABOUT_BANNER.alt,
@@ -91,6 +98,7 @@ export const CAMPUS_GALLERY: readonly CampusPhoto[] = [
     id: "lake",
     image: ABOUT_CSR.image,
     srcSet: widthSet([
+      ["/prototype/about/csr-campus-lake-600.webp", 600],
       ["/prototype/about/csr-campus-lake-1200.webp", 1200],
       [ABOUT_CSR.image, 2400],
     ]),
@@ -104,7 +112,9 @@ export const CAMPUS_GALLERY: readonly CampusPhoto[] = [
     id: "building",
     image: "/prototype/official-site/campus.webp",
     srcSet: widthSet([
+      ["/prototype/official-site/campus-600.webp", 600],
       ["/prototype/official-site/campus-1200.webp", 1200],
+      ["/prototype/official-site/campus-1440.webp", 1440],
       ["/prototype/official-site/campus.webp", 2674],
     ]),
     alt: "Waterside exterior of the Fenchem R&D and office building",

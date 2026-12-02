@@ -11,7 +11,7 @@ export const Route = createFileRoute("/worst/insights-article")({
   component: InsightsArticleBreakPage,
 });
 
-const COVER_IMAGE = "/products/figma/fiber-plate.jpg";
+const COVER_IMAGE = "/products/figma/fiber-plate.webp";
 const BROKEN_IMAGE = "/products/figma/does-not-exist-404.jpg";
 const UNBREAKABLE_TOKEN =
   "Lacticaseibacillus_rhamnosus_GG_ATCC_53103_Bifidobacterium_animalis_subsp_lactis_HN019_https://example.com/technical-library/probiotics/stability_testing_protocol_for_solid_beverages_and_stick_packs_2026_edition_rev04_final.pdf";
