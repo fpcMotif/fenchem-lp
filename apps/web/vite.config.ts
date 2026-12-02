@@ -17,6 +17,28 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  build: {
+    modulePreload: {
+      polyfill: false,
+    },
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          minSize: 16000,
+          groups: [
+            {
+              name: "vendor-react",
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+            },
+            {
+              name: "vendor-motion",
+              test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   plugins: [
     stylexRs({
       // Build: splice the atomic CSS into src/index.css at the `@stylex;` marker

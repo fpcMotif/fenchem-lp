@@ -1,15 +1,6 @@
-import * as z from "zod/mini";
-
 import catalogCategoryRows from "./data/catalog-categories.json";
 import catalogGroupRows from "./data/catalog-groups.json";
-import {
-  catalogCategoryRowSchema,
-  catalogGroupRowSchema,
-  solutionAreaRowSchema,
-  solutionRowSchema,
-  type CatalogItem,
-  type SolutionAreaId,
-} from "./data/schemas";
+import type { CatalogItem, SolutionAreaId } from "./data/schemas";
 import solutionAreaRows from "./data/solution-areas.json";
 import solutionRows from "./data/solutions.json";
 
@@ -249,25 +240,15 @@ export const FIBER_SPOTLIGHTS: Partial<Record<string, FiberSpotlight>> = {
 
 export const SPOTLIGHT_HIDDEN_CATEGORIES = new Set(["pet-health"]);
 
-const parseRows = <T extends z.ZodMiniType>(name: string, schema: T, rows: unknown): z.infer<T>[] =>
-  z.array(schema).parse(rows, { error: () => `Invalid ${name}` });
+type SolutionAreaRow = SolutionArea & { categoryId: string };
+type SolutionRow = SolutionItem & { categoryId: string };
+type CatalogCategoryRow = Omit<CategoryCatalog, "groups"> & { categoryId: string };
+type CatalogGroupRow = CatalogGroup & { categoryId: string };
 
-const SOLUTION_AREA_ROWS = parseRows(
-  "solution-areas.json",
-  solutionAreaRowSchema,
-  solutionAreaRows,
-);
-const SOLUTION_ROWS = parseRows("solutions.json", solutionRowSchema, solutionRows);
-const CATALOG_CATEGORY_ROWS = parseRows(
-  "catalog-categories.json",
-  catalogCategoryRowSchema,
-  catalogCategoryRows,
-);
-const CATALOG_GROUP_ROWS = parseRows(
-  "catalog-groups.json",
-  catalogGroupRowSchema,
-  catalogGroupRows,
-);
+const SOLUTION_AREA_ROWS = solutionAreaRows as SolutionAreaRow[];
+const SOLUTION_ROWS = solutionRows as SolutionRow[];
+const CATALOG_CATEGORY_ROWS = catalogCategoryRows as CatalogCategoryRow[];
+const CATALOG_GROUP_ROWS = catalogGroupRows as CatalogGroupRow[];
 
 const withoutCategory = <T extends { categoryId: string }>({
   categoryId: _categoryId,

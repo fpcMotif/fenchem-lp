@@ -1,6 +1,5 @@
 import { CurrentYear } from "./shared/current-year";
 import { SpecificationMobileMenu } from "./shared/navigation-and-headline";
-import { LayoutGroup } from "motion/react";
 
 /*
  * PROTOTYPE — Variant S: "Strontium · periodic index".
@@ -20,13 +19,12 @@ import { LayoutGroup } from "motion/react";
  * contact plate all obey. Type: display serif (italic once), a neutral grotesk,
  * and black tabular mono for every value. One green (950). Square corners.
  */
-import { useEffect, useId, useState } from "react";
-import { LazyMotion, domMax, m, useScroll } from "motion/react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, ArrowUp, Menu, X } from "lucide-react";
 import * as stylex from "@stylexjs/stylex";
+import type { StyleXStyles } from "@stylexjs/stylex";
 import { breakpoints, colors, typography } from "@fenchem-lp/ui/tokens.stylex";
 import { STAGGER } from "@/components/prototype/motion-constants";
-import { Reveal } from "@/components/prototype/motion";
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 import {
   certifications,
@@ -168,8 +166,29 @@ const SANS = typography.display;
 
 const MD_ONLY = "@media (min-width: 768px) and (max-width: 1023.98px)";
 const SM_TO_LG = "@media (min-width: 640px) and (max-width: 1023.98px)";
+const REDUCED_MOTION = "@media (prefers-reduced-motion: reduce)";
 
 const styles = stylex.create({
+  revealHidden: {
+    opacity: {
+      default: 0,
+      [REDUCED_MOTION]: 1,
+    },
+    transform: {
+      default: "translateY(32px)",
+      [REDUCED_MOTION]: "none",
+    },
+    transitionProperty: "opacity, transform",
+    transitionDuration: {
+      default: "0.8s",
+      [REDUCED_MOTION]: "0s",
+    },
+    transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+  },
+  revealVisible: {
+    opacity: 1,
+    transform: "none",
+  },
   nativeTable: { display: "block", width: "100%", borderCollapse: "collapse", borderSpacing: 0 },
   nativeList: { listStyleType: "none", padding: 0, margin: 0 },
   nativeCell: { fontWeight: "inherit", textAlign: "inherit", padding: 0 },
@@ -1195,11 +1214,83 @@ const styles = stylex.create({
 
 /* ─────────────────────────────── Nav ─────────────────────────────── */
 
+function Reveal({
+  children,
+  sx,
+  style,
+  delay = 0,
+  margin = "-80px",
+}: {
+  children: ReactNode;
+  sx?: StyleXStyles;
+  style?: StyleXStyles;
+  delay?: number;
+  margin?: `${number}px` | `${number}%`;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (reduce || visible) return;
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: margin },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [margin, reduce, visible]);
+
+  const shown = reduce || visible;
+  const styleProps = stylex.props(styles.revealHidden, shown && styles.revealVisible, sx, style);
+  return (
+    <div
+      ref={ref}
+      {...styleProps}
+      style={
+        delay > 0 && !reduce
+          ? { ...styleProps.style, transitionDelay: `${delay}s` }
+          : styleProps.style
+      }
+    >
+      {children}
+    </div>
+  );
+}
+
 function NavBar() {
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll();
+  const progressRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
+
+  useEffect(() => {
+    if (reduce) return;
+    const bar = progressRef.current;
+    if (!bar) return;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [reduce]);
 
   useEffect(() => {
     if (!open) return;
@@ -1255,7 +1346,12 @@ function NavBar() {
         setOpen={setOpen}
       />
       {reduce ? null : (
-        <m.div aria-hidden style={{ scaleX: scrollYProgress }} {...stylex.props(styles.progress)} />
+        <div
+          ref={progressRef}
+          aria-hidden
+          style={{ transform: "scaleX(0)" }}
+          {...stylex.props(styles.progress)}
+        />
       )}
     </header>
   );
@@ -1872,24 +1968,20 @@ function SmoothScroll() {
 
 export function VariantS() {
   return (
-    <LazyMotion features={domMax} strict>
-      <LayoutGroup>
-        <div {...stylex.props(styles.root)}>
-          <SmoothScroll />
-          <a href="#main-content" {...stylex.props(styles.skipLink)}>
-            Skip to content
-          </a>
-          <NavBar />
-          <main id="main-content" tabIndex={-1} {...stylex.props(styles.mainTarget)}>
-            <HeroSection />
-            <IndexSection />
-            <CertificateSection />
-            <BasesSection />
-            <FinaleSection />
-          </main>
-          <FooterSection />
-        </div>
-      </LayoutGroup>
-    </LazyMotion>
+    <div {...stylex.props(styles.root)}>
+      <SmoothScroll />
+      <a href="#main-content" {...stylex.props(styles.skipLink)}>
+        Skip to content
+      </a>
+      <NavBar />
+      <main id="main-content" tabIndex={-1} {...stylex.props(styles.mainTarget)}>
+        <HeroSection />
+        <IndexSection />
+        <CertificateSection />
+        <BasesSection />
+        <FinaleSection />
+      </main>
+      <FooterSection />
+    </div>
   );
 }
