@@ -1,5 +1,4 @@
 import * as stylex from "@stylexjs/stylex";
-import { Toaster } from "@fenchem-lp/ui/components/sonner";
 import {
   HeadContent,
   Outlet,
@@ -92,7 +91,6 @@ function RootDocument() {
             <Outlet />
           </div>
         )}
-        <Toaster richColors />
         {pathname === "/" || TanStackRouterDevtools === null ? null : (
           <Suspense fallback={null}>
             <TanStackRouterDevtools position="bottom-left" />

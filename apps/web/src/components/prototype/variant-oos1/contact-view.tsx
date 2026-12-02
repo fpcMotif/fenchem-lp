@@ -2,8 +2,20 @@ import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ArrowRight, Check, CheckCircle2, Copy, Download, MapPin, Plus } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type SubmitEvent,
+} from "react";
 import { toast } from "sonner";
+
+const LazyToaster = lazy(() =>
+  import("@fenchem-lp/ui/components/sonner").then((module) => ({ default: module.Toaster })),
+);
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
@@ -1312,6 +1324,9 @@ export function ContactView({ onNavigateHome }: { onNavigateHome: (target?: stri
       <Flow>
         <ContactCta actions={[{ label: "在线咨询", href: "#contact" }]} />
       </Flow>
+      <Suspense fallback={null}>
+        <LazyToaster richColors />
+      </Suspense>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 import type { ComponentType } from "react";
 import { describe, expect, it } from "vitest";
 
-import { DEFAULT_VARIANT, VARIANTS } from "./variants";
+import { DEFAULT_VARIANT, VARIANT_KEYS, VARIANTS } from "./variants";
+import { VARIANT_KEY_SET } from "./variant-keys";
 
 const aboutViews = import.meta.glob<Record<string, ComponentType | undefined>>(
   "./variant-oos1/abouts/*/about-view.tsx",
@@ -26,6 +27,7 @@ describe("variant registry", () => {
     for (const { key, twinOf } of VARIANTS) {
       if (twinOf) expect(keys, `${key} twins ${twinOf}`).toContain(twinOf);
     }
+    expect([...VARIANT_KEY_SET].sort()).toEqual([...VARIANT_KEYS].sort());
   });
 
   it("registers every about folder, each exporting About<KEY>", () => {

@@ -18,6 +18,7 @@ const WORD_CAP_ABOVE_EDGE = 0.581;
 export type ContactCtaAction = {
   label: string;
   tone?: "primary" | "secondary";
+  onPrefetch?: () => void;
 } & ({ href: string; onClick?: never } | { onClick: () => void; href?: never });
 
 export type ContactCtaActions =
@@ -161,7 +162,14 @@ export function ContactCta({
                 action.tone === "secondary" ? styles.secondary : styles.primary,
               );
               return action.href === undefined ? (
-                <button key={action.label} type="button" onClick={action.onClick} {...sx}>
+                <button
+                  key={action.label}
+                  type="button"
+                  onClick={action.onClick}
+                  onPointerEnter={action.onPrefetch}
+                  onFocus={action.onPrefetch}
+                  {...sx}
+                >
                   {action.label}
                 </button>
               ) : (

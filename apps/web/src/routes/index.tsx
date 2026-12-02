@@ -1,13 +1,22 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { Suspense, lazy } from "react";
 
 import {
   DEFAULT_VARIANT,
-  VARIANT_KEYS,
-  VARIANTS,
+  isVariantKey,
   type VariantKey,
-} from "@/components/prototype/variants";
+} from "@/components/prototype/variant-keys";
 import { getVariantCssHref } from "@/lib/stylex-css-manifest";
+
+const VariantS = lazy(() =>
+  import("@/components/prototype/variant-s").then((m) => ({ default: m.VariantS })),
+);
+
+const VariantRegistry = lazy(() =>
+  import("@/components/prototype/variant-registry").then((m) => ({
+    default: m.VariantRegistry,
+  })),
+);
 
 const PrototypeSwitcher = import.meta.env.DEV
   ? lazy(() =>
@@ -32,7 +41,7 @@ export const Route = createFileRoute("/")({
   ): { variant: VariantKey; page?: string; compare?: "baseline" | "catalog" | "solutions" } => {
     const v = search.variant;
     return {
-      variant: VARIANT_KEYS.includes(v as VariantKey) ? (v as VariantKey) : DEFAULT_VARIANT,
+      variant: isVariantKey(v) ? v : DEFAULT_VARIANT,
       page: search.page,
       compare:
         search.compare === "baseline" ||
@@ -55,10 +64,11 @@ export const Route = createFileRoute("/")({
 
 function HomeComponent() {
   const { variant, compare } = Route.useSearch();
-  const Active = VARIANTS.find((v) => v.key === variant)?.Component;
   return (
     <>
-      <Suspense fallback={null}>{Active ? <Active /> : null}</Suspense>
+      <Suspense fallback={null}>
+        {variant === DEFAULT_VARIANT ? <VariantS /> : <VariantRegistry variant={variant} />}
+      </Suspense>
       {PrototypeSwitcher ? (
         <Suspense fallback={null}>
           <PrototypeSwitcher current={variant} compare={compare} />

@@ -93,14 +93,13 @@ const NewsView = lazy(() => loadNewsView().then((m) => ({ default: m.NewsView })
 const ContactView = lazy(() => loadContactView().then((m) => ({ default: m.ContactView })));
 const SplitDialog = lazy(() => loadSplitDialog().then((m) => ({ default: m.SplitDialog })));
 
-function prefetchOffscreenViews() {
-  void loadAboutView();
-  void loadProductsView();
-  void loadInsightsView();
-  void loadNewsView();
-  void loadContactView();
-  void loadSplitDialog();
-}
+const VIEW_LOADERS: Partial<Record<View, () => Promise<unknown>>> = {
+  about: loadAboutView,
+  products: loadProductsView,
+  insights: loadInsightsView,
+  news: loadNewsView,
+  contact: loadContactView,
+};
 
 const DISPLAY_FONT =
   '"Inter Tight", "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
@@ -1679,13 +1678,27 @@ function SiteHeader({
   currentView,
   onNavigate,
   onOpenContactDialog,
+  onPrefetchView,
+  onPrefetchContactDialog,
 }: {
   currentView?: View;
   onNavigate?: (view: View, targetId?: string, category?: string) => void;
   onOpenContactDialog?: () => void;
+  onPrefetchView?: (view: View) => void;
+  onPrefetchContactDialog?: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const prefetchHref = (href: string) => {
+    if (href === "#about") onPrefetchView?.("about");
+    else if (href === "#products") onPrefetchView?.("products");
+    else if (href === "#insights") onPrefetchView?.("insights");
+    else if (href === "#news") onPrefetchView?.("news");
+    else if (href === "#contact") {
+      if (onOpenContactDialog) onPrefetchContactDialog?.();
+      else onPrefetchView?.("contact");
+    }
+  };
   const openCategory = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     if (!onNavigate) return;
     event.preventDefault();
@@ -1807,6 +1820,8 @@ function SiteHeader({
                 href={item.href}
                 aria-current={isActive(item.href) ? "location" : undefined}
                 onClick={(event) => handleItemClick(event, item.href)}
+                onPointerEnter={() => prefetchHref(item.href)}
+                onFocus={() => prefetchHref(item.href)}
                 {...stylex.props(styles.navLink, isActive(item.href) && styles.navLinkActive)}
               >
                 {item.label}
@@ -1842,6 +1857,8 @@ function SiteHeader({
                             <a
                               href="#products"
                               onClick={(event) => openCategory(event, entry.id)}
+                              onPointerEnter={() => onPrefetchView?.("products")}
+                              onFocus={() => onPrefetchView?.("products")}
                               {...stylex.props(styles.navDropdownLink)}
                             >
                               {entry.label}
@@ -1888,6 +1905,8 @@ function SiteHeader({
                     href={item.href}
                     aria-current={isActive(item.href) ? "location" : undefined}
                     onClick={(event) => handleItemClick(event, item.href)}
+                    onPointerEnter={() => prefetchHref(item.href)}
+                    onFocus={() => prefetchHref(item.href)}
                     {...stylex.props(styles.menuLink, isActive(item.href) && styles.menuLinkActive)}
                   >
                     {item.label}
@@ -1899,6 +1918,8 @@ function SiteHeader({
                           <a
                             href="#products"
                             onClick={(event) => openCategory(event, entry.id)}
+                            onPointerEnter={() => onPrefetchView?.("products")}
+                            onFocus={() => onPrefetchView?.("products")}
                             {...stylex.props(styles.menuLink, styles.menuSubLink)}
                           >
                             {entry.label}
@@ -2018,7 +2039,13 @@ function InkPhrase({
   );
 }
 
-function About({ onOpenAboutPage }: { onOpenAboutPage?: () => void }) {
+function About({
+  onOpenAboutPage,
+  onPrefetchAboutPage,
+}: {
+  onOpenAboutPage?: () => void;
+  onPrefetchAboutPage?: () => void;
+}) {
   const textRef = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: textRef, offset: ["start 0.85", "end 0.45"] });
   const sectionRef = useRef<HTMLElement>(null);
@@ -2046,6 +2073,8 @@ function About({ onOpenAboutPage }: { onOpenAboutPage?: () => void }) {
             <button
               type="button"
               onClick={onOpenAboutPage}
+              onPointerEnter={onPrefetchAboutPage}
+              onFocus={onPrefetchAboutPage}
               {...stylex.props(styles.button, styles.buttonPrimary, styles.buttonCompact)}
             >
               更多
@@ -2311,7 +2340,13 @@ function ProductCard({ product, index }: { product: (typeof PRODUCTS)[number]; i
   );
 }
 
-function Products({ onOpenProductsPage }: { onOpenProductsPage?: () => void }) {
+function Products({
+  onOpenProductsPage,
+  onPrefetchProductsPage,
+}: {
+  onOpenProductsPage?: () => void;
+  onPrefetchProductsPage?: () => void;
+}) {
   return (
     <section
       id="products"
@@ -2340,6 +2375,8 @@ function Products({ onOpenProductsPage }: { onOpenProductsPage?: () => void }) {
               onOpenProductsPage();
             }
           }}
+          onPointerEnter={onPrefetchProductsPage}
+          onFocus={onPrefetchProductsPage}
           {...stylex.props(styles.button, styles.buttonPrimary, styles.buttonCompact)}
         >
           {PRODUCTS_INTRO.cta.label}
@@ -2467,9 +2504,13 @@ function News() {
 function SiteFooter({
   onNavigate,
   onOpenContactDialog,
+  onPrefetchView,
+  onPrefetchContactDialog,
 }: {
   onNavigate?: (view: View, targetId?: string) => void;
   onOpenContactDialog?: () => void;
+  onPrefetchView?: (view: View) => void;
+  onPrefetchContactDialog?: () => void;
 }) {
   return (
     <footer {...stylex.props(styles.footer)}>
@@ -2504,6 +2545,16 @@ function SiteFooter({
                               }
                               onNavigate?.(page, `${page}-top`);
                             }}
+                            onPointerEnter={() =>
+                              page === "contact"
+                                ? onPrefetchContactDialog?.()
+                                : onPrefetchView?.(page)
+                            }
+                            onFocus={() =>
+                              page === "contact"
+                                ? onPrefetchContactDialog?.()
+                                : onPrefetchView?.(page)
+                            }
                             {...stylex.props(styles.footerLink)}
                           >
                             {link.label}
@@ -2579,27 +2630,6 @@ export function VariantOOS1({
   startView?: View;
 }) {
   const reduce = useReducedMotion();
-  useEffect(() => {
-    let cancel = () => {};
-    const scheduleAfterLoad = () => {
-      if (typeof requestIdleCallback === "undefined") {
-        const timer = setTimeout(prefetchOffscreenViews, 1000);
-        cancel = () => clearTimeout(timer);
-        return;
-      }
-      const handle = requestIdleCallback(prefetchOffscreenViews, { timeout: 4000 });
-      cancel = () => cancelIdleCallback(handle);
-    };
-    if (document.readyState === "complete") {
-      scheduleAfterLoad();
-    } else {
-      window.addEventListener("load", scheduleAfterLoad, { once: true });
-    }
-    return () => {
-      window.removeEventListener("load", scheduleAfterLoad);
-      cancel();
-    };
-  }, []);
   const intro = useIntro();
   const introVars = {
     "--oo-intro": intro === "play" ? `${INTRO_REVEAL_MS}ms` : "0ms",
@@ -2643,6 +2673,13 @@ export function VariantOOS1({
   };
 
   const openContactDialog = () => setContactModalOpen(true);
+  const prefetchView = (targetView: View) => {
+    if (targetView === view) return;
+    void VIEW_LOADERS[targetView]?.();
+  };
+  const prefetchContactDialog = () => {
+    void loadSplitDialog();
+  };
   const handleSubpageNavigate = (target?: string) => {
     if (target === "contact") {
       openContactDialog();
@@ -2675,6 +2712,8 @@ export function VariantOOS1({
               currentView={view}
               onNavigate={handleNavigate}
               onOpenContactDialog={openContactDialog}
+              onPrefetchView={prefetchView}
+              onPrefetchContactDialog={prefetchContactDialog}
             />
             <div {...stylex.props(styles.page, intro === "play" && introStyles.pageReveal)}>
               <main id="main-content" tabIndex={-1} {...stylex.props(styles.mainTarget)}>
@@ -2697,11 +2736,15 @@ export function VariantOOS1({
                   ) : (
                     <>
                       <Hero onOpenContactDialog={openContactDialog} />
-                      <About onOpenAboutPage={() => handleNavigate("about", "about-top")} />
+                      <About
+                        onOpenAboutPage={() => handleNavigate("about", "about-top")}
+                        onPrefetchAboutPage={() => prefetchView("about")}
+                      />
                       <Campus />
                       <Strengths />
                       <Products
                         onOpenProductsPage={() => handleNavigate("products", "products-top")}
+                        onPrefetchProductsPage={() => prefetchView("products")}
                       />
                       <Offices />
                       <News />
@@ -2713,6 +2756,7 @@ export function VariantOOS1({
                               label: "联系我们",
                               tone: "primary",
                               onClick: openContactDialog,
+                              onPrefetch: prefetchContactDialog,
                             },
                           ]}
                         />
@@ -2723,7 +2767,12 @@ export function VariantOOS1({
                 </Suspense>
               </main>
               <Flow>
-                <SiteFooter onNavigate={handleNavigate} onOpenContactDialog={openContactDialog} />
+                <SiteFooter
+                  onNavigate={handleNavigate}
+                  onOpenContactDialog={openContactDialog}
+                  onPrefetchView={prefetchView}
+                  onPrefetchContactDialog={prefetchContactDialog}
+                />
               </Flow>
             </div>
             {contactModalOpen ? (
