@@ -43,7 +43,6 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { preconnect, preinit } from "react-dom";
 
 import { EASE } from "@/components/prototype/motion-constants";
 
@@ -79,9 +78,6 @@ import {
   type StrengthIcon,
   type StrengthTone,
 } from "./content";
-
-const GOOGLE_FONTS =
-  "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:ital,wght@0,500;0,800;1,500&display=swap";
 
 const loadAboutView = () => import("./about-view");
 const loadProductsView = () => import("./products-view");
@@ -2582,8 +2578,6 @@ export function VariantOOS1({
   ContactPage?: ComponentType<SubPageProps>;
   startView?: View;
 }) {
-  preconnect("https://fonts.gstatic.com", { crossOrigin: "anonymous" });
-  preinit(GOOGLE_FONTS, { as: "style" });
   const reduce = useReducedMotion();
   useEffect(() => {
     let cancel = () => {};

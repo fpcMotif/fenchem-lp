@@ -112,9 +112,9 @@ export const radii = stylex.defineVars({
 });
 
 export const typography = stylex.defineVars({
-  sans: '"Inter Variable", sans-serif',
+  sans: "system-ui, sans-serif",
   display: '"Newsreader", "Georgia", "Times New Roman", serif',
-  body: '"Plus Jakarta Sans", "Noto Sans SC", "Inter Variable", system-ui, sans-serif',
+  body: '"Plus Jakarta Sans", "Noto Sans SC", system-ui, sans-serif',
   tech: '"JetBrains Mono", ui-monospace, "SFMono-Regular", monospace',
 });
 
