@@ -1,13 +1,21 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { Suspense } from "react";
+import { lazy, Suspense } from "react";
 
-import { PrototypeSwitcher } from "@/components/prototype/prototype-switcher";
 import {
   DEFAULT_VARIANT,
   VARIANT_KEYS,
   VARIANTS,
   type VariantKey,
 } from "@/components/prototype/variants";
+import { getVariantCssHref } from "@/lib/stylex-css-manifest";
+
+const PrototypeSwitcher = import.meta.env.DEV
+  ? lazy(() =>
+      import("@/components/prototype/prototype-switcher").then((m) => ({
+        default: m.PrototypeSwitcher,
+      })),
+    )
+  : null;
 
 /*
  * PROTOTYPE — every Fenchem landing variant renders on this route, switchable
@@ -34,6 +42,11 @@ export const Route = createFileRoute("/")({
           : undefined,
     };
   },
+  loaderDeps: ({ search: { variant } }) => ({ variant }),
+  head: ({ match }) => {
+    const href = getVariantCssHref(match.search.variant);
+    return href ? { links: [{ rel: "stylesheet", href }] } : {};
+  },
   search: {
     middlewares: [stripSearchParams({ variant: DEFAULT_VARIANT })],
   },
@@ -46,7 +59,11 @@ function HomeComponent() {
   return (
     <>
       <Suspense fallback={null}>{Active ? <Active /> : null}</Suspense>
-      <PrototypeSwitcher current={variant} compare={compare} />
+      {PrototypeSwitcher ? (
+        <Suspense fallback={null}>
+          <PrototypeSwitcher current={variant} compare={compare} />
+        </Suspense>
+      ) : null}
     </>
   );
 }
