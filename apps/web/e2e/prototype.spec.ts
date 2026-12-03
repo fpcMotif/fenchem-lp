@@ -23,8 +23,10 @@ test("opening the about page from a scrolled home lands at its top", async ({ pa
   await page.goto("/?variant=oos1", { waitUntil: "networkidle" });
   const aboutLink = page.locator('header a[href="#about"]');
   await page.waitForFunction(() => {
-    const link = document.querySelector('header a[href="#about"]');
-    return link && Object.keys(link).some((key) => key.startsWith("__reactProps"));
+    const root = document.getElementById("oos1-root");
+    return (
+      root && Object.keys(root).some((key) => key === "__k" || key.startsWith("__reactContainer"))
+    );
   });
   await page.evaluate(() => window.scrollTo({ top: 3000, behavior: "instant" }));
   await aboutLink.click();

@@ -11,6 +11,7 @@ import {
 } from "@tanstack/react-router";
 import { lazy, Suspense, useState } from "react";
 
+import { getOos1PreactEntry } from "@/lib/oos1-preact-entry";
 import { PERF_DEBUG_SCRIPT } from "@/lib/perf-debug";
 import {
   getInlineCss,
@@ -146,6 +147,8 @@ function SlimClientScripts() {
   if (router.isServer) {
     router.serverSsr?.takeInitialHydrationScriptTags();
   }
+  const preactEntry = getOos1PreactEntry();
+  if (preactEntry) return <script type="module" src={preactEntry} nonce={nonce} />;
   const scripts = router.ssr?.manifest?.routes["__root__"]?.scripts ?? [];
   return (
     <>

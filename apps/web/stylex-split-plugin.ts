@@ -427,7 +427,9 @@ function replacePlaceholder(bundle: BundleLike, placeholder: string, value: stri
   }
 }
 
-export function stylexSplitPlugin(): Plugin {
+export function stylexSplitPlugin(): Plugin & {
+  api: { clientPlaceholders: () => ReadonlyMap<string, string> };
+} {
   const appRoot = fileURLToPath(new URL(".", import.meta.url));
   let manifestJson = "";
   let inlineCssJson = "";
@@ -436,6 +438,14 @@ export function stylexSplitPlugin(): Plugin {
   return {
     name: "fenchem-stylex-split",
     apply: "build",
+    api: {
+      clientPlaceholders: () =>
+        new Map([
+          [MANIFEST_PLACEHOLDER, manifestJson],
+          [OOS1_MANIFEST_PLACEHOLDER, oos1ManifestJson],
+          [INLINE_CSS_PLACEHOLDER, "{}"],
+        ]),
+    },
     enforce: "post",
     generateBundle: {
       order: "post",
