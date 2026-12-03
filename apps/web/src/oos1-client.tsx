@@ -1,6 +1,7 @@
 import { StrictMode, startTransition } from "react";
 import { hydrateRoot } from "react-dom/client";
 
+import { VariantOOS1, preloadOos1View } from "./components/prototype/variant-oos1";
 import { Oos1SearchContext, readWindowOos1Search } from "./lib/oos1-search";
 
 const OOS1_VIEW_PRELOADERS: Record<string, () => Promise<unknown>> = {
@@ -20,12 +21,8 @@ function preloadActiveOos1View(page: string | undefined) {
 
 async function hydrateOos1(root: HTMLElement) {
   const search = readWindowOos1Search();
-  const [shell] = await Promise.all([
-    import("./components/prototype/variant-oos1"),
-    preloadActiveOos1View(search.page),
-  ]);
-  await shell.preloadOos1View(search.page);
-  const { VariantOOS1 } = shell;
+  await preloadActiveOos1View(search.page);
+  await preloadOos1View(search.page);
   startTransition(() => {
     hydrateRoot(
       root,
