@@ -1,8 +1,9 @@
 import { Flow } from "../shared/flow";
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { useSearch } from "@tanstack/react-router";
 import { useState, type ComponentType, type ReactNode } from "react";
+
+import { useOos1Search } from "@/lib/oos1-search";
 
 import { ContactCta } from "./contact-cta";
 import {
@@ -380,7 +381,7 @@ export function ProductsView({
     if (category) setActiveTab(category.id);
   }
   const [activeProductIndex, setActiveProductIndex] = useState<number | null>(null);
-  const { compare } = useSearch({ strict: false });
+  const { compare } = useOos1Search();
   const activeCategory = CATEGORIES.find((cat) => cat.id === activeTab) ?? CATEGORIES[0];
   const categoryHero = CATEGORY_HEROES[activeCategory.id];
   const fiberSpotlight = FIBER_SPOTLIGHTS[activeCategory.id];

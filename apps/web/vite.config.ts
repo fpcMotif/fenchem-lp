@@ -92,9 +92,7 @@ export default defineConfig({
     },
   },
   build: {
-    modulePreload: {
-      polyfill: false,
-    },
+    modulePreload: false,
   },
   plugins: [
     stylexRs({
