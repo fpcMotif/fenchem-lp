@@ -7,7 +7,7 @@ import { ProductsView } from "./products-view";
 const search = vi.hoisted(() => ({ compare: undefined as string | undefined }));
 let useRealCatalog = false;
 
-vi.mock("@tanstack/react-router", () => ({ useSearch: () => search }));
+vi.mock("@/lib/oos1-search", () => ({ useOos1Search: () => search }));
 vi.mock("./products-sections", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./products-sections")>();
   return {

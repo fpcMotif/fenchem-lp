@@ -104,6 +104,27 @@ function StaticLandingScript() {
   return <script>{STATIC_LANDING_SCRIPT}</script>;
 }
 
+function SlimClientScripts() {
+  const router = useRouter();
+  const nonce = router.options.ssr?.nonce;
+  if (router.isServer) {
+    router.serverSsr?.takeInitialHydrationScriptTags();
+  }
+  const scripts = router.ssr?.manifest?.routes["__root__"]?.scripts ?? [];
+  return (
+    <>
+      {scripts.map((asset, i) => (
+        <Asset
+          tag="script"
+          {...asset}
+          attrs={{ ...asset.attrs, nonce }}
+          key={`tsr-slim-script-${i}`}
+        />
+      ))}
+    </>
+  );
+}
+
 function RootDocument() {
   // The public landing page on "/" brings its own navigation; hide the app chrome there.
   const { pathname, variant } = useRouterState({
@@ -114,10 +135,11 @@ function RootDocument() {
   });
   const isStaticLanding =
     !import.meta.env.DEV && pathname === "/" && (variant === undefined || variant === "s");
+  const isSlimOos1 = !import.meta.env.DEV && pathname === "/" && variant === "oos1";
   const appShell = (
     <html lang="en" className="dark">
       <head>
-        {isStaticLanding ? <StaticHeadContent /> : <HeadContent />}
+        {isStaticLanding || isSlimOos1 ? <StaticHeadContent /> : <HeadContent />}
         {import.meta.env.DEV ? <script>{PERF_DEBUG_SCRIPT}</script> : null}
       </head>
       <body>
@@ -134,7 +156,13 @@ function RootDocument() {
             <TanStackRouterDevtools position="bottom-left" />
           </Suspense>
         )}
-        {isStaticLanding ? <StaticLandingScript /> : <Scripts />}
+        {isStaticLanding ? (
+          <StaticLandingScript />
+        ) : isSlimOos1 ? (
+          <SlimClientScripts />
+        ) : (
+          <Scripts />
+        )}
       </body>
     </html>
   );

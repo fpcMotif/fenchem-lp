@@ -1,11 +1,12 @@
 import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
-import { Suspense, lazy } from "react";
+import { StrictMode, Suspense, lazy } from "react";
 
 import {
   DEFAULT_VARIANT,
   isVariantKey,
   type VariantKey,
 } from "@/components/prototype/variant-keys";
+import { Oos1SearchContext } from "@/lib/oos1-search";
 import { getVariantCssHref } from "@/lib/stylex-css-manifest";
 
 const VariantS = lazy(() =>
@@ -68,6 +69,24 @@ export const Route = createFileRoute("/")({
     };
   },
   loaderDeps: ({ search: { variant, page } }) => ({ variant, page }),
+  beforeLoad: async ({ search }) => {
+    if (import.meta.env.SSR && !import.meta.env.DEV && search.variant === "oos1") {
+      const [{ renderToString }, { VariantOOS1, preloadOos1View }] = await Promise.all([
+        import("react-dom/server"),
+        import("@/components/prototype/variant-oos1"),
+      ]);
+      await preloadOos1View(search.page);
+      const slimOos1Html = renderToString(
+        <StrictMode>
+          <Oos1SearchContext.Provider value={{ page: search.page, compare: search.compare }}>
+            <VariantOOS1 />
+          </Oos1SearchContext.Provider>
+        </StrictMode>,
+      );
+      return { slimOos1Html };
+    }
+    return { slimOos1Html: undefined as string | undefined };
+  },
   head: ({ match }) => {
     const href = getVariantCssHref(match.search.variant);
     const links: Array<
@@ -103,17 +122,29 @@ export const Route = createFileRoute("/")({
   component: HomeComponent,
 });
 
+function SlimOos1Ssr() {
+  const { slimOos1Html } = Route.useRouteContext();
+  return <div id="oos1-root" dangerouslySetInnerHTML={{ __html: slimOos1Html ?? "" }} />;
+}
+
 function HomeComponent() {
-  const { variant, compare } = Route.useSearch();
+  const { variant, page, compare } = Route.useSearch();
+  if (import.meta.env.SSR && !import.meta.env.DEV && variant === "oos1") {
+    return <SlimOos1Ssr />;
+  }
   return (
     <>
       <Suspense fallback={null}>
         {variant === DEFAULT_VARIANT ? (
           <VariantS />
         ) : variant === "oos1" ? (
-          <VariantOOS1 />
+          <Oos1SearchContext.Provider value={{ page, compare }}>
+            <VariantOOS1 />
+          </Oos1SearchContext.Provider>
         ) : (
-          <VariantRegistry variant={variant} />
+          <Oos1SearchContext.Provider value={{ page, compare }}>
+            <VariantRegistry variant={variant} />
+          </Oos1SearchContext.Provider>
         )}
       </Suspense>
       {PrototypeSwitcher ? (

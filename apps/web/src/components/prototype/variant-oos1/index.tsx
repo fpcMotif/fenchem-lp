@@ -1,6 +1,5 @@
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { useSearch } from "@tanstack/react-router";
 import { Menu, Search, X } from "lucide-react";
 import {
   Fragment,
@@ -18,6 +17,7 @@ import {
 
 import { INTRO_REVEAL_MS, introStyles, useIntro } from "@/components/prototype/shared/intro";
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
+import { useOos1Search } from "@/lib/oos1-search";
 
 import { Flow } from "../shared/flow";
 import { FooterLegal } from "../shared/footer-content";
@@ -31,12 +31,43 @@ import {
 import { color, ease, font, layout, media, zIndex } from "./tokens.stylex";
 import { useActiveSection } from "./use-active-section";
 
-const loadHomeView = () => import("./home-view");
-const loadAboutView = () => import("./about-view");
-const loadProductsView = () => import("./products-view");
-const loadInsightsView = () => import("./insights-view");
-const loadNewsView = () => import("./news-view");
-const loadContactView = () => import("./contact-view");
+let resolvedHomeView: typeof import("./home-view").HomeView | null = null;
+let resolvedAboutView: typeof import("./about-view").AboutView | null = null;
+let resolvedProductsView: typeof import("./products-view").ProductsView | null = null;
+let resolvedInsightsView: typeof import("./insights-view").InsightsView | null = null;
+let resolvedNewsView: typeof import("./news-view").NewsView | null = null;
+let resolvedContactView: typeof import("./contact-view").ContactView | null = null;
+
+const loadHomeView = () =>
+  import("./home-view").then((m) => {
+    resolvedHomeView = m.HomeView;
+    return m;
+  });
+const loadAboutView = () =>
+  import("./about-view").then((m) => {
+    resolvedAboutView = m.AboutView;
+    return m;
+  });
+const loadProductsView = () =>
+  import("./products-view").then((m) => {
+    resolvedProductsView = m.ProductsView;
+    return m;
+  });
+const loadInsightsView = () =>
+  import("./insights-view").then((m) => {
+    resolvedInsightsView = m.InsightsView;
+    return m;
+  });
+const loadNewsView = () =>
+  import("./news-view").then((m) => {
+    resolvedNewsView = m.NewsView;
+    return m;
+  });
+const loadContactView = () =>
+  import("./contact-view").then((m) => {
+    resolvedContactView = m.ContactView;
+    return m;
+  });
 const loadSplitDialog = () => import("../contact-dialog-lab/variants/split");
 
 const HomeView = lazy(() => loadHomeView().then((m) => ({ default: m.HomeView })));
@@ -974,12 +1005,17 @@ const viewFromPage = (page: unknown, startView: View): View => {
   return startView;
 };
 
+export async function preloadOos1View(page?: string | null): Promise<void> {
+  const target = viewFromPage(page, "home");
+  await VIEW_LOADERS[target]?.();
+}
+
 export function VariantOOS1({
-  AboutPage = AboutView,
-  ProductsPage = ProductsView,
-  InsightsPage = InsightsView,
-  NewsPage = NewsView,
-  ContactPage = ContactView,
+  AboutPage,
+  ProductsPage,
+  InsightsPage,
+  NewsPage,
+  ContactPage,
   HomePage,
   startView = "home",
 }: {
@@ -1006,7 +1042,7 @@ export function VariantOOS1({
     };
   }, [reduce]);
 
-  const { page } = useSearch({ strict: false });
+  const { page } = useOos1Search();
   const [view, setView] = useState<View>(() => viewFromPage(page, startView));
   const [contactModalOpen, setContactModalOpen] = useState(false);
   const [scrollTarget, setScrollTarget] = useState<ScrollTarget | null>(null);
@@ -1062,6 +1098,13 @@ export function VariantOOS1({
     return () => window.removeEventListener("popstate", onPopState);
   }, [startView]);
 
+  const ActiveAboutPage = AboutPage ?? resolvedAboutView ?? AboutView;
+  const ActiveProductsPage = ProductsPage ?? resolvedProductsView ?? ProductsView;
+  const ActiveInsightsPage = InsightsPage ?? resolvedInsightsView ?? InsightsView;
+  const ActiveNewsPage = NewsPage ?? resolvedNewsView ?? NewsView;
+  const ActiveContactPage = ContactPage ?? resolvedContactView ?? ContactView;
+  const ActiveHomeView = resolvedHomeView ?? HomeView;
+
   return (
     <div lang="zh-CN" {...stylex.props(styles.root)} style={introVars}>
       <a href="#main-content" {...stylex.props(styles.skipLink)}>
@@ -1078,19 +1121,22 @@ export function VariantOOS1({
         <main id="main-content" tabIndex={-1} {...stylex.props(styles.mainTarget)}>
           <Suspense fallback={<div {...stylex.props(styles.viewFallback)} />}>
             {view === "about" ? (
-              <AboutPage onNavigateHome={handleSubpageNavigate} />
+              <ActiveAboutPage onNavigateHome={handleSubpageNavigate} />
             ) : view === "products" ? (
-              <ProductsPage category={productsCategory} onNavigateHome={handleSubpageNavigate} />
+              <ActiveProductsPage
+                category={productsCategory}
+                onNavigateHome={handleSubpageNavigate}
+              />
             ) : view === "insights" ? (
-              <InsightsPage onNavigateHome={handleSubpageNavigate} />
+              <ActiveInsightsPage onNavigateHome={handleSubpageNavigate} />
             ) : view === "news" ? (
-              <NewsPage onNavigateHome={handleSubpageNavigate} />
+              <ActiveNewsPage onNavigateHome={handleSubpageNavigate} />
             ) : view === "contact" ? (
-              <ContactPage onNavigateHome={(target) => handleNavigate("home", target)} />
+              <ActiveContactPage onNavigateHome={(target) => handleNavigate("home", target)} />
             ) : HomePage ? (
               <HomePage onNavigate={handleNavigate} onOpenContactDialog={openContactDialog} />
             ) : (
-              <HomeView
+              <ActiveHomeView
                 onOpenAboutPage={() => handleNavigate("about", "about-top")}
                 onPrefetchAboutPage={() => prefetchView("about")}
                 onOpenProductsPage={() => handleNavigate("products", "products-top")}
