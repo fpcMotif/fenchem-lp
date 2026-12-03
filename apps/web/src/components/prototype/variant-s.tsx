@@ -1,5 +1,4 @@
 import { CurrentYear } from "./shared/current-year";
-import { SpecificationMobileMenu } from "./shared/navigation-and-headline";
 
 /*
  * PROTOTYPE — Variant S: "Strontium · periodic index".
@@ -26,10 +25,10 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import { breakpoints, colors, typography } from "@fenchem-lp/ui/tokens.stylex";
 import { STAGGER } from "@/components/prototype/motion-constants";
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
+import { createInquiryHref } from "@/components/landing/inquiry-href";
 import {
   certifications,
   company,
-  createInquiryHref,
   ingredients,
   lotDocuments,
   reachStat,
@@ -1256,6 +1255,7 @@ function Reveal({
   return (
     <div
       ref={ref}
+      data-reveal={margin}
       {...styleProps}
       style={
         delay > 0 && !reduce
@@ -1278,17 +1278,23 @@ function NavBar() {
     if (reduce) return;
     const bar = progressRef.current;
     if (!bar) return;
+    let frame = 0;
     const update = () => {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
       bar.style.transform = `scaleX(${ratio})`;
     };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
     update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update, { passive: true });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [reduce]);
 
@@ -1320,34 +1326,87 @@ function NavBar() {
           <div {...stylex.props(styles.navRight)}>
             <button
               type="button"
+              data-menu-toggle=""
               aria-expanded={open}
               aria-controls={panelId}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((v) => !v)}
               {...stylex.props(styles.menuButton)}
             >
-              {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
+              <span
+                data-menu-open-icon=""
+                hidden={open}
+                style={{ display: open ? "none" : "inline-flex" }}
+              >
+                <Menu aria-hidden size={18} />
+              </span>
+              <span
+                data-menu-close-icon=""
+                hidden={!open}
+                style={{ display: open ? "inline-flex" : "none" }}
+              >
+                <X aria-hidden size={18} />
+              </span>
             </button>
           </div>
         </nav>
       </div>
-      <SpecificationMobileMenu
-        styles={{
-          mobilePanel: styles.mobilePanel,
-          container: styles.container,
-          mobileList: styles.mobileList,
-          mobileLink: styles.mobileLink,
-          ctaPrimary: styles.ctaPrimary,
-        }}
-        panelId={panelId}
-        open={open}
-        reduce={reduce}
-        links={NAV}
-        setOpen={setOpen}
-      />
+      <div
+        id={panelId}
+        data-menu-panel=""
+        inert={!open}
+        aria-hidden={!open}
+        {...stylex.props(styles.mobilePanel)}
+      >
+        <div
+          data-menu-grid=""
+          style={{
+            display: "grid",
+            gridTemplateRows: open ? "1fr" : "0fr",
+            transition: reduce ? "none" : "grid-template-rows 0.36s cubic-bezier(0.22,1,0.36,1)",
+          }}
+        >
+          <div
+            data-menu-inner=""
+            style={{
+              minHeight: 0,
+              overflow: "hidden",
+              opacity: open ? 1 : 0,
+              transition: reduce ? "none" : "opacity 0.36s cubic-bezier(0.22,1,0.36,1)",
+            }}
+          >
+            <div {...stylex.props(styles.container)}>
+              <ul {...stylex.props(styles.mobileList)}>
+                {NAV.map((link) => (
+                  <li key={link.href}>
+                    <a
+                      href={link.href}
+                      onClick={() => setOpen(false)}
+                      {...stylex.props(styles.mobileLink)}
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href={createInquiryHref("contact")}
+                    onClick={() => setOpen(false)}
+                    {...stylex.props(styles.ctaPrimary)}
+                  >
+                    Request a specification
+                    <ArrowRight aria-hidden size={14} />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
       {reduce ? null : (
         <div
           ref={progressRef}
+          data-scroll-progress=""
           aria-hidden
           style={{ transform: "scaleX(0)" }}
           {...stylex.props(styles.progress)}

@@ -17,26 +17,77 @@ export default defineConfig({
   resolve: {
     tsconfigPaths: true,
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              includeDependenciesRecursively: false,
+              minSize: 16000,
+              groups: [
+                {
+                  name: "vendor-react",
+                  test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+                  priority: 50,
+                },
+                {
+                  name: "vendor-motion",
+                  test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
+                  priority: 45,
+                },
+                {
+                  name: "vendor-lucide",
+                  test: /(node_modules[\\/]lucide-react[\\/]|apps[\\/]web[\\/]src[\\/]components[\\/](landing[\\/]inquiry-href\.ts$|prototype[\\/](motion-constants|use-reduced-motion)\.[tj]sx?$|prototype[\\/]shared[\\/]current-year\.tsx$))/,
+                  priority: 40,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-core",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](hero-grade\.tsx$|variant-o[\\/](content|vectors)\.[tj]sx?$|shared[\\/](flow|product-summary|intro|collapse|footer-content|navigation-and-headline|corporate-presentations|news-accordion|corporate-sections|liquid-image|webgl)\.[tj]sx?$|variant-oos1[\\/](index|content|tokens\.stylex|rise-reveal|contact-cta|subpage-kit|use-active-section|balanced-columns|hero-blob-twist)\.[tj]sx?$)/,
+                  priority: 35,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-about",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](shared[\\/]lightbox-stage\.[tj]sx?$|variant-oos1[\\/]((about-view|about-data|about-navy-band|campus-carousel|campus-gallery|culture-scenes|history-timeline|history-helix)\.[tj]sx?$|abouts[\\/]oos1c[\\/](ui|reveal|tokens\.stylex|data)\.[tj]sx?$))/,
+                  priority: 30,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-products",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/]((products-view|products-sections|products-data)\.[tj]sx?$|data[\\/](schemas\.ts|(catalog-categories|catalog-groups|solution-areas|solutions)\.json)$)/,
+                  priority: 30,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-insights",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](insights-view|insights-data|codex-bookmark-rail)\.[tj]sx?$/,
+                  priority: 30,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-contact",
+                  test: /(node_modules[\\/](sonner|next-themes)[\\/]|packages[\\/]ui[\\/]src[\\/]components[\\/]sonner\.tsx$|apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](contact-view|contact-data)\.[tj]sx?$)/,
+                  priority: 30,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-news",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](news-view|news-data)\.[tj]sx?$/,
+                  priority: 30,
+                  minSize: 0,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   build: {
     modulePreload: {
       polyfill: false,
-    },
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          minSize: 16000,
-          groups: [
-            {
-              name: "vendor-react",
-              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
-            },
-            {
-              name: "vendor-motion",
-              test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
-            },
-          ],
-        },
-      },
     },
   },
   plugins: [

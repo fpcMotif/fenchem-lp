@@ -1,7 +1,23 @@
-export const sectionIds = ["industries", "quality", "global-supply", "contact"] as const;
+import {
+  COMPANY_EMAIL,
+  createInquiryHref,
+  isSectionId,
+  resolveSectionAnchor,
+  sectionIds,
+  toAnchor,
+  type SectionAnchor,
+  type SectionId,
+} from "./inquiry-href";
 
-export type SectionId = (typeof sectionIds)[number];
-export type SectionAnchor = `#${SectionId}`;
+export {
+  createInquiryHref,
+  isSectionId,
+  resolveSectionAnchor,
+  sectionIds,
+  toAnchor,
+  type SectionAnchor,
+  type SectionId,
+};
 
 export type NavLink = {
   label: string;
@@ -96,7 +112,7 @@ export const company = {
   founded: 1995,
   since: "Since 1995",
   tagline: "Rooted in Nature, Refined by Science",
-  email: "sales@fenchem.com",
+  email: COMPANY_EMAIL,
   hq: { city: "Nanjing", country: "China", coords: "N 32.06 / E 118.79" },
 } as const;
 
@@ -436,26 +452,6 @@ export const divisionByApplication: Record<IngredientApplication, DivisionKey> =
   "Personal Care": "cosmetics",
 };
 
-export function toAnchor(section: SectionId): SectionAnchor {
-  return `#${section}`;
-}
-
-export function isSectionId(value: string): value is SectionId {
-  const normalized = value.trim().replace(/^#+/, "").toLowerCase();
-  return sectionIds.includes(normalized as SectionId);
-}
-
-export function resolveSectionAnchor(
-  value: unknown,
-  fallback: SectionId = "contact",
-): SectionAnchor {
-  if (typeof value !== "string") {
-    return toAnchor(fallback);
-  }
-  const normalized = value.trim().replace(/^#+/, "").toLowerCase();
-  return isSectionId(normalized) ? toAnchor(normalized) : toAnchor(fallback);
-}
-
 export function getIngredientsByApplication(application?: string): Ingredient[] {
   const normalized = application?.trim().toLowerCase();
   if (!normalized) {
@@ -472,20 +468,6 @@ export function getFeaturedIngredients(): Ingredient[] {
 /** Resolves the division accent for an ingredient application. */
 export function divisionForApplication(application: IngredientApplication): DivisionKey {
   return divisionByApplication[application];
-}
-
-export function createInquiryHref(source: unknown = "contact"): string {
-  const anchor = resolveSectionAnchor(source);
-  const section = anchor.slice(1) as SectionId;
-  const subjectBySection: Record<SectionId, string> = {
-    industries: "Fenchem ingredient portfolio inquiry",
-    quality: "Fenchem quality documentation request",
-    "global-supply": "Fenchem global supply inquiry",
-    contact: "Fenchem partnership inquiry",
-  };
-  const subject = encodeURIComponent(subjectBySection[section]);
-  const body = encodeURIComponent("Please send specifications, lead times, and documentation.");
-  return `mailto:${company.email}?subject=${subject}&body=${body}`;
 }
 
 export function getLandingSummary() {

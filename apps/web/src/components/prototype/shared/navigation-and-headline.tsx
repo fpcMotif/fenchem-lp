@@ -4,7 +4,7 @@ import type { ComponentType, ReactNode, Dispatch, SetStateAction } from "react";
 import { Menu, Search, X, ArrowRight } from "lucide-react";
 import { Collapse } from "./collapse";
 import { EASE } from "../motion-constants";
-import { createInquiryHref } from "@/components/landing/landing-content";
+import { createInquiryHref } from "@/components/landing/inquiry-href";
 export function BloomHeadline({
   styles,
   OPENING_BEFORE,

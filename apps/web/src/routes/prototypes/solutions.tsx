@@ -1,6 +1,13 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Suspense, lazy } from "react";
 
-import { SolutionsLab } from "@/components/prototype/solutions-lab/harness";
+const LazySolutionsLab = import.meta.env.DEV
+  ? lazy(() =>
+      import("@/components/prototype/solutions-lab/harness").then((m) => ({
+        default: m.SolutionsLab,
+      })),
+    )
+  : null;
 
 export const Route = createFileRoute("/prototypes/solutions")({
   validateSearch: (search: { v?: unknown }): { v?: number } => {
@@ -15,5 +22,10 @@ export const Route = createFileRoute("/prototypes/solutions")({
 
 function SolutionsLabRoute() {
   const { v = 1 } = Route.useSearch();
-  return <SolutionsLab initial={v - 1} />;
+  if (!LazySolutionsLab) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazySolutionsLab initial={v - 1} />
+    </Suspense>
+  );
 }
