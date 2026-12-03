@@ -44,7 +44,7 @@ export default defineConfig({
                 },
                 {
                   name: "oos1-core",
-                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](shared[\\/](flow|collapse|footer-content|use-in-view)\.[tj]sx?$|variant-oos1[\\/](index|shell-content|tokens\.stylex|rise-reveal|contact-cta|subpage-kit|use-active-section|balanced-columns)\.[tj]sx?$)/,
+                  test: /(packages[\\/]ui[\\/]src[\\/]tokens\.stylex\.ts$|apps[\\/]web[\\/]src[\\/](lib[\\/](oos1-search|oos1-css-manifest)\.ts$|components[\\/]prototype[\\/](shared[\\/](flow|collapse|footer-content|use-in-view|intro)\.[tj]sx?$|variant-oos1[\\/](index|shell-content|tokens\.stylex|rise-reveal|contact-cta|subpage-kit|use-active-section|balanced-columns)\.[tj]sx?$)))/,
                   priority: 35,
                   minSize: 0,
                 },

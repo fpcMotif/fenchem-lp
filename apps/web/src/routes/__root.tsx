@@ -9,9 +9,14 @@ import {
   useRouterState,
   useTags,
 } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 
 import { PERF_DEBUG_SCRIPT } from "@/lib/perf-debug";
+import {
+  getInlineCss,
+  getInlineFallbackHref,
+  resolveInlineCssKey,
+} from "@/lib/stylex-css-manifest";
 
 import Header from "../components/header";
 
@@ -78,22 +83,53 @@ const rootStyles = stylex.create({
   },
 });
 
-function StaticHeadContent() {
+function InlinedHeadContent({ staticOnly }: { staticOnly: boolean }) {
   const tags = useTags();
   const router = useRouter();
   const nonce = router.options.ssr?.nonce;
   return (
     <>
       {tags
-        .filter(
-          (tag) =>
-            tag.tag !== "script" && !(tag.tag === "link" && tag.attrs?.rel === "modulepreload"),
-        )
+        .filter((tag) => {
+          if (tag.tag === "link" && tag.attrs?.rel === "stylesheet" && tag.attrs?.href === appCss) {
+            return false;
+          }
+          if (
+            staticOnly &&
+            (tag.tag === "script" || (tag.tag === "link" && tag.attrs?.rel === "modulepreload"))
+          ) {
+            return false;
+          }
+          return true;
+        })
         .map((tag) => (
           <Asset {...tag} key={`tsr-meta-${JSON.stringify(tag)}`} nonce={nonce} />
         ))}
     </>
   );
+}
+
+function CriticalStyle({ cssKey }: { cssKey: string }) {
+  const [initial] = useState<{ html: { __html: string }; key: string } | null>(() => {
+    const serverCss = getInlineCss(cssKey);
+    if (serverCss !== undefined) return { html: { __html: serverCss }, key: cssKey };
+    if (typeof document !== "undefined") {
+      const existing = document.querySelector(`style[data-critical-css="${cssKey}"]`);
+      if (existing) return { html: { __html: existing.textContent ?? "" }, key: cssKey };
+    }
+    return null;
+  });
+  if (initial) {
+    return (
+      <style
+        data-critical-css={initial.key}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={initial.html}
+      />
+    );
+  }
+  const fallbackHref = getInlineFallbackHref(cssKey);
+  return fallbackHref ? <link rel="stylesheet" href={fallbackHref} /> : null;
 }
 
 function StaticLandingScript() {
@@ -127,19 +163,28 @@ function SlimClientScripts() {
 
 function RootDocument() {
   // The public landing page on "/" brings its own navigation; hide the app chrome there.
-  const { pathname, variant } = useRouterState({
+  const { pathname, variant, page } = useRouterState({
     select: (s) => ({
       pathname: s.location.pathname,
       variant: (s.location.search as { variant?: unknown }).variant,
+      page: (s.location.search as { page?: unknown }).page,
     }),
   });
   const isStaticLanding =
     !import.meta.env.DEV && pathname === "/" && (variant === undefined || variant === "s");
   const isSlimOos1 = !import.meta.env.DEV && pathname === "/" && variant === "oos1";
+  const inlineCssKey = resolveInlineCssKey(pathname, variant, page);
   const appShell = (
     <html lang="en" className="dark">
       <head>
-        {isStaticLanding || isSlimOos1 ? <StaticHeadContent /> : <HeadContent />}
+        {inlineCssKey !== null ? (
+          <>
+            <InlinedHeadContent staticOnly={isStaticLanding || isSlimOos1} />
+            <CriticalStyle cssKey={inlineCssKey} />
+          </>
+        ) : (
+          <HeadContent />
+        )}
         {import.meta.env.DEV ? <script>{PERF_DEBUG_SCRIPT}</script> : null}
       </head>
       <body>

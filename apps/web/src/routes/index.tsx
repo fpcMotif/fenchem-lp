@@ -7,7 +7,7 @@ import {
   type VariantKey,
 } from "@/components/prototype/variant-keys";
 import { Oos1SearchContext } from "@/lib/oos1-search";
-import { getVariantCssHref } from "@/lib/stylex-css-manifest";
+import { getVariantCssHref, resolveOos1Page } from "@/lib/stylex-css-manifest";
 
 const VariantS = lazy(() =>
   import("@/components/prototype/variant-s").then((m) => ({ default: m.VariantS })),
@@ -88,7 +88,10 @@ export const Route = createFileRoute("/")({
     return { slimOos1Html: undefined as string | undefined };
   },
   head: ({ match }) => {
-    const href = getVariantCssHref(match.search.variant);
+    const isInlined =
+      !import.meta.env.DEV &&
+      (match.search.variant === DEFAULT_VARIANT || match.search.variant === "oos1");
+    const href = isInlined ? undefined : getVariantCssHref(match.search.variant);
     const links: Array<
       | { rel: "stylesheet"; href: string }
       | {
@@ -102,7 +105,7 @@ export const Route = createFileRoute("/")({
     > = [];
     if (href) links.push({ rel: "stylesheet", href });
     if (match.search.variant === "oos1") {
-      const imageSrcSet = PAGE_BANNER_PRELOADS[match.search.page || "home"];
+      const imageSrcSet = PAGE_BANNER_PRELOADS[resolveOos1Page(match.search.page)];
       if (imageSrcSet) {
         links.push({
           rel: "preload",
