@@ -1,8 +1,8 @@
+import { Collapse } from "../shared/collapse";
 import { Flow } from "../shared/flow";
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
-import { AnimatePresence, m } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 
 import { EASE } from "@/components/prototype/motion-constants";
@@ -16,8 +16,7 @@ import {
   type InsightBlock,
   type InsightSection,
 } from "./insights-data";
-import { ProductsBanner, ProductsBannerImage, ProductsSubBar } from "./products-view";
-import { kitStyles } from "./subpage-kit";
+import { ProductsBanner, ProductsBannerImage, ProductsSubBar, kitStyles } from "./subpage-kit";
 import { color, ease, media } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.12)";
@@ -528,30 +527,23 @@ export function InsightArticleView({
         </div>
       </div>
 
-      <AnimatePresence initial={false}>
-        {open ? (
-          <m.div
-            id={bodyId}
-            key={bodyId}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: reduce ? 0.15 : 0.4, ease: EASE }}
-            {...stylex.props(styles.expandedWrap)}
-          >
-            <div {...stylex.props(styles.compactPreview, styles.readingColumn)}>{preview}</div>
-            <div {...stylex.props(styles.expandedInner, styles.readingColumn)}>
-              {article.sections.map((section) => (
-                <InsightSectionView
-                  key={section.slug}
-                  id={sectionAnchor(article, section)}
-                  section={section}
-                />
-              ))}
-            </div>
-          </m.div>
-        ) : null}
-      </AnimatePresence>
+      <Collapse
+        id={bodyId}
+        open={open}
+        transition={{ duration: reduce ? 0.15 : 0.4, ease: EASE }}
+        {...stylex.props(styles.expandedWrap)}
+      >
+        <div {...stylex.props(styles.compactPreview, styles.readingColumn)}>{preview}</div>
+        <div {...stylex.props(styles.expandedInner, styles.readingColumn)}>
+          {article.sections.map((section) => (
+            <InsightSectionView
+              key={section.slug}
+              id={sectionAnchor(article, section)}
+              section={section}
+            />
+          ))}
+        </div>
+      </Collapse>
     </article>
   );
 }

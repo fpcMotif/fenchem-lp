@@ -12,6 +12,10 @@ const VariantS = lazy(() =>
   import("@/components/prototype/variant-s").then((m) => ({ default: m.VariantS })),
 );
 
+const VariantOOS1 = lazy(() =>
+  import("@/components/prototype/variant-oos1").then((m) => ({ default: m.VariantOOS1 })),
+);
+
 const VariantRegistry = lazy(() =>
   import("@/components/prototype/variant-registry").then((m) => ({
     default: m.VariantRegistry,
@@ -104,7 +108,13 @@ function HomeComponent() {
   return (
     <>
       <Suspense fallback={null}>
-        {variant === DEFAULT_VARIANT ? <VariantS /> : <VariantRegistry variant={variant} />}
+        {variant === DEFAULT_VARIANT ? (
+          <VariantS />
+        ) : variant === "oos1" ? (
+          <VariantOOS1 />
+        ) : (
+          <VariantRegistry variant={variant} />
+        )}
       </Suspense>
       {PrototypeSwitcher ? (
         <Suspense fallback={null}>

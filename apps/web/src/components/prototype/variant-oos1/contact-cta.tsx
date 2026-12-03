@@ -2,7 +2,7 @@ import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useId } from "react";
 
-import { CTA } from "./content";
+import { CTA } from "./shell-content";
 import { RiseReveal } from "./rise-reveal";
 import { color, ease, font, layout, media } from "./tokens.stylex";
 

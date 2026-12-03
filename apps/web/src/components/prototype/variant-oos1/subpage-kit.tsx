@@ -1,7 +1,7 @@
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronRight } from "lucide-react";
-import { useInView } from "motion/react";
+import { useInView } from "../shared/use-in-view";
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
@@ -534,6 +534,273 @@ export function SubPageNav({
               );
             })}
           </nav>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const SUB_BAR_FONT = `Arial, ${font.body}`;
+
+const productsChromeStyles = stylex.create({
+  bannerWrap: {
+    position: "relative",
+    width: "100%",
+    display: "flex",
+    alignItems: "center",
+    boxSizing: "border-box",
+    height: { default: 240, [breakpoints.md]: "clamp(280px, 31vw, 480px)" },
+    paddingTop: { default: 36, [media.tablet]: 32, [DESKTOP]: 0 },
+    overflow: "hidden",
+    backgroundColor: color.navyDeep,
+    color: colors.paper,
+  },
+  bannerFigure: {
+    position: "absolute",
+    inset: 0,
+    width: "100%",
+    margin: 0,
+    overflow: "hidden",
+  },
+  bannerImg: {
+    display: "block",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    objectPosition: "center 48%",
+  },
+  bannerContent: {
+    position: "relative",
+  },
+  bannerTitle: {
+    margin: 0,
+    fontSize: { default: 34, [breakpoints.md]: "clamp(38px, 4.167vw, 60px)" },
+    fontWeight: 700,
+    lineHeight: 1.2,
+    letterSpacing: "0.072em",
+    color: color.ink,
+  },
+  subBar: {
+    position: "sticky",
+    top: layout.headerHeight,
+    zIndex: zIndex.subBar,
+    backgroundColor: "rgba(255, 255, 255, 0.95)",
+    backdropFilter: "blur(16px)",
+    boxShadow: "0 1px 0 0 rgba(26, 26, 26, 0.08)",
+  },
+  subBarInner: {
+    display: "flex",
+    alignItems: { default: "stretch", [breakpoints.md]: "center" },
+    flexDirection: { default: "column", [breakpoints.md]: "row" },
+    justifyContent: "space-between",
+    gap: { default: 12, [breakpoints.md]: 24 },
+    paddingBlock: { default: 12, [breakpoints.md]: 0 },
+    height: { default: "auto", [breakpoints.md]: layout.subBarHeight },
+  },
+  breadcrumb: {
+    display: "flex",
+    alignItems: "center",
+    gap: 8,
+    flexShrink: 0,
+    fontFamily: SUB_BAR_FONT,
+    fontSize: 13,
+    letterSpacing: "0.04em",
+    color: color.bodyText,
+  },
+  breadcrumbLink: {
+    position: "relative",
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    fontSize: "inherit",
+    letterSpacing: "inherit",
+    color: { default: color.bodyText, ":hover": colors.brandBlue700 },
+    cursor: "pointer",
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineColor: colors.brandBlue700,
+    outlineOffset: 2,
+    borderRadius: 4,
+    "::before": {
+      content: '""',
+      position: "absolute",
+      insetBlock: -12,
+      insetInline: -8,
+    },
+  },
+  breadcrumbCurrent: {
+    color: color.ink,
+    fontWeight: 700,
+  },
+  chipList: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: { default: "flex-start", [breakpoints.md]: "flex-end" },
+    gap: { default: 10, [breakpoints.md]: 12 },
+    flexGrow: 1,
+    minWidth: 0,
+    marginInline: { default: -16, [breakpoints.md]: 0 },
+    paddingInlineStart: { default: 16, [breakpoints.md]: 0 },
+    paddingInlineEnd: { default: 24, [breakpoints.md]: 0 },
+    paddingBlock: 4,
+    fontFamily: SUB_BAR_FONT,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    maskImage: {
+      default: "linear-gradient(to right, #000 calc(100% - 24px), transparent)",
+      [breakpoints.md]: "none",
+    },
+  },
+  chip: {
+    appearance: "none",
+    border: "none",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    height: 36,
+    paddingInline: 18,
+    borderRadius: 999,
+    backgroundColor: { default: color.chip, ":hover": color.chipHover },
+    fontSize: 13,
+    fontWeight: 500,
+    letterSpacing: "0.04em",
+    color: { default: color.ink, ":hover": colors.brandBlue700 },
+    position: "relative",
+    cursor: "pointer",
+    whiteSpace: "nowrap",
+    transform: {
+      default: null,
+      ":active": { default: null, [breakpoints.motionOk]: "scale(0.96)" },
+    },
+    "::before": {
+      content: '""',
+      position: "absolute",
+      insetBlock: -4,
+      insetInline: 0,
+    },
+    transitionProperty: "background-color, color, transform, box-shadow",
+    transitionDuration: "160ms",
+    transitionTimingFunction: ease.out,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    outlineColor: colors.brandBlue700,
+    outlineOffset: 2,
+  },
+  chipActive: {
+    backgroundColor: { default: colors.brandBlue700, ":hover": colors.brandBlue800 },
+    color: { default: colors.paper, ":hover": colors.paper },
+  },
+});
+
+export function ProductsBanner({
+  title,
+  label,
+  children,
+}: {
+  title: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-label={label} {...stylex.props(productsChromeStyles.bannerWrap)}>
+      <figure {...stylex.props(productsChromeStyles.bannerFigure)}>{children}</figure>
+      <div
+        {...stylex.props(kitStyles.shell, kitStyles.inset120, productsChromeStyles.bannerContent)}
+      >
+        <h1 {...stylex.props(productsChromeStyles.bannerTitle)}>{title}</h1>{" "}
+      </div>
+    </section>
+  );
+}
+
+export function ProductsBannerImage({
+  src,
+  srcSet,
+  avifSrcSet,
+  sizes,
+  alt,
+}: {
+  src: string;
+  srcSet?: string;
+  avifSrcSet?: string;
+  sizes?: string;
+  alt: string;
+}) {
+  const img = (
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={alt}
+      fetchPriority="high"
+      decoding="async"
+      {...stylex.props(productsChromeStyles.bannerImg)}
+    />
+  );
+  return avifSrcSet ? (
+    <picture {...stylex.props(bannerPictureStyles.contents)}>
+      <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+      {img}
+    </picture>
+  ) : (
+    img
+  );
+}
+
+export function ProductsSubBar({
+  activeId,
+  onSelect,
+  onNavigateHome,
+  current = "产品与应用",
+  categories = NO_CHIPS,
+}: {
+  activeId?: string;
+  onSelect?: (id: string) => void;
+  onNavigateHome: (hash?: string) => void;
+  current?: string;
+  categories?: readonly { id: string; label: string }[];
+}) {
+  return (
+    <div {...stylex.props(productsChromeStyles.subBar)}>
+      <div {...stylex.props(kitStyles.shell, kitStyles.inset120, productsChromeStyles.subBarInner)}>
+        <nav aria-label="Breadcrumb" {...stylex.props(productsChromeStyles.breadcrumb)}>
+          <button
+            type="button"
+            onClick={() => onNavigateHome("top")}
+            {...stylex.props(productsChromeStyles.breadcrumbLink)}
+          >
+            首页
+          </button>
+          <ChevronRight size={13} strokeWidth={1.5} absoluteStrokeWidth aria-hidden="true" />
+          <span aria-current="page" {...stylex.props(productsChromeStyles.breadcrumbCurrent)}>
+            {current}
+          </span>
+        </nav>
+        {onSelect && categories.length > 0 && (
+          <div
+            role="group"
+            aria-label="Categories"
+            {...stylex.props(productsChromeStyles.chipList)}
+          >
+            {categories.map((cat) => {
+              const isActive = activeId === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => onSelect(cat.id)}
+                  {...stylex.props(
+                    productsChromeStyles.chip,
+                    isActive && productsChromeStyles.chipActive,
+                  )}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
         )}
       </div>
     </div>

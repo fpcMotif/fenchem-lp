@@ -1,13 +1,11 @@
 import {
   ABOUT as FIGMA_ABOUT,
-  CTA as FIGMA_CTA,
   HERO as FIGMA_HERO,
   PRODUCTS_INTRO as FIGMA_PRODUCTS_INTRO,
   STRENGTHS as FIGMA_STRENGTHS,
 } from "../variant-o/content";
 
 export {
-  COPYRIGHT,
   GLOBAL_INTRO,
   IMAGES,
   NEWS_TITLE,
@@ -19,21 +17,14 @@ export {
   type StrengthTone,
 } from "../variant-o/content";
 
-export const PRODUCT_MENU = [
-  { id: "personal-care", label: "个人护理" },
-  { id: "functional-food", label: "功能性食品" },
-  { id: "human-nutrition", label: "人类营养健康" },
-  { id: "pet-health", label: "宠物健康" },
-] as const;
-
-export const NAV_ITEMS = [
-  { label: "首页", href: "#top" },
-  { label: "关于我们", href: "#about" },
-  { label: "产品与应用", href: "#products" },
-  { label: "行业洞察", href: "#insights" },
-  { label: "新闻资讯", href: "#news" },
-  { label: "联系我们", href: "#contact" },
-] as const;
+export {
+  COPYRIGHT,
+  CTA,
+  FOOTER_COLUMNS,
+  NAV_ITEMS,
+  PRODUCT_MENU,
+  type FooterLink,
+} from "./shell-content";
 
 export const HERO = {
   headline: ["Global ingredients", "Your next breakthrough."],
@@ -51,11 +42,6 @@ export const ABOUT = {
     "我们经过三十余年的发展和经验积累，已成为全球范围内同行业中具有影响力的公司之一。",
   ],
   cta: { label: "更多", href: "#campus" },
-} as const;
-
-export const CTA = {
-  ...FIGMA_CTA,
-  title: "一起开启下一个突破",
 } as const;
 
 export const PRODUCTS_CTA_SUBTITLE =
@@ -95,30 +81,6 @@ export const NEWS: readonly { title: string; details: readonly string[] }[] = [
     title: "4. PCT 2027 个人护理品技术高峰论坛",
     details: ["2027 年 7 月"],
   },
-];
-
-export type FooterLink = {
-  label: string;
-  page?: "about" | "products" | "insights" | "news" | "contact";
-};
-
-export const FOOTER_COLUMNS: readonly { heading: string; links: readonly FooterLink[] }[] = [
-  {
-    heading: "公司",
-    links: [
-      { label: "关于我们", page: "about" },
-      { label: "产品与应用", page: "products" },
-      { label: "联系我们", page: "contact" },
-    ],
-  },
-  {
-    heading: "资讯与资源",
-    links: [
-      { label: "行业洞察", page: "insights" },
-      { label: "新闻资讯", page: "news" },
-    ],
-  },
-  { heading: "法律与合规", links: [{ label: "隐私声明" }, { label: "合规准则" }] },
 ];
 
 export const OFFICE_MAP_PINS: readonly { left: number; top: number }[] = [

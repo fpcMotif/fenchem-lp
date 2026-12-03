@@ -12,8 +12,7 @@ import {
   type CompanyNewsItem,
   type DomesticShow,
 } from "./news-data";
-import { ProductsBanner, ProductsBannerImage } from "./products-view";
-import { SubPageNav, kitStyles } from "./subpage-kit";
+import { ProductsBanner, ProductsBannerImage, SubPageNav, kitStyles } from "./subpage-kit";
 import { color } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.12)";

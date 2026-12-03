@@ -44,8 +44,14 @@ export default defineConfig({
                 },
                 {
                   name: "oos1-core",
-                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](hero-grade\.tsx$|variant-o[\\/](content|vectors)\.[tj]sx?$|shared[\\/](flow|product-summary|intro|collapse|footer-content|navigation-and-headline|corporate-presentations|news-accordion|corporate-sections|liquid-image|webgl)\.[tj]sx?$|variant-oos1[\\/](index|content|tokens\.stylex|rise-reveal|contact-cta|subpage-kit|use-active-section|balanced-columns|hero-blob-twist)\.[tj]sx?$)/,
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](shared[\\/](flow|collapse|footer-content|use-in-view)\.[tj]sx?$|variant-oos1[\\/](index|shell-content|tokens\.stylex|rise-reveal|contact-cta|subpage-kit|use-active-section|balanced-columns)\.[tj]sx?$)/,
                   priority: 35,
+                  minSize: 0,
+                },
+                {
+                  name: "oos1-home",
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/](hero-grade\.tsx$|shared[\\/](product-summary|news-accordion|liquid-image|webgl)\.[tj]sx?$|variant-oos1[\\/](home-view|content|hero-blob-twist)\.[tj]sx?$)/,
+                  priority: 30,
                   minSize: 0,
                 },
                 {
@@ -62,13 +68,13 @@ export default defineConfig({
                 },
                 {
                   name: "oos1-insights",
-                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](insights-view|insights-data|codex-bookmark-rail)\.[tj]sx?$/,
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](insights-view|insights-data)\.[tj]sx?$/,
                   priority: 30,
                   minSize: 0,
                 },
                 {
                   name: "oos1-contact",
-                  test: /(node_modules[\\/](sonner|next-themes)[\\/]|packages[\\/]ui[\\/]src[\\/]components[\\/]sonner\.tsx$|apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](contact-view|contact-data)\.[tj]sx?$)/,
+                  test: /apps[\\/]web[\\/]src[\\/]components[\\/]prototype[\\/]variant-oos1[\\/](contact-view|contact-data)\.[tj]sx?$/,
                   priority: 30,
                   minSize: 0,
                 },

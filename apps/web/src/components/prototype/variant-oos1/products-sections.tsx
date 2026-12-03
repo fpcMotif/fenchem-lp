@@ -1,5 +1,4 @@
 import { Collapse } from "../shared/collapse";
-import { m, useInstantLayoutTransition } from "motion/react";
 import { ChevronDown, Plus } from "lucide-react";
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
@@ -383,6 +382,13 @@ const styles = stylex.create({
   },
   toggleGlyph: {
     display: "flex",
+    transform: "rotate(0deg)",
+    transitionProperty: "transform",
+    transitionDuration: { default: "0ms", [breakpoints.motionOk]: "260ms" },
+    transitionTimingFunction: ease.out,
+  },
+  toggleGlyphOpen: {
+    transform: "rotate(45deg)",
   },
   ledgerPanelClip: {
     overflow: "hidden",
@@ -763,6 +769,7 @@ const styles = stylex.create({
     position: "absolute",
     inset: 0,
     pointerEvents: "none",
+    transformOrigin: "top left",
     borderStartStartRadius: { default: 9, [LG]: 12 },
     borderEndStartRadius: { default: 9, [LG]: 12 },
     borderStartEndRadius: { default: 9, [LG]: 0 },
@@ -951,20 +958,14 @@ function Inci({ text }: { text: string }) {
 }
 
 function ToggleIcon({ open }: { open: boolean }) {
-  const reduce = useReducedMotion();
   return (
     <span
       aria-hidden="true"
       {...stylex.props(styles.toggle, open && styles.toggleOpen, styles.colToggle)}
     >
-      <m.span
-        {...stylex.props(styles.toggleGlyph)}
-        initial={false}
-        animate={{ rotate: open ? 45 : 0 }}
-        transition={reduce ? { duration: 0 } : { type: "spring", duration: 0.3, bounce: 0 }}
-      >
+      <span {...stylex.props(styles.toggleGlyph, open && styles.toggleGlyphOpen)}>
         <Plus size={16} strokeWidth={1.5} absoluteStrokeWidth />
-      </m.span>
+      </span>
     </span>
   );
 }
@@ -1028,11 +1029,7 @@ function LedgerRow({
   const panelId = useId();
 
   return (
-    <m.li
-      layout="position"
-      transition={{ duration: 0.26, ease: EASE }}
-      {...stylex.props(styles.ledgerRow, open && styles.ledgerRowOpen)}
-    >
+    <li {...stylex.props(styles.ledgerRow, open && styles.ledgerRowOpen)}>
       <h3 {...stylex.props(styles.ledgerHeading, stylex.defaultMarker())}>
         <button
           type="button"
@@ -1073,7 +1070,6 @@ function LedgerRow({
         id={panelId}
         {...stylex.props(styles.ledgerPanelClip)}
         open={open}
-
         transition={{ duration: reduce ? 0 : 0.28, ease: EASE }}
       >
         <div {...stylex.props(styles.ledgerGrid, styles.ledgerPanel)}>
@@ -1081,7 +1077,7 @@ function LedgerRow({
           <MaterialTable items={group.items} specLabel={specLabel} featuresLabel={featuresLabel} />
         </div>
       </Collapse>
-    </m.li>
+    </li>
   );
 }
 
@@ -1150,12 +1146,11 @@ export function ProductCatalog({ categoryId }: { categoryId: string }) {
   const specLabel = catalog?.specLabel ?? "核心规格/成分";
   const featuresLabel = catalog?.featuresLabel ?? "产品介绍";
   const [openIndex, setOpenIndex] = useState<number | null>(() => (groups.length === 1 ? 0 : null));
-  const startInstantLayout = useInstantLayoutTransition();
 
   const toggle = (index: number, trigger: HTMLElement) => {
     if (openIndex !== null && openIndex < index) {
       const triggerTop = trigger.getBoundingClientRect().top;
-      startInstantLayout(() => flushSync(() => setOpenIndex(null)));
+      flushSync(() => setOpenIndex(null));
       window.scrollBy({
         top: trigger.getBoundingClientRect().top - triggerTop,
         behavior: "instant",
@@ -1220,22 +1215,51 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
   );
   const area = browse.area;
   const selectedId = browse.status === "showing" ? browse.selectedId : undefined;
-  const [filterOpen, setFilterOpen] = useState(false);
+  const filterKey = `${categoryId}:${area}`;
+  const [openForKey, setOpenForKey] = useState<string | null>(null);
+  const filterOpen = openForKey === filterKey;
   const filterRef = useRef<HTMLDivElement>(null);
+  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const prevIndicatorRectRef = useRef<DOMRect | null>(null);
 
   useEffect(() => {
-    setFilterOpen(false);
-  }, [area, categoryId]);
+    const el = indicatorRef.current;
+    if (!el) return;
+    const nextRect = el.getBoundingClientRect();
+    const prevRect = prevIndicatorRectRef.current;
+    prevIndicatorRectRef.current = nextRect;
+    if (!prevRect || reduce || typeof el.animate !== "function") return;
+    if (nextRect.width <= 0 || nextRect.height <= 0) return;
+    const dx = prevRect.left - nextRect.left;
+    const dy = prevRect.top - nextRect.top;
+    const sx = prevRect.width / nextRect.width;
+    const sy = prevRect.height / nextRect.height;
+    if (
+      Math.abs(dx) < 0.5 &&
+      Math.abs(dy) < 0.5 &&
+      Math.abs(sx - 1) < 0.01 &&
+      Math.abs(sy - 1) < 0.01
+    ) {
+      return;
+    }
+    el.animate(
+      [
+        { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})` },
+        { transform: "translate3d(0, 0, 0) scale(1, 1)" },
+      ],
+      { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+    );
+  }, [selectedId, area, categoryId, reduce]);
 
   useEffect(() => {
     if (!filterOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && filterRef.current?.contains(target)) return;
-      setFilterOpen(false);
+      setOpenForKey(null);
     };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setFilterOpen(false);
+      if (event.key === "Escape") setOpenForKey(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -1395,7 +1419,7 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
               aria-haspopup="listbox"
               aria-expanded={filterOpen}
               aria-controls={`${uid}-solutions`}
-              onClick={() => setFilterOpen((open) => !open)}
+              onClick={() => setOpenForKey((prev) => (prev === filterKey ? null : filterKey))}
               {...stylex.props(styles.solutionFilterButton)}
             >
               <span {...stylex.props(styles.solutionFilterLabel)}>{selected.title}</span>
@@ -1410,47 +1434,49 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                 )}
               />
             </button>
-            <ul
-              id={`${uid}-solutions`}
-              role="listbox"
-              aria-label="应用方案"
-              hidden={!filterOpen}
-              {...stylex.props(styles.solutionFilterMenu)}
-            >
-              {scope.map((item) => {
-                const isSelected = item.id === selected.id;
-                return (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      role="option"
-                      aria-selected={isSelected}
-                      onClick={() => {
-                        send({ type: "pickSolution", id: item.id });
-                        setFilterOpen(false);
-                      }}
-                      {...stylex.props(
-                        styles.solutionFilterOption,
-                        isSelected && styles.solutionFilterOptionSelected,
-                      )}
-                    >
-                      <span {...stylex.props(styles.solutionFilterOptionTitle)}>{item.title}</span>
-                      <span {...stylex.props(styles.solutionFilterOptionMeta)}>
-                        {item.functions.join(" · ")}
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+            {filterOpen ? (
+              <ul
+                id={`${uid}-solutions`}
+                role="listbox"
+                aria-label="应用方案"
+                {...stylex.props(styles.solutionFilterMenu)}
+              >
+                {scope.map((item) => {
+                  const isSelected = item.id === selected.id;
+                  return (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={isSelected}
+                        onClick={() => {
+                          send({ type: "pickSolution", id: item.id });
+                          setOpenForKey(null);
+                        }}
+                        {...stylex.props(
+                          styles.solutionFilterOption,
+                          isSelected && styles.solutionFilterOptionSelected,
+                        )}
+                      >
+                        <span {...stylex.props(styles.solutionFilterOptionTitle)}>
+                          {item.title}
+                        </span>
+                        <span {...stylex.props(styles.solutionFilterOptionMeta)}>
+                          {item.functions.join(" · ")}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
           </div>
         ) : null}
         {selected ? (
           <div {...stylex.props(styles.browser)}>
             <div {...stylex.props(styles.railFrame)}>
-              <m.div
+              <div
                 ref={railRef}
-                layoutScroll
                 role="tablist"
                 aria-label="应用方案"
                 aria-orientation="vertical"
@@ -1476,13 +1502,7 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                       )}
                     >
                       {isSelected && (
-                        <m.span
-                          layoutId={`${uid}-solution-tab`}
-                          transition={
-                            reduce ? { duration: 0 } : { type: "spring", duration: 0.32, bounce: 0 }
-                          }
-                          {...stylex.props(styles.tabIndicator)}
-                        />
+                        <span ref={indicatorRef} {...stylex.props(styles.tabIndicator)} />
                       )}
                       <span {...stylex.props(styles.tabText)}>
                         <span
@@ -1495,7 +1515,7 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                     </button>
                   );
                 })}
-              </m.div>
+              </div>
               <div ref={railBarRef} aria-hidden="true" {...stylex.props(styles.railBar)}>
                 <div ref={railThumbRef} {...stylex.props(styles.railThumb)} />
               </div>

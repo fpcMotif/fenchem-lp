@@ -17,7 +17,7 @@ import { useBalancedColumns } from "./balanced-columns";
 import { CampusCarousel } from "./campus-carousel";
 import { CAMPUS_GALLERY } from "./campus-gallery";
 import { ContactCta } from "./contact-cta";
-import { CTA } from "./content";
+import { CTA } from "./shell-content";
 import { CultureScenes } from "./culture-scenes";
 import { HistoryTimeline } from "./history-timeline";
 import { Reveal, SubPageNav, kitStyles } from "./subpage-kit";
