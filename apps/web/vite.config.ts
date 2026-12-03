@@ -6,7 +6,33 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
+import { oos1PreactPlugin } from "./oos1-preact-plugin";
 import { stylexSplitPlugin } from "./stylex-split-plugin";
+
+const stylexOptions: Parameters<typeof stylexRs>[0] = {
+  // Build: splice the atomic CSS into src/index.css at the `@stylex;` marker
+  // (deterministic single stylesheet). Dev: rolldown-vite serves raw <link>
+  // CSS straight from disk, bypassing plugin load hooks, so placeholder
+  // inlining never reaches the browser — instead __root.tsx links
+  // /stylex.css, which this plugin's dev middleware fills with the
+  // collected rules (same pattern as the old /virtual:stylex.css).
+  useCssPlaceholder: process.env.NODE_ENV === "production",
+  useCSSLayers: true,
+  rsOptions: {
+    dev: process.env.NODE_ENV !== "production",
+    runtimeInjection: false,
+    enableInlinedConditionalMerge: true,
+    treeshakeCompensation: true,
+    enableDebugClassNames: false,
+    enableDevClassNames: false,
+    unstable_moduleResolution: {
+      type: "commonJS",
+      rootDir: fileURLToPath(new URL("../..", import.meta.url)),
+    },
+  },
+};
+
+const stylexSplit = stylexSplitPlugin();
 
 export default defineConfig({
   server: {
@@ -95,31 +121,11 @@ export default defineConfig({
     modulePreload: false,
   },
   plugins: [
-    stylexRs({
-      // Build: splice the atomic CSS into src/index.css at the `@stylex;` marker
-      // (deterministic single stylesheet). Dev: rolldown-vite serves raw <link>
-      // CSS straight from disk, bypassing plugin load hooks, so placeholder
-      // inlining never reaches the browser — instead __root.tsx links
-      // /stylex.css, which this plugin's dev middleware fills with the
-      // collected rules (same pattern as the old /virtual:stylex.css).
-      useCssPlaceholder: process.env.NODE_ENV === "production",
-      useCSSLayers: true,
-      rsOptions: {
-        dev: process.env.NODE_ENV !== "production",
-        runtimeInjection: false,
-        enableInlinedConditionalMerge: true,
-        treeshakeCompensation: true,
-        enableDebugClassNames: false,
-        enableDevClassNames: false,
-        unstable_moduleResolution: {
-          type: "commonJS",
-          rootDir: fileURLToPath(new URL("../..", import.meta.url)),
-        },
-      },
-    }),
+    stylexRs(stylexOptions),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart(),
     viteReact(),
-    stylexSplitPlugin(),
+    stylexSplit,
+    oos1PreactPlugin(stylexOptions, () => stylexSplit.api.clientPlaceholders()),
   ],
 });
