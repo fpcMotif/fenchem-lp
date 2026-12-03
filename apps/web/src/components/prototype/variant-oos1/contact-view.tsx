@@ -1,23 +1,7 @@
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { ArrowRight, Check, CheckCircle2, Copy, Download, MapPin, Plus } from "lucide-react";
-import { AnimatePresence, m } from "motion/react";
-import {
-  Suspense,
-  lazy,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type SubmitEvent,
-} from "react";
-import { toast } from "sonner";
-
-const LazyToaster = lazy(() =>
-  import("@fenchem-lp/ui/components/sonner").then((module) => ({ default: module.Toaster })),
-);
-
-import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
+import { ArrowRight, Check, CheckCircle2, Copy, Download, MapPin, Plus, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState, type ReactNode, type SubmitEvent } from "react";
 
 import { Flow } from "../shared/flow";
 import { ContactCta } from "./contact-cta";
@@ -73,6 +57,16 @@ const answerFade = stylex.keyframes({
 
 const answerRise = stylex.keyframes({
   "0%": { opacity: 0, transform: "translateY(-4px)" },
+  "100%": { opacity: 1, transform: "none" },
+});
+
+const swapRise = stylex.keyframes({
+  "0%": { opacity: 0, transform: "translateY(12px)", filter: "blur(4px)" },
+  "100%": { opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" },
+});
+
+const toastRise = stylex.keyframes({
+  "0%": { opacity: 0, transform: "translateY(8px)" },
   "100%": { opacity: 1, transform: "none" },
 });
 
@@ -436,6 +430,70 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     flexGrow: 1,
+    animationName: { default: answerFade, [breakpoints.motionOk]: swapRise },
+    animationDuration: "300ms",
+    animationTimingFunction: ease.out,
+  },
+  toastRegion: {
+    position: "fixed",
+    insetInlineEnd: { default: 16, [breakpoints.md]: 24 },
+    bottom: { default: 16, [breakpoints.md]: 24 },
+    zIndex: 60,
+    maxWidth: "min(360px, calc(100vw - 32px))",
+    pointerEvents: "none",
+  },
+  toastCard: {
+    pointerEvents: "auto",
+    display: "flex",
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+    gap: 12,
+    paddingBlock: 14,
+    paddingInline: 16,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: HAIRLINE,
+    borderRadius: 10,
+    backgroundColor: colors.paper,
+    color: color.ink,
+    boxShadow: "0 16px 36px -14px rgba(11, 42, 92, 0.24), 0 1px 3px rgba(11, 42, 92, 0.08)",
+    animationName: { default: answerFade, [breakpoints.motionOk]: toastRise },
+    animationDuration: "220ms",
+    animationTimingFunction: ease.out,
+  },
+  toastBody: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 4,
+    minWidth: 0,
+  },
+  toastTitle: {
+    margin: 0,
+    fontSize: 14,
+    fontWeight: 600,
+    lineHeight: 1.4,
+    color: color.ink,
+  },
+  toastDesc: {
+    margin: 0,
+    fontSize: 13,
+    lineHeight: 1.5,
+    color: color.bodyText,
+  },
+  toastClose: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    width: 24,
+    height: 24,
+    margin: -2,
+    padding: 0,
+    borderWidth: 0,
+    borderRadius: 6,
+    backgroundColor: { default: "transparent", ":hover": BLUE_WASH },
+    color: color.bodyText,
+    cursor: "pointer",
   },
   done: {
     display: "flex",
@@ -1002,50 +1060,39 @@ function InquiryForm() {
   const [returning, setReturning] = useState(false);
   const [lockedHeight, setLockedHeight] = useState(0);
   const frameRef = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-
-  const offset = (px: number) =>
-    reduce ? {} : { transform: `translateY(${px}px)`, filter: "blur(4px)" };
 
   return (
     <div
       ref={frameRef}
       {...stylex.props(styles.swapFrame, submitted && dynamic.minHeight(lockedHeight))}
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <m.div
-          key={submitted ? "submitted" : "form"}
-          initial={{ opacity: 0, ...offset(12) }}
-          animate={{ opacity: 1, transform: "translateY(0px)", filter: "blur(0px)" }}
-          exit={{ opacity: 0, ...offset(-12), transition: { duration: 0.15, ease: "easeOut" } }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
-          {...stylex.props(styles.swapItem)}
-        >
-          {submitted ? (
-            <InquirySubmitted
-              onReset={() => {
-                setReturning(true);
-                setSubmitted(false);
-              }}
-            />
-          ) : (
-            <InquiryFields
-              subjectId={subjectId}
-              onSubjectChange={setSubjectId}
-              onSubmit={() => {
-                setLockedHeight(frameRef.current?.offsetHeight ?? 0);
-                setSubmitted(true);
-              }}
-              focusOnMount={returning}
-            />
-          )}
-        </m.div>
-      </AnimatePresence>
+      <div key={submitted ? "submitted" : "form"} {...stylex.props(styles.swapItem)}>
+        {submitted ? (
+          <InquirySubmitted
+            onReset={() => {
+              setReturning(true);
+              setSubmitted(false);
+            }}
+          />
+        ) : (
+          <InquiryFields
+            subjectId={subjectId}
+            onSubjectChange={setSubjectId}
+            onSubmit={() => {
+              setLockedHeight(frameRef.current?.offsetHeight ?? 0);
+              setSubmitted(true);
+            }}
+            focusOnMount={returning}
+          />
+        )}
+      </div>
     </div>
   );
 }
 
-function Inquiry() {
+type ToastNotice = { id: number; title: string; description?: string };
+
+function Inquiry({ onNotify }: { onNotify: (title: string, description?: string) => void }) {
   return (
     <section
       id="contact"
@@ -1097,9 +1144,10 @@ function Inquiry() {
             <button
               type="button"
               onClick={() =>
-                toast("企业画册 PDF 正在更新", {
-                  description: "可在表单中备注索取，我们会通过邮件发送最新版本。",
-                })
+                onNotify(
+                  "企业画册 PDF 正在更新",
+                  "可在表单中备注索取，我们会通过邮件发送最新版本。",
+                )
               }
               {...stylex.props(styles.brochureButton, kitStyles.focusRing)}
             >
@@ -1177,13 +1225,13 @@ function MapPlaceholder() {
   );
 }
 
-function Visit() {
+function Visit({ onNotify }: { onNotify: (title: string, description?: string) => void }) {
   const copyAddress = async () => {
     try {
       await navigator.clipboard.writeText(VISIT_LOCATION.address);
-      toast("地址已复制", { description: VISIT_LOCATION.address });
+      onNotify("地址已复制", VISIT_LOCATION.address);
     } catch {
-      toast("复制失败，请手动复制", { description: VISIT_LOCATION.address });
+      onNotify("复制失败，请手动复制", VISIT_LOCATION.address);
     }
   };
 
@@ -1302,6 +1350,38 @@ function Faq() {
 }
 
 export function ContactView({ onNavigateHome }: { onNavigateHome: (target?: string) => void }) {
+  const [notice, setNotice] = useState<ToastNotice | null>(null);
+  const timerRef = useRef<number | null>(null);
+  const nextIdRef = useRef(0);
+
+  const dismissNotice = useCallback(() => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    setNotice(null);
+  }, []);
+
+  const notify = useCallback((title: string, description?: string) => {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    nextIdRef.current += 1;
+    setNotice({ id: nextIdRef.current, title, description });
+    timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
+      setNotice(null);
+    }, 4000);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
   return (
     <div id="contact-top" lang="zh-CN" {...stylex.props(kitStyles.root)}>
       <SubPageBanner
@@ -1320,15 +1400,37 @@ export function ContactView({ onNavigateHome }: { onNavigateHome: (target?: stri
         chipsLabel="本页导航"
         onNavigateHome={onNavigateHome}
       />
-      <Inquiry />
-      <Visit />
+      <Inquiry onNotify={notify} />
+      <Visit onNotify={notify} />
       <Faq />
       <Flow>
         <ContactCta actions={[{ label: "在线咨询", href: "#contact" }]} />
       </Flow>
-      <Suspense fallback={null}>
-        <LazyToaster richColors />
-      </Suspense>
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        {...stylex.props(styles.toastRegion)}
+      >
+        {notice ? (
+          <div key={notice.id} {...stylex.props(styles.toastCard)}>
+            <div {...stylex.props(styles.toastBody)}>
+              <p {...stylex.props(styles.toastTitle)}>{notice.title}</p>
+              {notice.description ? (
+                <p {...stylex.props(styles.toastDesc)}>{notice.description}</p>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              aria-label="关闭提示"
+              onClick={dismissNotice}
+              {...stylex.props(styles.toastClose, kitStyles.focusRing)}
+            >
+              <X size={14} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

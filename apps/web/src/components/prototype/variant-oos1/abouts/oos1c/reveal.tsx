@@ -1,5 +1,5 @@
 import * as stylex from "@stylexjs/stylex";
-import { useInView } from "motion/react";
+import { useInView } from "../../../shared/use-in-view";
 import { type ReactNode, useRef } from "react";
 
 import { ease, mq } from "./tokens.stylex";

@@ -1,6 +1,6 @@
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { useInView } from "motion/react";
+import { useInView } from "../shared/use-in-view";
 import { type KeyboardEvent, type PointerEvent, type WheelEvent, useRef, useState } from "react";
 
 import { CAMPUS_GALLERY } from "./campus-gallery";

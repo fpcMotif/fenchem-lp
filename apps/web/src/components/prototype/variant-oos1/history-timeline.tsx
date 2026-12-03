@@ -1,23 +1,7 @@
 import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import {
-  type MotionValue,
-  m,
-  useMotionValue,
-  useMotionValueEvent,
-  useScroll,
-  useSpring,
-} from "motion/react";
-import {
-  type RefObject,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { type RefObject, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
@@ -460,10 +444,8 @@ function useFitsPinned(
   return fits;
 }
 
-function Odometer({ year }: { year: MotionValue<number> }) {
-  const [value, setValue] = useState(() => year.get());
-  useMotionValueEvent(year, "change", setValue);
-  const digits = String(value).split("").map(Number);
+function Odometer({ year }: { year: number }) {
+  const digits = String(year).split("").map(Number);
 
   return (
     <span aria-hidden="true" {...stylex.props(styles.odometer)}>
@@ -482,12 +464,16 @@ function Odometer({ year }: { year: MotionValue<number> }) {
 
 function HelixGraphic({
   helix,
-  draw,
   lit,
+  strandARef,
+  strandBRef,
+  initialDashOffset,
 }: {
   helix: Helix;
-  draw: MotionValue<number>;
   lit: number;
+  strandARef: RefObject<SVGPathElement | null>;
+  strandBRef: RefObject<SVGPathElement | null>;
+  initialDashOffset: number;
 }) {
   const fadeId = `${useId().replaceAll(":", "")}-fade`;
   const lastX = helix.nodes[helix.nodes.length - 1].x;
@@ -525,15 +511,21 @@ function HelixGraphic({
         <path d={helix.strandB} {...stylex.props(styles.strandTrack, styles.trackMint)} />
         <path d={helix.strandA} {...stylex.props(styles.strandTrack, styles.trackBlue)} />
       </g>
-      <m.path
+      <path
+        ref={strandBRef}
         d={helix.strandB}
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={initialDashOffset}
         {...stylex.props(styles.strand, styles.strandMint)}
-        style={{ pathLength: draw }}
       />
-      <m.path
+      <path
+        ref={strandARef}
         d={helix.strandA}
+        pathLength={1}
+        strokeDasharray="1 1"
+        strokeDashoffset={initialDashOffset}
         {...stylex.props(styles.strand, styles.strandBlue)}
-        style={{ pathLength: draw }}
       />
       {helix.nodes.map((node, index) => {
         const isLit = index < lit;
@@ -644,53 +636,102 @@ export function HistoryTimeline({
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const helixRowRef = useRef<HTMLDivElement>(null);
+  const strandARef = useRef<SVGPathElement>(null);
+  const strandBRef = useRef<SVGPathElement>(null);
   const reduce = useReducedMotion();
   const headerRef = useRef<HTMLDivElement>(null);
   const fitsPinned = useFitsPinned(headerRef, viewportRef, stickyTop);
   const pinned = usePinnable() && !reduce && fitsPinned;
   const geometry = useGeometry(trackRef, helixRowRef, viewportRef);
 
-  const x = useMotionValue(0);
-  const draw = useMotionValue(0);
-  const year = useMotionValue<number>(FIRST_YEAR);
+  const [year, setYear] = useState<number>(FIRST_YEAR);
   const [lit, setLit] = useState(1);
   const [edges, setEdges] = useState({ start: true, end: false });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: [`start ${stickyTop}px`, "end end"],
-  });
-  const pinnedProgress = useSpring(scrollYProgress, PIN_SPRING);
-  const { scrollXProgress } = useScroll({ container: viewportRef });
-
-  const sync = useCallback(() => {
+  useEffect(() => {
     if (!geometry) return;
-    const raw = pinned ? pinnedProgress.get() : scrollXProgress.get();
-    const p = raw >= END_SNAP ? 1 : Math.max(0, raw);
     const { helix, nodeXs, distance } = geometry;
     const first = nodeXs[0];
-    const tip = first + p * (nodeXs[nodeXs.length - 1] - first);
+    const span = nodeXs[nodeXs.length - 1] - first;
 
-    x.set(pinned ? -p * distance : 0);
-    draw.set(reduce ? 1 : fractionAt(helix, tip));
-    year.set(yearAt(nodeXs, YEARS, tip));
-    setLit(reduce ? MILESTONES.length : litCountAt(nodeXs, tip));
-    setEdges((current) => {
-      const next = { start: p <= 0.001, end: p >= 1 };
-      return current.start === next.start && current.end === next.end ? current : next;
-    });
-  }, [draw, geometry, pinned, pinnedProgress, reduce, scrollXProgress, x, year]);
+    const readTarget = () => {
+      if (pinned) {
+        const section = sectionRef.current;
+        if (!section) return 0;
+        const rect = section.getBoundingClientRect();
+        const travel = section.offsetHeight - (window.innerHeight - stickyTop);
+        if (travel <= 0) return 0;
+        return Math.min(1, Math.max(0, (stickyTop - rect.top) / travel));
+      }
+      const viewport = viewportRef.current;
+      if (!viewport) return 0;
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      if (maxScroll <= 0) return 0;
+      return Math.min(1, Math.max(0, viewport.scrollLeft / maxScroll));
+    };
 
-  useMotionValueEvent(pinnedProgress, "change", () => {
-    if (pinned) sync();
-  });
-  useMotionValueEvent(scrollXProgress, "change", () => {
-    if (!pinned) sync();
-  });
-  useEffect(() => {
-    const frame = requestAnimationFrame(sync);
-    return () => cancelAnimationFrame(frame);
-  }, [sync]);
+    let pos = readTarget();
+    let vel = 0;
+    let lastTime = 0;
+    let rafId = 0;
+
+    const apply = (rawPos: number) => {
+      const p = rawPos >= END_SNAP ? 1 : Math.max(0, rawPos);
+      const tip = first + p * span;
+      if (trackRef.current) {
+        trackRef.current.style.transform = pinned ? `translate3d(${-p * distance}px, 0, 0)` : "";
+      }
+      const draw = reduce ? 1 : fractionAt(helix, tip);
+      const dashOffset = String(1 - draw);
+      if (strandARef.current) strandARef.current.style.strokeDashoffset = dashOffset;
+      if (strandBRef.current) strandBRef.current.style.strokeDashoffset = dashOffset;
+      setYear(yearAt(nodeXs, YEARS, tip));
+      setLit(reduce ? MILESTONES.length : litCountAt(nodeXs, tip));
+      setEdges((current) => {
+        const next = { start: p <= 0.001, end: p >= 1 };
+        return current.start === next.start && current.end === next.end ? current : next;
+      });
+    };
+
+    const tick = (now: number) => {
+      rafId = 0;
+      const target = readTarget();
+      if (pinned && !reduce) {
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 1 / 60;
+        lastTime = now;
+        const accel = -PIN_SPRING.stiffness * (pos - target) - PIN_SPRING.damping * vel;
+        vel += accel * dt;
+        pos += vel * dt;
+        if (
+          Math.abs(target - pos) <= PIN_SPRING.restDelta &&
+          Math.abs(vel) <= PIN_SPRING.restDelta
+        ) {
+          pos = target;
+          vel = 0;
+          lastTime = 0;
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      } else {
+        pos = target;
+        vel = 0;
+        lastTime = 0;
+      }
+      apply(pos);
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    };
+
+    schedule();
+    const scrollTarget = pinned ? window : viewportRef.current;
+    scrollTarget?.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      scrollTarget?.removeEventListener("scroll", schedule);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, [geometry, pinned, reduce, stickyTop]);
 
   const stepBy = (direction: number) => {
     const viewport = viewportRef.current;
@@ -735,13 +776,21 @@ export function HistoryTimeline({
           tabIndex={pinned ? undefined : 0}
           {...stylex.props(styles.viewport, pinned ? styles.viewportPinned : styles.viewportFree)}
         >
-          <m.div ref={trackRef} {...stylex.props(styles.track)} style={{ x }}>
+          <div ref={trackRef} {...stylex.props(styles.track)}>
             <div
               ref={helixRowRef}
               aria-hidden="true"
               {...stylex.props(styles.helixRow, dynamic.span(MILESTONES.length))}
             >
-              {geometry ? <HelixGraphic helix={geometry.helix} draw={draw} lit={lit} /> : null}
+              {geometry ? (
+                <HelixGraphic
+                  helix={geometry.helix}
+                  lit={lit}
+                  strandARef={strandARef}
+                  strandBRef={strandBRef}
+                  initialDashOffset={reduce ? 0 : 1}
+                />
+              ) : null}
             </div>
             <ol {...stylex.props(styles.list)}>
               {MILESTONES.map((milestone, index) => {
@@ -812,7 +861,7 @@ export function HistoryTimeline({
                 );
               })}
             </ol>
-          </m.div>
+          </div>
         </div>
 
         {pinned ? null : (
