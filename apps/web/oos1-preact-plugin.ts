@@ -12,6 +12,7 @@ export function oos1PreactPlugin(
   clientPlaceholders: () => ReadonlyMap<string, string>,
 ): Plugin {
   const appRoot = fileURLToPath(new URL(".", import.meta.url));
+  const lucideIconShim = fileURLToPath(new URL("./src/lib/preact-lucide-icon.ts", import.meta.url));
   const reactShim = fileURLToPath(new URL("./src/lib/preact-react.ts", import.meta.url));
   const reactDomShim = fileURLToPath(new URL("./src/lib/preact-dom.ts", import.meta.url));
   const reactDomClientShim = fileURLToPath(
@@ -50,9 +51,21 @@ export function oos1PreactPlugin(
               { find: /^react\/jsx-runtime$/, replacement: "preact/jsx-runtime" },
               { find: /^react\/jsx-dev-runtime$/, replacement: "preact/jsx-dev-runtime" },
               { find: /^react$/, replacement: reactShim },
+              { find: /^\.\.\/createLucideIcon\.mjs$/, replacement: lucideIconShim },
             ],
           },
-          plugins: [stylexRs(stylexOptions)],
+          plugins: [
+            stylexRs(stylexOptions),
+            {
+              name: "fenchem-oos1-preact-no-preload-helper",
+              enforce: "pre",
+              load(id) {
+                if (id === "\0vite/preload-helper.js") {
+                  return "export const __vitePreload = (load) => load();";
+                }
+              },
+            },
+          ],
           build: {
             write: false,
             emptyOutDir: false,
@@ -65,11 +78,11 @@ export function oos1PreactPlugin(
                 entryFileNames: "assets/[name]-[hash].js",
                 chunkFileNames: "assets/p-[name]-[hash].js",
                 codeSplitting: {
+                  includeDependenciesRecursively: false,
                   groups: [
                     {
-                      name: "oos1-preact-kit",
-                      minShareCount: 4,
-                      priority: 10,
+                      name: "oos1-common",
+                      test: /variant-oos1[\\/](subpage-kit|contact-cta|balanced-columns|rise-reveal)\.tsx?$|prototype[\\/](shared[\\/](collapse|use-in-view)\.tsx?|motion-constants\.ts)$|lib[\\/]preact-dom\.ts$|lucide-react[\\/]dist[\\/]esm[\\/]icons[\\/](plus|chevron-down|chevron-right)\.mjs$/,
                     },
                   ],
                 },
