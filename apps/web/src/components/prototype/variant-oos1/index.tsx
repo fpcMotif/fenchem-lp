@@ -17,6 +17,7 @@ import {
 
 import { INTRO_REVEAL_MS, introStyles, useIntro } from "@/components/prototype/shared/intro";
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
+import { getOos1PageCssHref, type Oos1CssKey } from "@/lib/oos1-css-manifest";
 import { useOos1Search } from "@/lib/oos1-search";
 
 import { Flow } from "../shared/flow";
@@ -1010,6 +1011,20 @@ export async function preloadOos1View(page?: string | null): Promise<void> {
   await VIEW_LOADERS[target]?.();
 }
 
+function ensureOos1Css(key: Oos1CssKey) {
+  if (import.meta.env.DEV || typeof document === "undefined") return;
+  if (key !== "dialog" && document.querySelector(`style[data-critical-css="oos1:${key}"]`)) {
+    return;
+  }
+  if (document.querySelector(`link[data-oos1-css="${key}"]`)) return;
+  const href = getOos1PageCssHref(key);
+  if (!href) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = href;
+  link.setAttribute("data-oos1-css", key);
+  document.head.appendChild(link);
+}
 export function VariantOOS1({
   AboutPage,
   ProductsPage,
@@ -1050,6 +1065,7 @@ export function VariantOOS1({
   const [productsCategory, setProductsCategory] = useState<{ id: string }>();
 
   const handleNavigate = (targetView: View, targetId?: string, category?: string) => {
+    ensureOos1Css(targetView);
     if (category) setProductsCategory({ id: category });
     setView(targetView);
     if (typeof window !== "undefined") {
@@ -1070,7 +1086,10 @@ export function VariantOOS1({
     }
   };
 
-  const openContactDialog = () => setContactModalOpen(true);
+  const openContactDialog = () => {
+    ensureOos1Css("dialog");
+    setContactModalOpen(true);
+  };
   const prefetchView = (targetView: View) => {
     if (targetView === view) return;
     void VIEW_LOADERS[targetView]?.();
@@ -1092,7 +1111,9 @@ export function VariantOOS1({
   useEffect(() => {
     const onPopState = () => {
       const params = new URLSearchParams(window.location.search);
-      setView(viewFromPage(params.get("page"), startView));
+      const nextView = viewFromPage(params.get("page"), startView);
+      ensureOos1Css(nextView);
+      setView(nextView);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
