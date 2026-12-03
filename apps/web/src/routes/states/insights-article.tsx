@@ -13,11 +13,13 @@ const VALID_STATE_IDS = new Set([
   "expanded-minimal",
 ]);
 
-const LazyInsightsArticleStatePage = lazy(() =>
-  import("./-insights-article-page").then((module) => ({
-    default: module.InsightsArticleStatePage,
-  })),
-);
+const LazyInsightsArticleStatePage = import.meta.env.DEV
+  ? lazy(() =>
+      import("./-insights-article-page").then((module) => ({
+        default: module.InsightsArticleStatePage,
+      })),
+    )
+  : null;
 
 export const Route = createFileRoute("/states/insights-article")({
   validateSearch: (search: { __state?: unknown }): { __state?: string } => {
@@ -43,6 +45,7 @@ function InsightsArticleStateRoute() {
     },
     [navigate],
   );
+  if (!LazyInsightsArticleStatePage) return null;
   return (
     <Suspense fallback={null}>
       <LazyInsightsArticleStatePage stateId={__state} onSelectState={onSelectState} />

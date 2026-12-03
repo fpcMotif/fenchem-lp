@@ -1,6 +1,5 @@
 import { colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
-import { Loader2 } from "lucide-react";
 
 const spin = stylex.keyframes({
   from: {
@@ -31,7 +30,20 @@ const styles = stylex.create({
 export default function Loader() {
   return (
     <div {...stylex.props(styles.container)}>
-      <Loader2 {...stylex.props(styles.spinner)} />
+      <svg
+        width={24}
+        height={24}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        {...stylex.props(styles.spinner)}
+      >
+        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+      </svg>
     </div>
   );
 }

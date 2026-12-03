@@ -1,6 +1,13 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Suspense, lazy } from "react";
 
-import { ContactDialogLab } from "@/components/prototype/contact-dialog-lab/harness";
+const LazyContactDialogLab = import.meta.env.DEV
+  ? lazy(() =>
+      import("@/components/prototype/contact-dialog-lab/harness").then((m) => ({
+        default: m.ContactDialogLab,
+      })),
+    )
+  : null;
 
 export const Route = createFileRoute("/prototypes/contact-dialog")({
   validateSearch: (search: {
@@ -21,5 +28,10 @@ export const Route = createFileRoute("/prototypes/contact-dialog")({
 
 function ContactDialogLabRoute() {
   const { v = 1, __state = "pristine" } = Route.useSearch();
-  return <ContactDialogLab initial={v - 1} state={__state} />;
+  if (!LazyContactDialogLab) return null;
+  return (
+    <Suspense fallback={null}>
+      <LazyContactDialogLab initial={v - 1} state={__state} />
+    </Suspense>
+  );
 }

@@ -1,19 +1,35 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 
 import type { InsightArticle } from "@/components/prototype/variant-oos1/insights-data";
-import { InsightArticleView } from "@/components/prototype/variant-oos1/insights-view";
+
+const LazyInsightArticleView = import.meta.env.DEV
+  ? lazy(() =>
+      import("@/components/prototype/variant-oos1/insights-view").then((m) => ({
+        default: m.InsightArticleView,
+      })),
+    )
+  : null;
 
 export const Route = createFileRoute("/worst/insights-article")({
   beforeLoad: () => {
     if (!import.meta.env.DEV) throw notFound();
   },
-  component: InsightsArticleBreakPage,
+  component: InsightsArticleBreakRoute,
 });
+
+function InsightsArticleBreakRoute() {
+  if (!import.meta.env.DEV || !LazyInsightArticleView) return null;
+  return (
+    <Suspense fallback={null}>
+      <InsightsArticleBreakPage />
+    </Suspense>
+  );
+}
 
 const COVER_IMAGE = "/products/figma/fiber-plate.webp";
 const BROKEN_IMAGE = "/products/figma/does-not-exist-404.jpg";
-const UNBREAKABLE_TOKEN =
+const UNBREAKABLE_SPEC_STRING =
   "Lacticaseibacillus_rhamnosus_GG_ATCC_53103_Bifidobacterium_animalis_subsp_lactis_HN019_https://example.com/technical-library/probiotics/stability_testing_protocol_for_solid_beverages_and_stick_packs_2026_edition_rev04_final.pdf";
 
 const BASELINE_ARTICLE: InsightArticle = {
@@ -212,34 +228,34 @@ const SEVERAL_SENTENCES_ARTICLE: InsightArticle = {
 
 const UNBREAKABLE_ARTICLE: InsightArticle = {
   id: "unbreakable",
-  category: UNBREAKABLE_TOKEN,
-  title: UNBREAKABLE_TOKEN,
-  navLabel: UNBREAKABLE_TOKEN,
-  lead: UNBREAKABLE_TOKEN,
+  category: UNBREAKABLE_SPEC_STRING,
+  title: UNBREAKABLE_SPEC_STRING,
+  navLabel: UNBREAKABLE_SPEC_STRING,
+  lead: UNBREAKABLE_SPEC_STRING,
   cover: {
     src: COVER_IMAGE,
-    alt: UNBREAKABLE_TOKEN,
+    alt: UNBREAKABLE_SPEC_STRING,
     position: "50% 50%",
   },
   thesis: {
-    label: UNBREAKABLE_TOKEN,
-    statement: UNBREAKABLE_TOKEN,
+    label: UNBREAKABLE_SPEC_STRING,
+    statement: UNBREAKABLE_SPEC_STRING,
   },
-  intro: [UNBREAKABLE_TOKEN],
+  intro: [UNBREAKABLE_SPEC_STRING],
   sections: [
     {
       slug: "unbreakable-sec",
-      navLabel: UNBREAKABLE_TOKEN,
-      title: UNBREAKABLE_TOKEN,
+      navLabel: UNBREAKABLE_SPEC_STRING,
+      title: UNBREAKABLE_SPEC_STRING,
       blocks: [
-        { kind: "paragraphs", items: [UNBREAKABLE_TOKEN] },
-        { kind: "bullets", items: [UNBREAKABLE_TOKEN] },
+        { kind: "paragraphs", items: [UNBREAKABLE_SPEC_STRING] },
+        { kind: "bullets", items: [UNBREAKABLE_SPEC_STRING] },
         {
           kind: "terms",
-          items: [{ term: UNBREAKABLE_TOKEN, desc: UNBREAKABLE_TOKEN }],
+          items: [{ term: UNBREAKABLE_SPEC_STRING, desc: UNBREAKABLE_SPEC_STRING }],
         },
-        { kind: "note", label: UNBREAKABLE_TOKEN, text: UNBREAKABLE_TOKEN },
-        { kind: "disclaimer", text: UNBREAKABLE_TOKEN },
+        { kind: "note", label: UNBREAKABLE_SPEC_STRING, text: UNBREAKABLE_SPEC_STRING },
+        { kind: "disclaimer", text: UNBREAKABLE_SPEC_STRING },
       ],
     },
   ],
@@ -779,14 +795,14 @@ function InsightsArticleBreakPage() {
     >
       {SCENARIOS.map((scenario) => {
         const isOpen = openMap[scenario.id] ?? scenario.defaultOpen;
-        const element = (
-          <InsightArticleView
+        const element = LazyInsightArticleView ? (
+          <LazyInsightArticleView
             article={scenario.article}
             coverEnd={scenario.coverEnd ?? false}
             open={isOpen}
             onToggle={() => toggle(scenario.id)}
           />
-        );
+        ) : null;
 
         return (
           <section key={scenario.id} data-scenario={scenario.id}>

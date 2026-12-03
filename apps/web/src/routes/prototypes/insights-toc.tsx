@@ -1,19 +1,41 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Suspense, lazy } from "react";
 
-import { InsightsLab, type LabVariant } from "@/components/prototype/insights-lab/harness";
-import { ContentsVariant } from "@/components/prototype/insights-lab/toc/contents";
-import { LocatorVariant } from "@/components/prototype/insights-lab/toc/locator";
-import { MarginVariant } from "@/components/prototype/insights-lab/toc/margin";
-import { SpineVariant } from "@/components/prototype/insights-lab/toc/spine";
-import { StepperVariant } from "@/components/prototype/insights-lab/toc/stepper";
-
-const VARIANTS: LabVariant[] = [
-  { name: "Margin", Component: MarginVariant },
-  { name: "Contents", Component: ContentsVariant },
-  { name: "Locator", Component: LocatorVariant },
-  { name: "Spine", Component: SpineVariant },
-  { name: "Stepper", Component: StepperVariant },
-];
+const LazyInsightsTocLab = import.meta.env.DEV
+  ? lazy(async () => {
+      const [
+        { InsightsLab },
+        { MarginVariant },
+        { ContentsVariant },
+        { LocatorVariant },
+        { SpineVariant },
+        { StepperVariant },
+      ] = await Promise.all([
+        import("@/components/prototype/insights-lab/harness"),
+        import("@/components/prototype/insights-lab/toc/margin"),
+        import("@/components/prototype/insights-lab/toc/contents"),
+        import("@/components/prototype/insights-lab/toc/locator"),
+        import("@/components/prototype/insights-lab/toc/spine"),
+        import("@/components/prototype/insights-lab/toc/stepper"),
+      ]);
+      const variants = [
+        { name: "Margin", Component: MarginVariant },
+        { name: "Contents", Component: ContentsVariant },
+        { name: "Locator", Component: LocatorVariant },
+        { name: "Spine", Component: SpineVariant },
+        { name: "Stepper", Component: StepperVariant },
+      ];
+      return {
+        default: function InsightsTocLabView(props: {
+          initial: number;
+          count: number;
+          onParamsChange: (params: { v?: number; n?: number }) => void;
+        }) {
+          return <InsightsLab variants={variants} {...props} />;
+        },
+      };
+    })
+  : null;
 
 const positiveInt = (value: unknown) => {
   const number = Number(value);
@@ -34,18 +56,20 @@ export const Route = createFileRoute("/prototypes/insights-toc")({
 function InsightsTocLabRoute() {
   const { v = 1, n = 3 } = Route.useSearch();
   const navigate = Route.useNavigate();
+  if (!LazyInsightsTocLab) return null;
   return (
-    <InsightsLab
-      variants={VARIANTS}
-      initial={v - 1}
-      count={n}
-      onParamsChange={(params) =>
-        navigate({
-          search: (previous) => ({ ...previous, ...params }),
-          replace: true,
-          resetScroll: false,
-        })
-      }
-    />
+    <Suspense fallback={null}>
+      <LazyInsightsTocLab
+        initial={v - 1}
+        count={n}
+        onParamsChange={(params) =>
+          navigate({
+            search: (previous) => ({ ...previous, ...params }),
+            replace: true,
+            resetScroll: false,
+          })
+        }
+      />
+    </Suspense>
   );
 }
