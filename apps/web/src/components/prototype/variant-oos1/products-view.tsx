@@ -437,20 +437,23 @@ function FiberSpotlightPanel({ spotlight }: { spotlight: FiberSpotlight }) {
 function CardImage({
   src,
   srcSet,
+  avifSrcSet,
   sizes,
   alt,
   eager,
 }: {
   src: string;
   srcSet?: string;
+  avifSrcSet?: string;
   sizes?: string;
   alt: string;
   eager: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  return failed ? (
-    <span aria-hidden="true" {...stylex.props(styles.cardImg, styles.cardImgMissing)} />
-  ) : (
+  if (failed) {
+    return <span aria-hidden="true" {...stylex.props(styles.cardImg, styles.cardImgMissing)} />;
+  }
+  const img = (
     <img
       src={src}
       srcSet={srcSet}
@@ -462,7 +465,21 @@ function CardImage({
       {...stylex.props(styles.cardImg)}
     />
   );
+  return avifSrcSet ? (
+    <picture {...stylex.props(pictureStyles.contents)}>
+      <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+      {img}
+    </picture>
+  ) : (
+    img
+  );
 }
+
+const pictureStyles = stylex.create({
+  contents: {
+    display: "contents",
+  },
+});
 
 export function ProductsBanner({
   title,
@@ -486,15 +503,17 @@ export function ProductsBanner({
 export function ProductsBannerImage({
   src,
   srcSet,
+  avifSrcSet,
   sizes,
   alt,
 }: {
   src: string;
   srcSet?: string;
+  avifSrcSet?: string;
   sizes?: string;
   alt: string;
 }) {
-  return (
+  const img = (
     <img
       src={src}
       srcSet={srcSet}
@@ -504,6 +523,14 @@ export function ProductsBannerImage({
       decoding="async"
       {...stylex.props(styles.bannerImg)}
     />
+  );
+  return avifSrcSet ? (
+    <picture {...stylex.props(pictureStyles.contents)}>
+      <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+      {img}
+    </picture>
+  ) : (
+    img
   );
 }
 
@@ -595,14 +622,12 @@ export function ProductsView({
           {categoryHero ? (
             <CategoryHeroArt key={activeCategory.id} hero={categoryHero} />
           ) : (
-            <img
+            <ProductsBannerImage
               src={FEATURED_PRODUCT.bannerImage}
               srcSet={FEATURED_PRODUCT.bannerSrcSet}
+              avifSrcSet={FEATURED_PRODUCT.bannerAvifSrcSet}
               sizes="100vw"
               alt="Panorama of Fenchem products and applications in their natural form"
-              fetchPriority="high"
-              decoding="async"
-              {...stylex.props(styles.bannerImg)}
             />
           )}
         </ProductsBanner>
@@ -652,6 +677,7 @@ export function ProductsView({
               <CardImage
                 src={FEATURED_PRODUCT.mosaicImage}
                 srcSet={FEATURED_PRODUCT.mosaicSrcSet}
+                avifSrcSet={FEATURED_PRODUCT.mosaicAvifSrcSet}
                 sizes="(min-width: 1280px) 654px, (min-width: 1024px) 52vw, 100vw"
                 alt={FEATURED_PRODUCT.mosaicAlt}
                 eager

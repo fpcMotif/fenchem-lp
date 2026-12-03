@@ -1446,6 +1446,7 @@ const resizeHome = ({ home, strengths }: Counts) => {
       tags: ["蛋白质", "电解质"],
       image: content.PRODUCTS[0].image,
       srcSet: content.PRODUCTS[0].srcSet,
+      avifSrcSet: content.PRODUCTS[0].avifSrcSet,
     },
     {
       title: "植物基食品",
@@ -1454,6 +1455,7 @@ const resizeHome = ({ home, strengths }: Counts) => {
       tags: ["植物蛋白", "天然色素"],
       image: content.PRODUCTS[1].image,
       srcSet: content.PRODUCTS[1].srcSet,
+      avifSrcSet: content.PRODUCTS[1].avifSrcSet,
     },
   ];
   setList(

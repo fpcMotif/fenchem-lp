@@ -3,6 +3,7 @@ import type { StyleXStyles } from "@stylexjs/stylex";
 import {
   useEffect,
   useId,
+  useRef,
   useState,
   type ComponentType,
   type ComponentProps,
@@ -167,9 +168,17 @@ export function CorporateHeader({
     </header>
   );
 }
+const pictureStyles = stylex.create({
+  contents: {
+    display: "contents",
+  },
+});
+
 export function HeroBackdrop({
   styles,
   source,
+  avifSrcSet,
+  sizes = "100vw",
   motionStyle,
   liquidFragment,
   liquidProgress,
@@ -184,21 +193,40 @@ export function HeroBackdrop({
     StyleXStyles
   >;
   source: string;
+  avifSrcSet?: string;
+  sizes?: string;
   motionStyle?: MotionStyle;
   liquidFragment?: string;
   liquidProgress?: MotionValue<number>;
 }) {
+  const imgRef = useRef<HTMLImageElement>(null);
   return (
     <m.div aria-hidden="true" {...stylex.props(styles.heroParallax)} style={motionStyle}>
       <div {...stylex.props(styles.heroBackdrop)}>
-        <img
-          src={source}
-          alt=""
-          decoding="async"
-          {...stylex.props(styles.heroLayer, styles.heroImage)}
-        />
+        {avifSrcSet ? (
+          <picture {...stylex.props(pictureStyles.contents)}>
+            <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+            <img
+              ref={imgRef}
+              src={source}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              {...stylex.props(styles.heroLayer, styles.heroImage)}
+            />
+          </picture>
+        ) : (
+          <img
+            ref={imgRef}
+            src={source}
+            alt=""
+            decoding="async"
+            {...stylex.props(styles.heroLayer, styles.heroImage)}
+          />
+        )}
         <LiquidImage
           src={source}
+          imageRef={imgRef}
           sx={styles.heroImage}
           fragment={liquidFragment}
           progress={liquidProgress}

@@ -2,14 +2,17 @@ const ASSET_BASE = "/prototype/official-site";
 
 export const IMAGES = {
   hero: `${ASSET_BASE}/hero-background.webp`,
+  heroAvifSrcSet: `${ASSET_BASE}/hero-750.avif 750w, ${ASSET_BASE}/hero-1440.avif 1440w`,
   campus: {
     src: `${ASSET_BASE}/campus.webp`,
     srcSet: `${ASSET_BASE}/campus-1200.webp 1200w, ${ASSET_BASE}/campus-1440.webp 1440w, ${ASSET_BASE}/campus-1800.webp 1800w, ${ASSET_BASE}/campus.webp 2674w`,
+    avifSrcSet: `${ASSET_BASE}/campus-800.avif 800w, ${ASSET_BASE}/campus-1440.avif 1440w`,
     alt: "Exterior of the Fenchem campus buildings",
   },
   officeMap: {
     src: `${ASSET_BASE}/office-map.webp`,
     srcSet: `${ASSET_BASE}/office-map-640.webp 640w, ${ASSET_BASE}/office-map.webp 1222w`,
+    avifSrcSet: `${ASSET_BASE}/office-map-640.avif 640w, ${ASSET_BASE}/office-map-1222.avif 1222w`,
     alt: "Map of Fenchem's global offices",
   },
   footerLogo: { src: `${ASSET_BASE}/fenchem-logo.svg`, alt: "FENCHEM" },
@@ -83,7 +86,8 @@ export const PRODUCTS = [
     description: "基于科学证据的健康营养方案",
     tags: ["肠道健康", "女性健康", "情绪健康", "体重管理"],
     image: `${ASSET_BASE}/product-human-nutrition.webp`,
-    srcSet: `${ASSET_BASE}/product-human-nutrition-320.webp 320w, ${ASSET_BASE}/product-human-nutrition.webp 545w`,
+    srcSet: `${ASSET_BASE}/card-human-nutrition-360.avif 360w, ${ASSET_BASE}/card-human-nutrition-545.avif 545w`,
+    avifSrcSet: `${ASSET_BASE}/card-human-nutrition-360.avif 360w, ${ASSET_BASE}/card-human-nutrition-545.avif 545w`,
   },
   {
     title: "功能性食品",
@@ -91,7 +95,8 @@ export const PRODUCTS = [
     description: "面向现代生活方式的功能方案",
     tags: ["膳食纤维", "亲水胶体", "天然色素"],
     image: `${ASSET_BASE}/product-functional-food.webp`,
-    srcSet: `${ASSET_BASE}/product-functional-food-320.webp 320w, ${ASSET_BASE}/product-functional-food.webp 545w`,
+    srcSet: `${ASSET_BASE}/card-functional-food-360.avif 360w, ${ASSET_BASE}/card-functional-food-545.avif 545w`,
+    avifSrcSet: `${ASSET_BASE}/card-functional-food-360.avif 360w, ${ASSET_BASE}/card-functional-food-545.avif 545w`,
   },
   {
     title: "个人护理",
@@ -99,7 +104,8 @@ export const PRODUCTS = [
     description: "天然来源活性成分方案",
     tags: ["植物油脂", "活性物"],
     image: `${ASSET_BASE}/product-personal-care.webp`,
-    srcSet: `${ASSET_BASE}/product-personal-care-320.webp 320w, ${ASSET_BASE}/product-personal-care.webp 545w`,
+    srcSet: `${ASSET_BASE}/card-personal-care-360.avif 360w, ${ASSET_BASE}/card-personal-care-545.avif 545w`,
+    avifSrcSet: `${ASSET_BASE}/card-personal-care-360.avif 360w, ${ASSET_BASE}/card-personal-care-545.avif 545w`,
   },
   {
     title: "宠物健康",
@@ -107,7 +113,8 @@ export const PRODUCTS = [
     description: "全面宠物营养方案",
     tags: ["美毛护肤与肠胃修复", "毛发顺滑与骨骼保健", "肠道养护", "关节健康"],
     image: `${ASSET_BASE}/product-pet-health.webp`,
-    srcSet: `${ASSET_BASE}/product-pet-health-320.webp 320w, ${ASSET_BASE}/product-pet-health.webp 545w`,
+    srcSet: `${ASSET_BASE}/card-pet-health-360.avif 360w, ${ASSET_BASE}/card-pet-health-545.avif 545w`,
+    avifSrcSet: `${ASSET_BASE}/card-pet-health-360.avif 360w, ${ASSET_BASE}/card-pet-health-545.avif 545w`,
   },
 ] as const;
 

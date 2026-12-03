@@ -27,9 +27,11 @@ export interface FeaturedProduct {
   items: FeaturedItem[];
   mosaicImage: string;
   mosaicSrcSet?: string;
+  mosaicAvifSrcSet?: string;
   mosaicAlt: string;
   bannerImage: string;
   bannerSrcSet: string;
+  bannerAvifSrcSet?: string;
 }
 
 export interface FrameBox {
@@ -172,12 +174,13 @@ export const FEATURED_PRODUCT: FeaturedProduct = {
   mosaicImage: "/products/figma/oos1-shea-mosaic.webp",
   mosaicSrcSet:
     "/products/figma/oos1-shea-mosaic.webp 654w, /products/figma/oos1-shea-mosaic-lg.webp 1266w",
+  mosaicAvifSrcSet: "/products/figma/oos1-shea-mosaic.avif 654w",
   mosaicAlt:
     "Six painted oil ingredients: shea textures, shea blossom, açaí, avocado and Brazil nut",
   bannerImage: "/products/banner-1440.webp",
-  bannerSrcSet: [1280, 1440, 1920, 2880, 4096]
-    .map((width) => `/products/banner-${width}.webp ${width}w`)
-    .join(", "),
+  bannerSrcSet: "/products/banner-1440.webp 1440w",
+  bannerAvifSrcSet:
+    "/products/products-banner-768.avif 768w, /products/products-banner-1440.avif 1440w",
 };
 
 export const HERO_FRAME = { width: 1440, height: 446 };

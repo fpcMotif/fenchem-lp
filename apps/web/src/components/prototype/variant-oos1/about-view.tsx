@@ -60,6 +60,9 @@ const styles = stylex.create({
     height: "100%",
     objectFit: "cover",
   },
+  picture: {
+    display: "contents",
+  },
 
   sectionHeader: {
     marginBottom: { default: 40, [DESKTOP]: 64 },
@@ -364,10 +367,17 @@ const styles = stylex.create({
     display: "block",
     width: "100%",
     maxWidth: 228,
-    height: "auto",
     aspectRatio: "2 / 1",
-    objectFit: "contain",
+    backgroundRepeat: "no-repeat",
+    backgroundSize: "300% 600%",
   },
+  certSprite: {
+    backgroundImage:
+      'image-set(url("/prototype/about/certifications-sprite.avif") type("image/avif"), url("/prototype/about/certifications-sprite.webp") type("image/webp"))',
+  },
+  certCell: (backgroundPosition: string) => ({
+    backgroundPosition,
+  }),
 
   csrSection: {
     position: "relative",
@@ -585,15 +595,22 @@ function RdSection() {
           </h2>
         </Reveal>
         <Reveal as="figure" step={1} sx={styles.rdFigure}>
-          <img
-            src={ABOUT_RD.image}
-            srcSet="/prototype/about/campus-lab.webp 1400w, /prototype/about/campus-lab-lg.webp 2400w"
-            sizes="(min-width: 1280px) 1200px, 100vw"
-            alt={ABOUT_RD.imageAlt}
-            loading="lazy"
-            decoding="async"
-            {...stylex.props(styles.fill, styles.rdImage)}
-          />
+          <picture {...stylex.props(styles.picture)}>
+            <source
+              type="image/avif"
+              srcSet="/prototype/about/campus-lab-1200.avif 1200w"
+              sizes="(min-width: 1280px) 1200px, 100vw"
+            />
+            <img
+              src={ABOUT_RD.image}
+              srcSet="/prototype/about/campus-lab.webp 1400w, /prototype/about/campus-lab-lg.webp 2400w"
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              alt={ABOUT_RD.imageAlt}
+              loading="lazy"
+              decoding="async"
+              {...stylex.props(styles.fill, styles.rdImage)}
+            />
+          </picture>
         </Reveal>
         <div {...stylex.props(styles.rdPillars)}>
           {ABOUT_RD.pillars.map((pillar, index) => (
@@ -613,6 +630,26 @@ function RdSection() {
 }
 
 function CertificationsSection() {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [spriteReady, setSpriteReady] = useState(false);
+
+  useEffect(() => {
+    if (spriteReady) return;
+    const node = listRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setSpriteReady(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [spriteReady]);
+
   return (
     <section
       id={ABOUT_CERTIFICATIONS.id}
@@ -622,20 +659,25 @@ function CertificationsSection() {
       <div {...stylex.props(kitStyles.shell, kitStyles.inset120)}>
         <SectionHeader title={ABOUT_CERTIFICATIONS.title} titleId="about-certifications-title" />
         <Reveal step={1}>
-          <ul {...stylex.props(styles.certGrid)}>
-            {ABOUT_CERTIFICATIONS.items.map((item) => (
-              <li key={item.id} {...stylex.props(styles.certItem)}>
-                <img
-                  src={item.image}
-                  alt={item.name}
-                  width={260}
-                  height={130}
-                  loading="lazy"
-                  decoding="async"
-                  {...stylex.props(styles.certLogo)}
-                />
-              </li>
-            ))}
+          <ul ref={listRef} {...stylex.props(styles.certGrid)}>
+            {ABOUT_CERTIFICATIONS.items.map((item, index) => {
+              const col = index % 3;
+              const row = Math.floor(index / 3);
+              const position = `${(col / 2) * 100}% ${(row / 5) * 100}%`;
+              return (
+                <li key={item.id} {...stylex.props(styles.certItem)}>
+                  <span
+                    role="img"
+                    aria-label={item.name}
+                    {...stylex.props(
+                      styles.certLogo,
+                      spriteReady && styles.certSprite,
+                      styles.certCell(position),
+                    )}
+                  />
+                </li>
+              );
+            })}
           </ul>
         </Reveal>
       </div>
@@ -650,15 +692,22 @@ function CsrSection() {
       aria-labelledby="about-csr-title"
       {...stylex.props(styles.csrSection, kitStyles.anchor)}
     >
-      <img
-        src={ABOUT_CSR.forestImage}
-        srcSet="/prototype/about/csr-forest-768.webp 768w, /prototype/about/csr-forest.webp 1440w, /prototype/about/csr-forest-lg.webp 2000w"
-        sizes="100vw"
-        alt={ABOUT_CSR.forestImageAlt}
-        loading="lazy"
-        decoding="async"
-        {...stylex.props(styles.csrImage)}
-      />
+      <picture {...stylex.props(styles.picture)}>
+        <source
+          type="image/avif"
+          srcSet="/prototype/about/csr-forest-768.avif 768w, /prototype/about/csr-forest-1440.avif 1440w"
+          sizes="100vw"
+        />
+        <img
+          src={ABOUT_CSR.forestImage}
+          srcSet="/prototype/about/csr-forest-768.webp 768w, /prototype/about/csr-forest.webp 1440w, /prototype/about/csr-forest-lg.webp 2000w"
+          sizes="100vw"
+          alt={ABOUT_CSR.forestImageAlt}
+          loading="lazy"
+          decoding="async"
+          {...stylex.props(styles.csrImage)}
+        />
+      </picture>
       <div {...stylex.props(kitStyles.shell, kitStyles.inset120)}>
         <Reveal sx={styles.csrInner}>
           <div>
@@ -706,17 +755,24 @@ function Profile() {
           </Reveal>
         </div>
         <Reveal as="figure" step={1} sx={styles.profilePhoto}>
-          <img
-            src={ABOUT_HERO.lobbyImage}
-            srcSet="/prototype/about/about-lobby-460.webp 460w, /prototype/about/about-lobby-920.webp 920w, /prototype/about/about-lobby.webp 1400w"
-            sizes="(min-width: 1024px) 460px, 100vw"
-            width={1400}
-            height={933}
-            alt="Fenchem headquarters lobby with a curved ceiling and marble floor"
-            loading="lazy"
-            decoding="async"
-            {...stylex.props(styles.profileLobby)}
-          />
+          <picture {...stylex.props(styles.picture)}>
+            <source
+              type="image/avif"
+              srcSet="/prototype/about/about-lobby-460.avif 460w, /prototype/about/about-lobby-920.avif 920w"
+              sizes="(min-width: 1024px) 460px, 100vw"
+            />
+            <img
+              src={ABOUT_HERO.lobbyImage}
+              srcSet="/prototype/about/about-lobby-460.webp 460w, /prototype/about/about-lobby-920.webp 920w, /prototype/about/about-lobby.webp 1400w"
+              sizes="(min-width: 1024px) 460px, 100vw"
+              width={1400}
+              height={933}
+              alt="Fenchem headquarters lobby with a curved ceiling and marble floor"
+              loading="lazy"
+              decoding="async"
+              {...stylex.props(styles.profileLobby)}
+            />
+          </picture>
         </Reveal>
       </div>
     </section>
@@ -733,15 +789,22 @@ export function AboutView({
   return (
     <div id="about-top" {...stylex.props(styles.root)}>
       <section aria-labelledby="about-banner-title" {...stylex.props(styles.hero)}>
-        <img
-          src={ABOUT_BANNER.image}
-          srcSet={`/prototype/about/about-hero-campus-1200.webp 1200w, /prototype/about/about-hero-campus-1440.webp 1440w, ${ABOUT_BANNER.image} 2400w`}
-          sizes="100vw"
-          alt={ABOUT_BANNER.alt}
-          fetchPriority="high"
-          decoding="async"
-          {...stylex.props(styles.heroImage)}
-        />
+        <picture {...stylex.props(styles.picture)}>
+          <source
+            type="image/avif"
+            srcSet="/prototype/about/about-hero-campus-768.avif 768w, /prototype/about/about-hero-campus-1440.avif 1440w"
+            sizes="100vw"
+          />
+          <img
+            src={ABOUT_BANNER.image}
+            srcSet={`/prototype/about/about-hero-campus-1200.webp 1200w, /prototype/about/about-hero-campus-1440.webp 1440w, ${ABOUT_BANNER.image} 2400w`}
+            sizes="100vw"
+            alt={ABOUT_BANNER.alt}
+            fetchPriority="high"
+            decoding="async"
+            {...stylex.props(styles.heroImage)}
+          />
+        </picture>
         <div aria-hidden="true" {...stylex.props(styles.heroScrim)} />
         <h1 id="about-banner-title" {...stylex.props(styles.visuallyHidden)}>
           {HERO_TITLE}
