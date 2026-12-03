@@ -21,6 +21,8 @@ const DESKTOP = breakpoints.xl;
 const BANNER = "/products/figma/oos1-news-banner.webp";
 const BANNER_SRC_SET =
   "/products/figma/oos1-news-banner.webp 1440w, /products/figma/oos1-news-banner-lg.webp 2160w";
+const BANNER_AVIF_SRC_SET =
+  "/products/figma/oos1-news-banner-768.avif 768w, /products/figma/oos1-news-banner-1440.avif 1440w";
 
 const styles = stylex.create({
   section: {
@@ -213,7 +215,13 @@ export function NewsView({ onNavigateHome }: { onNavigateHome: (hash?: string) =
   return (
     <div id="news-top" lang="zh-CN" {...stylex.props(kitStyles.root)}>
       <ProductsBanner title={NEWS_PAGE.title} label="News and exhibitions banner">
-        <ProductsBannerImage src={BANNER} srcSet={BANNER_SRC_SET} sizes="100vw" alt="" />
+        <ProductsBannerImage
+          src={BANNER}
+          srcSet={BANNER_SRC_SET}
+          avifSrcSet={BANNER_AVIF_SRC_SET}
+          sizes="100vw"
+          alt=""
+        />
       </ProductsBanner>
       <SubPageNav current={NEWS_PAGE.title} onNavigateHome={onNavigateHome} />
       <section {...stylex.props(styles.section)}>

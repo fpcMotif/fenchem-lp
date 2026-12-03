@@ -35,6 +35,18 @@ const PrototypeSwitcher = import.meta.env.DEV
  * The folded-in editorial landing page is preserved at the `landing-v1-editorial` tag.
  */
 
+const PAGE_BANNER_PRELOADS: Record<string, string> = {
+  home: "/prototype/official-site/hero-750.avif 750w, /prototype/official-site/hero-1440.avif 1440w",
+  about:
+    "/prototype/about/about-hero-campus-768.avif 768w, /prototype/about/about-hero-campus-1440.avif 1440w",
+  products: "/products/products-banner-768.avif 768w, /products/products-banner-1440.avif 1440w",
+  insights:
+    "/products/figma/oos1-insights-banner-768.avif 768w, /products/figma/oos1-insights-banner-1440.avif 1440w",
+  contact:
+    "/prototype/about/campus-reception-banner-768.avif 768w, /prototype/about/campus-reception-banner-1440.avif 1440w",
+  news: "/products/figma/oos1-news-banner-768.avif 768w, /products/figma/oos1-news-banner-1440.avif 1440w",
+};
+
 export const Route = createFileRoute("/")({
   validateSearch: (
     search: Record<string, string | undefined>,
@@ -51,10 +63,35 @@ export const Route = createFileRoute("/")({
           : undefined,
     };
   },
-  loaderDeps: ({ search: { variant } }) => ({ variant }),
+  loaderDeps: ({ search: { variant, page } }) => ({ variant, page }),
   head: ({ match }) => {
     const href = getVariantCssHref(match.search.variant);
-    return href ? { links: [{ rel: "stylesheet", href }] } : {};
+    const links: Array<
+      | { rel: "stylesheet"; href: string }
+      | {
+          rel: "preload";
+          as: "image";
+          type: "image/avif";
+          imageSrcSet: string;
+          imageSizes: string;
+          fetchPriority: "high";
+        }
+    > = [];
+    if (href) links.push({ rel: "stylesheet", href });
+    if (match.search.variant === "oos1") {
+      const imageSrcSet = PAGE_BANNER_PRELOADS[match.search.page || "home"];
+      if (imageSrcSet) {
+        links.push({
+          rel: "preload",
+          as: "image",
+          type: "image/avif",
+          imageSrcSet,
+          imageSizes: "100vw",
+          fetchPriority: "high",
+        });
+      }
+    }
+    return links.length > 0 ? { links } : {};
   },
   search: {
     middlewares: [stripSearchParams({ variant: DEFAULT_VARIANT })],

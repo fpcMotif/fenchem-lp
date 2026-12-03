@@ -18,7 +18,14 @@ export type InsightArticle = {
   title: string;
   navLabel: string | null;
   lead: string | null;
-  cover?: { src: string; srcSet?: string; sizes?: string; alt: string; position: string };
+  cover?: {
+    src: string;
+    srcSet?: string;
+    avifSrcSet?: string;
+    sizes?: string;
+    alt: string;
+    position: string;
+  };
   thesis: { label: string; statement: string } | null;
   intro: readonly string[];
   sections: readonly InsightSection[];
@@ -38,6 +45,8 @@ const GLP1_ARTICLE: InsightArticle = {
   cover: {
     src: "/products/figma/fiber-plate.webp",
     srcSet: "/products/figma/fiber-plate.webp 470w, /products/figma/fiber-plate-lg.webp 750w",
+    avifSrcSet:
+      "/products/figma/fiber-plate-470.avif 470w, /products/figma/fiber-plate-750.avif 750w",
     sizes: "(min-width: 1280px) 470px, 100vw",
     alt: "盛有蔬果、豆类、全谷物与坚果的均衡膳食餐盘",
     position: "50% 50%",
@@ -221,6 +230,8 @@ const COLORED_OILS_ARTICLE: InsightArticle = {
   lead: "从天然色彩、配方稳定性到品牌差异化，重新审视天然彩色油脂在新一代美容产品中的价值",
   cover: {
     src: "/prototype/official-site/product-personal-care.webp",
+    avifSrcSet: "/prototype/official-site/product-personal-care-470.avif 470w",
+    sizes: "(min-width: 1280px) 470px, 100vw",
     alt: "富含天然植物油脂的个人护理产品体验",
     position: "50% 50%",
   },

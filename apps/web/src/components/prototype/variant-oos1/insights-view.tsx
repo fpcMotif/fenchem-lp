@@ -3,7 +3,7 @@ import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { EASE } from "@/components/prototype/motion-constants";
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
@@ -72,6 +72,9 @@ const styles = stylex.create({
     width: "100%",
     height: "100%",
     objectFit: "cover",
+  },
+  picture: {
+    display: "contents",
   },
   compactText: {
     display: "flex",
@@ -319,6 +322,7 @@ export function InsightsView({ onNavigateHome }: { onNavigateHome: (target?: str
         <ProductsBannerImage
           src="/products/figma/oos1-insights-banner.webp"
           srcSet="/products/figma/oos1-insights-banner-768.webp 768w, /products/figma/oos1-insights-banner.webp 1440w, /products/figma/oos1-insights-banner-lg.webp 2160w"
+          avifSrcSet="/products/figma/oos1-insights-banner-768.avif 768w, /products/figma/oos1-insights-banner-1440.avif 1440w"
           sizes="100vw"
           alt={INSIGHTS_PAGE.imageAlt}
         />
@@ -335,6 +339,7 @@ export function InsightsView({ onNavigateHome }: { onNavigateHome: (target?: str
                   key={article.id}
                   article={article}
                   coverEnd={index % 2 === 1}
+                  deferCover={index > 0}
                   open={openId === article.id}
                   onToggle={() => toggleArticle(article.id)}
                 />
@@ -379,31 +384,78 @@ function readMinutes(article: InsightArticle) {
 export function InsightArticleView({
   article,
   coverEnd,
+  deferCover = false,
   open,
   onToggle,
 }: {
   article: InsightArticle;
   coverEnd: boolean;
+  deferCover?: boolean;
   open: boolean;
   onToggle: () => void;
 }) {
   const reduce = useReducedMotion();
+  const figureRef = useRef<HTMLElement>(null);
+  const [coverVisible, setCoverVisible] = useState(!deferCover);
+
+  useEffect(() => {
+    if (!deferCover || coverVisible) return;
+    const node = figureRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setCoverVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [deferCover, coverVisible]);
+
   const titleId = `${article.id}-article-title`;
   const bodyId = `${article.id}-full-article`;
   const readMeta = `全文 ${article.sections.length} 节 · 约 ${readMinutes(article)} 分钟`;
   const excerpt = article.thesis?.statement ?? article.intro[0];
+  const coverImage =
+    article.cover && coverVisible ? (
+      article.cover.avifSrcSet ? (
+        <picture {...stylex.props(styles.picture)}>
+          <source type="image/avif" srcSet={article.cover.avifSrcSet} sizes={article.cover.sizes} />
+          <img
+            src={article.cover.src}
+            srcSet={article.cover.srcSet}
+            sizes={article.cover.sizes}
+            alt={article.cover.alt}
+            loading="lazy"
+            decoding="async"
+            {...stylex.props(styles.articleImage)}
+            style={{ objectPosition: article.cover.position }}
+          />
+        </picture>
+      ) : (
+        <img
+          src={article.cover.src}
+          srcSet={article.cover.srcSet}
+          sizes={article.cover.sizes}
+          alt={article.cover.alt}
+          loading="lazy"
+          decoding="async"
+          {...stylex.props(styles.articleImage)}
+          style={{ objectPosition: article.cover.position }}
+        />
+      )
+    ) : null;
   const figure = article.cover ? (
-    <figure {...stylex.props(styles.articleFigure, coverEnd && styles.articleFigureEnd)}>
-      <img
-        src={article.cover.src}
-        srcSet={article.cover.srcSet}
-        sizes={article.cover.sizes}
-        alt={article.cover.alt}
-        loading="lazy"
-        decoding="async"
-        {...stylex.props(styles.articleImage)}
-        style={{ objectPosition: article.cover.position }}
-      />
+    <figure
+      ref={figureRef}
+      {...stylex.props(styles.articleFigure, coverEnd && styles.articleFigureEnd)}
+    >
+      {coverImage}
     </figure>
   ) : null;
 

@@ -19,8 +19,22 @@ const DRAG_START_PX = 6;
 const SWIPE_COMMIT = 0.18;
 const WHEEL_STEP_PX = 40;
 const WHEEL_LOCK_MS = 700;
-const EAGER_RANGE = 2;
+const EAGER_RANGE = 1;
 const SIDE_BLUR_PX = 6;
+
+const CAROUSEL_AVIF_BY_ID: Record<string, string> = {
+  lobby: "/prototype/about/about-lobby-600.avif",
+  reception: "/prototype/about/campus-reception-600.avif",
+  office: "/prototype/about/campus-office-600.avif",
+  lab: "/prototype/about/campus-lab-600.avif",
+  lounge: "/prototype/about/campus-lounge-600.avif",
+  showroom: "/prototype/about/campus-showroom-600.avif",
+  aerial: "/prototype/about/campus-aerial-600.avif",
+  walkway: "/prototype/about/about-hero-campus-600.avif",
+  lake: "/prototype/about/csr-campus-lake-600.avif",
+  building: "/prototype/official-site/campus-600.avif",
+  grounds: "/prototype/about/campus-grounds-600.avif",
+};
 
 type Pose = { x: number; scale: number; opacity: number; dim: number; blur: number; z: number };
 
@@ -111,6 +125,9 @@ const styles = stylex.create({
     height: "100%",
     objectFit: "cover",
     pointerEvents: "none",
+  },
+  picture: {
+    display: "contents",
   },
   head: {
     position: "absolute",
@@ -339,16 +356,36 @@ export function CampusCarousel({ onOpen }: { paused: boolean; onOpen: (index: nu
                   ),
                 )}
               >
-                <img
-                  src={photo.image}
-                  srcSet={photo.srcSet || undefined}
-                  sizes="(min-width: 1280px) 600px, (min-width: 768px) min(520px, 62vw), calc(100vw - 112px)"
-                  alt={photo.alt}
-                  loading={approached && Math.abs(offset) <= EAGER_RANGE ? "eager" : "lazy"}
-                  decoding="async"
-                  draggable={false}
-                  {...stylex.props(styles.photo, dynamic.focus(photo.focus))}
-                />
+                {CAROUSEL_AVIF_BY_ID[photo.id] ? (
+                  <picture {...stylex.props(styles.picture)}>
+                    <source
+                      type="image/avif"
+                      srcSet={`${CAROUSEL_AVIF_BY_ID[photo.id]} 600w`}
+                      sizes="(min-width: 1280px) 600px, (min-width: 768px) min(520px, 62vw), calc(100vw - 112px)"
+                    />
+                    <img
+                      src={photo.image}
+                      srcSet={photo.srcSet || undefined}
+                      sizes="(min-width: 1280px) 600px, (min-width: 768px) min(520px, 62vw), calc(100vw - 112px)"
+                      alt={photo.alt}
+                      loading={approached && Math.abs(offset) <= EAGER_RANGE ? "eager" : "lazy"}
+                      decoding="async"
+                      draggable={false}
+                      {...stylex.props(styles.photo, dynamic.focus(photo.focus))}
+                    />
+                  </picture>
+                ) : (
+                  <img
+                    src={photo.image}
+                    srcSet={photo.srcSet || undefined}
+                    sizes="(min-width: 1280px) 600px, (min-width: 768px) min(520px, 62vw), calc(100vw - 112px)"
+                    alt={photo.alt}
+                    loading={approached && Math.abs(offset) <= EAGER_RANGE ? "eager" : "lazy"}
+                    decoding="async"
+                    draggable={false}
+                    {...stylex.props(styles.photo, dynamic.focus(photo.focus))}
+                  />
+                )}
                 <span aria-hidden="true" {...stylex.props(styles.head, front && styles.headFront)}>
                   {front ? null : (
                     <>

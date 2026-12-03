@@ -65,6 +65,72 @@ export function createFullscreenProgram(
   };
 }
 
+function uploadTexture(
+  gl: WebGLRenderingContext,
+  image: HTMLImageElement,
+  unit: number,
+  format: number,
+): { texture: WebGLTexture; width: number; height: number } {
+  const texture = gl.createTexture();
+  if (!texture) {
+    throw new Error("texture allocation failed");
+  }
+  gl.activeTexture(gl.TEXTURE0 + unit);
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D, 0, format, format, gl.UNSIGNED_BYTE, image);
+  return { texture, width: image.naturalWidth, height: image.naturalHeight };
+}
+
+export function loadTextureFromElement(
+  gl: WebGLRenderingContext,
+  image: HTMLImageElement,
+  unit: number,
+  format: number,
+  signal?: AbortSignal,
+): Promise<{ texture: WebGLTexture; width: number; height: number }> {
+  if (image.complete && image.naturalWidth > 0) {
+    try {
+      return Promise.resolve(uploadTexture(gl, image, unit, format));
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  }
+  return new Promise((resolve, reject) => {
+    const onLoad = () => {
+      cleanup();
+      if (signal?.aborted) {
+        reject(new Error("aborted"));
+        return;
+      }
+      try {
+        resolve(uploadTexture(gl, image, unit, format));
+      } catch (error) {
+        reject(error);
+      }
+    };
+    const onError = () => {
+      cleanup();
+      reject(new Error(`failed to load ${image.currentSrc || image.src}`));
+    };
+    const onAbort = () => {
+      cleanup();
+      reject(new Error("aborted"));
+    };
+    const cleanup = () => {
+      image.removeEventListener("load", onLoad);
+      image.removeEventListener("error", onError);
+      signal?.removeEventListener("abort", onAbort);
+    };
+    image.addEventListener("load", onLoad, { once: true });
+    image.addEventListener("error", onError, { once: true });
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
 export function loadTexture(
   gl: WebGLRenderingContext,
   src: string,
@@ -75,19 +141,11 @@ export function loadTexture(
     const image = new Image();
     image.decoding = "async";
     image.onload = () => {
-      const texture = gl.createTexture();
-      if (!texture) {
-        reject(new Error("texture allocation failed"));
-        return;
+      try {
+        resolve(uploadTexture(gl, image, unit, format));
+      } catch (error) {
+        reject(error);
       }
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, format, format, gl.UNSIGNED_BYTE, image);
-      resolve({ texture, width: image.naturalWidth, height: image.naturalHeight });
     };
     image.onerror = () => reject(new Error(`failed to load ${src}`));
     image.src = src;

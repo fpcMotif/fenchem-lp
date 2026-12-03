@@ -4,6 +4,8 @@ export const CONTACT_BANNER = {
   image: "/prototype/about/campus-reception-1440.webp",
   imageSrcSet:
     "/prototype/about/campus-reception.webp 900w, /prototype/about/campus-reception-1440.webp 1440w, /prototype/about/campus-reception-lg.webp 2000w",
+  imageAvifSrcSet:
+    "/prototype/about/campus-reception-banner-768.avif 768w, /prototype/about/campus-reception-banner-1440.avif 1440w",
   imageSizes: "100vw",
   imageAlt: "泛成总部接待大厅与全球客户服务中心",
 } as const;

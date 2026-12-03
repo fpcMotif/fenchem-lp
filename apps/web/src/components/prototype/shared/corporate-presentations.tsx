@@ -22,6 +22,11 @@ import { ProductSummary } from "./product-summary";
 import type { STRENGTHS as StrengthItems } from "../variant-oos1/content";
 type Strength = (typeof StrengthItems)[number];
 const HAN_SCRIPT = /\p{Script=Han}/u;
+const pictureStyles = stylex.create({
+  contents: {
+    display: "contents",
+  },
+});
 export function LakeStatistic({
   styles,
   stat,
@@ -114,7 +119,11 @@ export function TiltedProductCard({
     productGlare: StyleXStyles;
   };
   index: number;
-  product: ComponentProps<typeof ProductSummary>["product"] & { image: string; english: string };
+  product: ComponentProps<typeof ProductSummary>["product"] & {
+    image: string;
+    avifSrcSet?: string;
+    english: string;
+  };
   ZoomReveal: ComponentType<{ children: ReactNode; delay?: number; sx?: StyleXStyles }>;
   tiltRef: Ref<HTMLDivElement>;
   summaryStyles: ComponentProps<typeof ProductSummary>["styles"];
@@ -123,13 +132,30 @@ export function TiltedProductCard({
     <ZoomReveal delay={index * STAGGER} sx={[styles.productCard, stylex.defaultMarker()]}>
       <div ref={tiltRef} {...stylex.props(styles.productTilt)}>
         <div {...stylex.props(styles.productImageFrame)}>
-          <img
-            src={product.image}
-            alt={product.english}
-            loading="lazy"
-            decoding="async"
-            {...stylex.props(styles.productImage)}
-          />
+          {product.avifSrcSet ? (
+            <picture {...stylex.props(pictureStyles.contents)}>
+              <source
+                type="image/avif"
+                srcSet={product.avifSrcSet}
+                sizes="(min-width: 1024px) 300px, 92vw"
+              />
+              <img
+                src={product.image}
+                alt={product.english}
+                loading="lazy"
+                decoding="async"
+                {...stylex.props(styles.productImage)}
+              />
+            </picture>
+          ) : (
+            <img
+              src={product.image}
+              alt={product.english}
+              loading="lazy"
+              decoding="async"
+              {...stylex.props(styles.productImage)}
+            />
+          )}
         </div>
         <ProductSummary
           product={product}
@@ -291,7 +317,7 @@ export function RisingHero({
   backdropY: MotionValue<string>;
   contentY: MotionValue<number>;
   contentOpacity: MotionValue<number>;
-  IMAGES: { hero: string };
+  IMAGES: { hero: string; heroAvifSrcSet?: string };
   HERO: {
     accent: string;
     title: string;
@@ -314,6 +340,7 @@ export function RisingHero({
       <HeroBackdrop
         styles={backdropStyles}
         source={IMAGES.hero}
+        avifSrcSet={IMAGES.heroAvifSrcSet}
         motionStyle={reduce ? undefined : { y: backdropY }}
         liquidFragment={backdropFragment}
         liquidProgress={backdropProgress}
@@ -499,7 +526,7 @@ export function FramedCampus({
   reduce: boolean;
   windowClip: MotionValue<string>;
   photoScale: MotionValue<number>;
-  IMAGES: { campus: { src: string; srcSet?: string; alt: string } };
+  IMAGES: { campus: { src: string; srcSet?: string; avifSrcSet?: string; alt: string } };
   STATS: readonly CampusStat[];
   StatItem: ComponentType<{ stat: CampusStat; index: number }>;
 }) {
@@ -510,16 +537,32 @@ export function FramedCampus({
           {...stylex.props(styles.campusFrame)}
           style={reduce ? undefined : { clipPath: windowClip }}
         >
-          <m.img
-            src={IMAGES.campus.src}
-            srcSet={IMAGES.campus.srcSet}
-            sizes="100vw"
-            alt={IMAGES.campus.alt}
-            loading="lazy"
-            decoding="async"
-            {...stylex.props(styles.campusImage)}
-            style={reduce ? undefined : { scale: photoScale }}
-          />
+          {IMAGES.campus.avifSrcSet ? (
+            <picture {...stylex.props(pictureStyles.contents)}>
+              <source type="image/avif" srcSet={IMAGES.campus.avifSrcSet} sizes="100vw" />
+              <m.img
+                src={IMAGES.campus.src}
+                srcSet={IMAGES.campus.srcSet}
+                sizes="100vw"
+                alt={IMAGES.campus.alt}
+                loading="lazy"
+                decoding="async"
+                {...stylex.props(styles.campusImage)}
+                style={reduce ? undefined : { scale: photoScale }}
+              />
+            </picture>
+          ) : (
+            <m.img
+              src={IMAGES.campus.src}
+              srcSet={IMAGES.campus.srcSet}
+              sizes="100vw"
+              alt={IMAGES.campus.alt}
+              loading="lazy"
+              decoding="async"
+              {...stylex.props(styles.campusImage)}
+              style={reduce ? undefined : { scale: photoScale }}
+            />
+          )}
         </m.div>
       </div>
       <div {...stylex.props(styles.shell, styles.inset132, styles.statsBand)}>
@@ -574,7 +617,7 @@ export function SweepingOffices({
   };
   rowRef: Ref<HTMLDivElement>;
   rowInView: boolean;
-  IMAGES: { officeMap: { src: string; srcSet?: string; alt: string } };
+  IMAGES: { officeMap: { src: string; srcSet?: string; avifSrcSet?: string; alt: string } };
   OFFICE_MAP_PINS: readonly { left: number; top: number }[];
   MAP_SWEEP_MS: number;
   MAP_PIN_STAGGER_MS: number;
@@ -594,17 +637,42 @@ export function SweepingOffices({
               rowInView && styles.mapWrapEnterRun,
             )}
           >
-            <img
-              src={IMAGES.officeMap.src}
-              srcSet={IMAGES.officeMap.srcSet}
-              sizes="(min-width: 1024px) 611px, 92vw"
-              alt={IMAGES.officeMap.alt}
-              width={611}
-              height={321}
-              loading="lazy"
-              decoding="async"
-              {...stylex.props(styles.mapImage, styles.mapSweep, rowInView && styles.mapSweepRun)}
-            />
+            {IMAGES.officeMap.avifSrcSet ? (
+              <picture {...stylex.props(pictureStyles.contents)}>
+                <source
+                  type="image/avif"
+                  srcSet={IMAGES.officeMap.avifSrcSet}
+                  sizes="(min-width: 1024px) 611px, 92vw"
+                />
+                <img
+                  src={IMAGES.officeMap.src}
+                  srcSet={IMAGES.officeMap.srcSet}
+                  sizes="(min-width: 1024px) 611px, 92vw"
+                  alt={IMAGES.officeMap.alt}
+                  width={611}
+                  height={321}
+                  loading="lazy"
+                  decoding="async"
+                  {...stylex.props(
+                    styles.mapImage,
+                    styles.mapSweep,
+                    rowInView && styles.mapSweepRun,
+                  )}
+                />
+              </picture>
+            ) : (
+              <img
+                src={IMAGES.officeMap.src}
+                srcSet={IMAGES.officeMap.srcSet}
+                sizes="(min-width: 1024px) 611px, 92vw"
+                alt={IMAGES.officeMap.alt}
+                width={611}
+                height={321}
+                loading="lazy"
+                decoding="async"
+                {...stylex.props(styles.mapImage, styles.mapSweep, rowInView && styles.mapSweepRun)}
+              />
+            )}
             {OFFICE_MAP_PINS.map((pin, index) => (
               <span
                 key={`${pin.left}-${pin.top}`}

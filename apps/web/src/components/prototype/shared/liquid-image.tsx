@@ -1,11 +1,17 @@
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import type { MotionValue } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
-import { COVER_UV, createFullscreenProgram, loadTexture, sizeCanvas } from "./webgl";
+import {
+  COVER_UV,
+  createFullscreenProgram,
+  loadTexture,
+  loadTextureFromElement,
+  sizeCanvas,
+} from "./webgl";
 
 const FRAGMENT = `
 precision highp float;
@@ -91,11 +97,13 @@ const styles = stylex.create({
 
 export function LiquidImage({
   src,
+  imageRef,
   sx,
   fragment = FRAGMENT,
   progress,
 }: {
   src: string;
+  imageRef?: RefObject<HTMLImageElement | null>;
   sx?: StyleXStyles;
   fragment?: string;
   progress?: MotionValue<number>;
@@ -157,7 +165,13 @@ export function LiquidImage({
       if (!frame && !disposed) frame = requestAnimationFrame(loop);
     };
 
-    loadTexture(gl, src, 0, gl.RGB)
+    const abort = new AbortController();
+    const sourceImage = imageRef?.current;
+    const texturePromise = sourceImage
+      ? loadTextureFromElement(gl, sourceImage, 0, gl.RGB, abort.signal)
+      : loadTexture(gl, src, 0, gl.RGB);
+
+    texturePromise
       .then((loaded) => {
         if (disposed) return;
         texture = loaded.texture;
@@ -203,6 +217,7 @@ export function LiquidImage({
 
     return () => {
       disposed = true;
+      abort.abort();
       stopProgress?.();
       if (frame) cancelAnimationFrame(frame);
       host.removeEventListener("pointermove", onPointerMove);
@@ -213,7 +228,7 @@ export function LiquidImage({
       if (texture) gl.deleteTexture(texture);
       shader.dispose();
     };
-  }, [src, reduce, fragment, progress]);
+  }, [src, imageRef, reduce, fragment, progress]);
 
   return (
     <canvas

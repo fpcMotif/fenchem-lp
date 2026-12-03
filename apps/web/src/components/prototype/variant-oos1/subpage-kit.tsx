@@ -330,6 +330,17 @@ export function Reveal({
   );
 }
 
+const BANNER_AVIF_BY_IMAGE: Record<string, string> = {
+  "/prototype/about/campus-reception-1440.webp":
+    "/prototype/about/campus-reception-banner-768.avif 768w, /prototype/about/campus-reception-banner-1440.avif 1440w",
+};
+
+const bannerPictureStyles = stylex.create({
+  contents: {
+    display: "contents",
+  },
+});
+
 export function SubPageBanner({
   eyebrow,
   title,
@@ -337,6 +348,7 @@ export function SubPageBanner({
   lead,
   image,
   imageSrcSet,
+  imageAvifSrcSet,
   imageSizes,
   imageAlt,
   imagePosition = "center 58%",
@@ -350,6 +362,7 @@ export function SubPageBanner({
   lead: string;
   image: string;
   imageSrcSet?: string;
+  imageAvifSrcSet?: string;
   imageSizes?: string;
   imageAlt: string;
   imagePosition?: string;
@@ -359,18 +372,35 @@ export function SubPageBanner({
 }) {
   const compact = size === "compact";
   const tall = size === "tall";
+  const resolvedAvifSrcSet = imageAvifSrcSet ?? BANNER_AVIF_BY_IMAGE[image];
   return (
     <section aria-labelledby={titleId} {...stylex.props(styles.banner)}>
-      <img
-        src={image}
-        srcSet={imageSrcSet}
-        sizes={imageSizes}
-        alt={imageAlt}
-        fetchPriority="high"
-        decoding="async"
-        style={{ objectPosition: imagePosition }}
-        {...stylex.props(styles.fill, styles.bannerImage)}
-      />
+      {resolvedAvifSrcSet ? (
+        <picture {...stylex.props(bannerPictureStyles.contents)}>
+          <source type="image/avif" srcSet={resolvedAvifSrcSet} sizes={imageSizes} />
+          <img
+            src={image}
+            srcSet={imageSrcSet}
+            sizes={imageSizes}
+            alt={imageAlt}
+            fetchPriority="high"
+            decoding="async"
+            style={{ objectPosition: imagePosition }}
+            {...stylex.props(styles.fill, styles.bannerImage)}
+          />
+        </picture>
+      ) : (
+        <img
+          src={image}
+          srcSet={imageSrcSet}
+          sizes={imageSizes}
+          alt={imageAlt}
+          fetchPriority="high"
+          decoding="async"
+          style={{ objectPosition: imagePosition }}
+          {...stylex.props(styles.fill, styles.bannerImage)}
+        />
+      )}
       <div aria-hidden="true" {...stylex.props(styles.fill, styles.bannerScrim)} />
       <div aria-hidden="true" {...stylex.props(styles.grain)} />
       <div
