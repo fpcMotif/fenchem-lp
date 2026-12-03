@@ -5,7 +5,18 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/newsreader-normal.woff2") format("woff2");
+  src: url("/fonts/newsreader-normal-core.woff2") format("woff2");
+  unicode-range: U+20, U+25-29, U+2B-2E, U+30-3B, U+40-55, U+57, U+61-7A, U+A9, U+E3, U+2013;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/newsreader-normal-ext.woff2") format("woff2");
+  unicode-range:
+    U+21-24, U+2A, U+2F, U+3C-3F, U+56, U+58-60, U+7B-7E, U+B0, U+B7, U+2014, U+2212, U+2264-2265;
 }
 
 @font-face {
@@ -13,7 +24,17 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+  src: url("/fonts/newsreader-italic-core.woff2") format("woff2");
+  unicode-range: U+20, U+42-43, U+47-48, U+53-55, U+57, U+61-69, U+6B-70, U+72-76, U+78-79;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-ext.woff2") format("woff2");
+  unicode-range: U+21-41, U+44-46, U+49-52, U+56, U+58-60, U+6A, U+71, U+77, U+7A-7E;
 }
 
 @font-face {
@@ -21,15 +42,87 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+  src: url("/fonts/jetbrains-mono-core.woff2") format("woff2");
+  unicode-range:
+    U+20, U+25-26, U+2B-39, U+3C, U+3E, U+41-44, U+46-48, U+4C-50, U+52-55, U+57, U+59, U+61-69,
+    U+6B-7A, U+B0, U+B7, U+3B2, U+2013, U+2212, U+2264-2265;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-ext.woff2") format("woff2");
+  unicode-range:
+    U+21-24, U+27-2A, U+3A-3B, U+3D, U+3F-40, U+45, U+49-4B, U+51, U+56, U+58, U+5A-60, U+6A,
+    U+7B-7E;
 }
 
 @font-face {
   font-family: "Inter Tight";
   font-style: normal;
-  font-weight: 500 800;
+  font-weight: 100 500;
   font-display: swap;
-  src: url("/fonts/inter-tight.woff2") format("woff2");
+  src: url("/fonts/inter-tight-500-core.woff2") format("woff2");
+  unicode-range:
+    U+20, U+2B-2C, U+2F-39, U+43, U+45-48, U+4D-4E, U+57, U+59, U+61-62, U+65, U+6C-6F, U+72,
+    U+74-75, U+78, U+B2, U+B7;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: url("/fonts/inter-tight-500-ext.woff2") format("woff2");
+  unicode-range:
+    U+21-2A, U+2D-2E, U+3A-42, U+44, U+49-4C, U+4F-56, U+58, U+5A-60, U+63-64, U+66-6B, U+70-71,
+    U+73, U+76-77, U+79-7E, U+2013-2014;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-tight-600-core.woff2") format("woff2");
+  unicode-range:
+    U+20, U+2E, U+41-42, U+45-4B, U+4D, U+50, U+53-55, U+61-65, U+68-69, U+6C-70, U+72-73, U+75,
+    U+79-7A;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/inter-tight-600-ext.woff2") format("woff2");
+  unicode-range:
+    U+21-2D, U+2F-40, U+43-44, U+4C, U+4E-4F, U+51-52, U+56-60, U+66-67, U+6A-6B, U+71, U+74,
+    U+76-78, U+7B-7E, U+B2, U+B7, U+2013-2014;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("/fonts/inter-tight-800-core.woff2") format("woff2");
+  unicode-range:
+    U+20, U+2E, U+30-39, U+43, U+45-46, U+48, U+4D-4E, U+61-63, U+65, U+67-68, U+6B, U+6D-6F, U+72,
+    U+74-75;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url("/fonts/inter-tight-800-ext.woff2") format("woff2");
+  unicode-range:
+    U+21-2D, U+2F, U+3A-42, U+44, U+47, U+49-4C, U+4F-60, U+64, U+66, U+69-6A, U+6C, U+70-71, U+73,
+    U+76-7E, U+B2, U+B7, U+2013-2014;
 }
 
 @font-face {
@@ -37,7 +130,17 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+  src: url("/fonts/instrument-serif-italic-core.woff2") format("woff2");
+  unicode-range: U+64-65, U+67, U+69, U+6E, U+72-74;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-italic-ext.woff2") format("woff2");
+  unicode-range: U+20-63, U+66, U+68, U+6A-6D, U+6F-71, U+75-7E;
 }
 
 @font-face {
