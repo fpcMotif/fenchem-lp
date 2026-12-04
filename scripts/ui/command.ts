@@ -39,7 +39,11 @@ export async function measureEach<J, R>(
         failed.push(name(job));
         const reason = message(error).split("\n")[0] ?? "";
         console.log(`${name(job)}  CANNOT MEASURE\n  error     ${reason}`);
-        onFailed?.(job, reason);
+        try {
+          onFailed?.(job, reason);
+        } catch {
+          // The job already counts as failed, so the batch still finishes.
+        }
       }
       console.log(`  progress  ${++finished} of ${jobs.length} done\n`);
     }

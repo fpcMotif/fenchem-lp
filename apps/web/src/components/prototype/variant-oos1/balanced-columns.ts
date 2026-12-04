@@ -11,7 +11,10 @@ const endsWell = (length: number, columns: number) => {
   return last >= columns * MIN_LAST_LINE_FILL && columns - last >= LINE_BREAK_SLACK;
 };
 
-/** Widest shared width, in em, at which every paragraph's last line is at least half full. */
+/**
+ * Widest shared width, in em, at which every paragraph's last line is at least half full.
+ * Normal letter spacing wins over any wider width that needs loosened spacing.
+ */
 export function balancedColumns(room: number, lengths: readonly number[]) {
   const narrowest = Math.ceil(room * MIN_WIDTH_SHARE);
   for (const maxAdvance of [1, MAX_ADVANCE]) {
@@ -20,9 +23,8 @@ export function balancedColumns(room: number, lengths: readonly number[]) {
         for (let count = width; count >= Math.ceil(width / maxAdvance); count--) {
           if (endsWell(length, count)) return count;
         }
-        return 0;
       });
-      if (columns.every(Boolean)) return { width, columns };
+      if (columns.every((count) => count !== undefined)) return { width, columns };
     }
   }
   return undefined;
