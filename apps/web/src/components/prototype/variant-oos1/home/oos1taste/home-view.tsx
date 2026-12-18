@@ -25,7 +25,7 @@ import {
 } from "../../content";
 import type { HomePageProps } from "../../index";
 import { RiseReveal } from "../../rise-reveal";
-import { color, ease, layout, media } from "../../tokens.stylex";
+import { ease, layout, media } from "../../tokens.stylex";
 
 const DESKTOP = breakpoints.xl;
 const TINT = "#e6ecf7";
@@ -74,7 +74,7 @@ const riseDelay = (step: number) => step * STAGGER;
 const styles = stylex.create({
   root: {
     fontFamily: BODY_FONT,
-    color: color.ink,
+    color: colors.onSurface,
   },
   anchor: {
     scrollMarginTop: layout.headerHeight,
@@ -107,7 +107,7 @@ const styles = stylex.create({
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "balance",
   },
   subtitle: {
@@ -120,7 +120,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: { default: 16, [DESKTOP]: 18 },
     lineHeight: 1.6,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "pretty",
   },
   small: {
@@ -258,9 +258,9 @@ const styles = stylex.create({
     gap: 8,
   },
   blue: { backgroundColor: "#4668a5", color: colors.paper },
-  gray: { backgroundColor: "#e3e3e3", color: color.ink },
-  green: { backgroundColor: "#93c170", color: color.ink },
-  cream: { backgroundColor: "#fffae5", color: color.ink },
+  gray: { backgroundColor: "#e3e3e3", color: colors.onSurface },
+  green: { backgroundColor: "#93c170", color: colors.onSurface },
+  cream: { backgroundColor: "#fffae5", color: colors.onSurface },
   proofPhoto: {
     marginInline: { default: -24, [DESKTOP]: -40 },
     marginTop: 0,
@@ -347,7 +347,7 @@ const styles = stylex.create({
     backgroundColor: colors.paper,
     fontSize: 14,
     lineHeight: 1.5,
-    color: color.ink,
+    color: colors.onSurface,
   },
 
   globalGrid: {

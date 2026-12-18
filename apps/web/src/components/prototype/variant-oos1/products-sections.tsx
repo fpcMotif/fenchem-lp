@@ -26,7 +26,7 @@ import {
   type SolutionItem,
 } from "./products-data";
 import { kitStyles } from "./subpage-kit";
-import { color, ease, layout, media } from "./tokens.stylex";
+import { ease, layout, media } from "./tokens.stylex";
 
 type AreaFilter = SolutionAreaId | "all";
 
@@ -194,7 +194,7 @@ const styles = stylex.create({
     scrollMarginTop: layout.headerHeight,
   },
   bandSurface: {
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   sectionHead: {
     marginBottom: HEAD_SPACE,
@@ -205,7 +205,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.2,
     textWrap: "balance",
-    color: color.ink,
+    color: colors.onSurface,
   },
   sectionLead: {
     margin: 0,
@@ -213,7 +213,7 @@ const styles = stylex.create({
     maxWidth: 520,
     fontSize: 16,
     lineHeight: "26px",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
 
@@ -397,7 +397,7 @@ const styles = stylex.create({
     paddingBlock: 64,
     paddingInline: 24,
     borderRadius: CARD_RADIUS,
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
     fontSize: 15,
     lineHeight: "26px",
     textAlign: "center",
@@ -1073,7 +1073,6 @@ function LedgerRow({
         id={panelId}
         {...stylex.props(styles.ledgerPanelClip)}
         open={open}
-
         transition={{ duration: reduce ? 0 : 0.28, ease: EASE }}
       >
         <div {...stylex.props(styles.ledgerGrid, styles.ledgerPanel)}>

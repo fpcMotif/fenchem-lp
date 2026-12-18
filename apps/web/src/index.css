@@ -50,6 +50,15 @@
   --color-paper: oklch(1 0 0); /* Clean White #FFFFFF */
   --color-ink: oklch(0.22 0 0); /* near-black text */
   --color-line: oklch(0.858 0 0); /* Neutral Gray #D0D0D0 */
+  --color-surface-dim: #f3f5fa;
+  --color-surface-container-low: #f3f5fa;
+  --color-surface-container: #f0f4fa;
+  --color-surface-container-high: #e8eefc;
+  --color-on-surface: #1a1a1a;
+  --color-on-surface-variant: #4c566a;
+  --color-inverse-surface: #0d1b36;
+  --color-outline: #808080;
+  --color-outline-variant: #d0d0d0;
   --color-mute-50: oklch(0.985 0 0);
   --color-mute-100: oklch(0.96 0 0);
   --color-mute-200: oklch(0.922 0 0);

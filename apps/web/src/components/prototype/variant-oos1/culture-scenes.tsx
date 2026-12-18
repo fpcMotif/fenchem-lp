@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { ABOUT_CULTURE } from "./about-data";
 import { Reveal, kitStyles } from "./subpage-kit";
-import { color, media } from "./tokens.stylex";
+import { media } from "./tokens.stylex";
 
 const DESKTOP = breakpoints.xl;
 const LG = breakpoints.lg;
@@ -36,7 +36,7 @@ const styles = stylex.create({
     lineHeight: 1.2,
 
     textWrap: "balance",
-    color: color.ink,
+    color: colors.onSurface,
   },
   cards: {
     display: "grid",
@@ -71,7 +71,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.3,
     letterSpacing: "0.06em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   cardDesc: {
     margin: 0,
@@ -79,7 +79,7 @@ const styles = stylex.create({
     fontSize: 14,
     lineHeight: 1.8,
     letterSpacing: "0.02em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "balance",
   },
 });

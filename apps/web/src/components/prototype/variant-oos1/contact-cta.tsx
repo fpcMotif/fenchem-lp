@@ -4,10 +4,10 @@ import { useId } from "react";
 
 import { CTA } from "./content";
 import { RiseReveal } from "./rise-reveal";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { ease, font, layout, media } from "./tokens.stylex";
 
 const OOX_WORD_ON_TINT = "#d7e1f1";
-const WORD_ON_TINT = `color-mix(in srgb, ${OOX_WORD_ON_TINT} 80%, ${color.blueTint})`;
+const WORD_ON_TINT = `color-mix(in srgb, ${OOX_WORD_ON_TINT} 80%, ${colors.surfaceContainerHigh})`;
 const WORD_TRACKING = "0.06em";
 const DESKTOP = breakpoints.xl;
 // "FENCHEM" advances 4.36em at its tracking, so this size keeps the desktop inset each side.
@@ -35,7 +35,7 @@ const styles = stylex.create({
     paddingBottom: `calc(${WORD_SIZE} * ${WORD_CAP_ABOVE_EDGE})`,
     paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset124 },
     scrollMarginTop: layout.headerHeight,
-    backgroundColor: color.blueTint,
+    backgroundColor: colors.surfaceContainerHigh,
   },
   word: {
     position: "absolute",
@@ -74,14 +74,14 @@ const styles = stylex.create({
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "balance",
   },
   subtitle: {
     margin: 0,
     fontSize: { default: 16, [DESKTOP]: 18 },
     lineHeight: 1.6,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
   actions: {
@@ -124,7 +124,7 @@ const styles = stylex.create({
     color: colors.paper,
   },
   secondary: {
-    backgroundColor: { default: colors.paper, ":hover": color.neutralTint },
+    backgroundColor: { default: colors.paper, ":hover": colors.surfaceContainerLow },
     color: colors.brandBlue700,
   },
 });

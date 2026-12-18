@@ -4,7 +4,7 @@ import { useInView } from "motion/react";
 import { type KeyboardEvent, type PointerEvent, type WheelEvent, useRef, useState } from "react";
 
 import { CAMPUS_GALLERY } from "./campus-gallery";
-import { color, font } from "./tokens.stylex";
+import { font } from "./tokens.stylex";
 
 const COUNT = CAMPUS_GALLERY.length;
 const LAST = COUNT - 1;
@@ -159,7 +159,7 @@ const styles = stylex.create({
     fontSize: 15,
     fontWeight: 600,
     letterSpacing: "0.08em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   counter: {
     fontFamily: font.display,
