@@ -1,4 +1,4 @@
-import { colors } from "@fenchem-lp/ui/tokens.stylex";
+import { colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useId } from "react";
 
@@ -20,31 +20,31 @@ const styles = stylex.create({
   band: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 64, [mq.xl]: 96 },
-    paddingTop: { default: 72, [mq.xl]: 128 },
-    paddingBottom: { default: 72, [mq.xl]: 123 },
+    gap: { default: spacing.s64, [mq.xl]: spacing.sectionGap },
+    paddingTop: { default: spacing.s72, [mq.xl]: spacing.s128 },
+    paddingBottom: { default: spacing.s72, [mq.xl]: spacing.s120 },
     backgroundColor: BAND_BLUE,
     color: colors.paper,
   },
   title: {
     margin: 0,
-    paddingBlock: 12,
+    paddingBlock: spacing.s16,
     fontSize: { default: 26, [mq.tablet]: 32, [mq.xl]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
     color: colors.paper,
   },
   honorsHead: {
-    marginBottom: { default: 20, [mq.xl]: 28 },
+    marginBottom: { default: spacing.s24, [mq.xl]: spacing.s32 },
   },
   level: {
-    paddingBlock: 20,
+    paddingBlock: spacing.s24,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: tone.onNavyLine,
   },
   levelFirst: {
-    paddingBottom: { default: 20, [mq.xl]: 21 },
+    paddingBottom: spacing.s24,
     borderTopWidth: 0,
   },
   honorList: {
@@ -54,7 +54,8 @@ const styles = stylex.create({
       [mq.sm]: "repeat(2, minmax(0, 452px))",
       [mq.xl]: "minmax(0, 452fr) minmax(0, 640fr)",
     },
-    gap: { default: "12px 32px", [mq.xl]: "12px 9%" },
+    rowGap: spacing.s16,
+    columnGap: { default: spacing.s32, [mq.xl]: "9%" },
     margin: 0,
     padding: 0,
     listStyle: "none",
@@ -68,7 +69,7 @@ const styles = stylex.create({
     textWrap: "balance",
   },
   structureHead: {
-    marginBottom: { default: 32, [mq.xl]: 48 },
+    marginBottom: { default: spacing.s32, [mq.xl]: spacing.s48 },
   },
   structure: {
     display: "grid",
@@ -76,14 +77,14 @@ const styles = stylex.create({
       default: "minmax(0, 1fr)",
       [mq.lg]: "minmax(0, 464fr) minmax(0, 640fr)",
     },
-    columnGap: { default: 0, [mq.lg]: 64, [mq.xl]: 96 },
-    rowGap: { default: 40, [mq.xl]: 56 },
+    columnGap: { default: 0, [mq.lg]: spacing.s64, [mq.xl]: spacing.sectionGap },
+    rowGap: { default: spacing.s40, [mq.xl]: spacing.s56 },
     alignItems: "start",
   },
   column: {
     display: "flex",
     flexDirection: "column",
-    gap: 14,
+    gap: spacing.s16,
   },
   label: {
     margin: 0,
@@ -121,8 +122,8 @@ const styles = stylex.create({
     flexDirection: { default: "column", [mq.sm]: "row" },
     alignItems: { default: "flex-start", [mq.sm]: "baseline" },
     justifyContent: "space-between",
-    gap: { default: 6, [mq.sm]: 24 },
-    paddingBlock: 14,
+    gap: { default: spacing.s8, [mq.sm]: spacing.gutter },
+    paddingBlock: spacing.s16,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: tone.onNavyLine,

@@ -1,4 +1,4 @@
-import { colors } from "@fenchem-lp/ui/tokens.stylex";
+import { colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
@@ -14,7 +14,7 @@ export type CodexBookmarkItem = {
 
 const TICK_HEIGHT = 20;
 const TICK_GAP = 4;
-const RAIL_PAD = 6;
+const RAIL_PAD = 8;
 const CLOSE_DELAY_MS = 120;
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const CARD_SPRING = { type: "spring", duration: 0.3, bounce: 0 } as const;
@@ -30,8 +30,8 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 4,
-    paddingBlock: 6,
+    gap: spacing.s4,
+    paddingBlock: spacing.s8,
     position: "relative",
     pointerEvents: "auto",
   },
@@ -100,14 +100,15 @@ const styles = stylex.create({
     position: "relative",
     transform: "translateY(-50%)",
     width: 240,
-    maxWidth: "min(260px, calc(100vw - 80px))",
+    maxWidth: `min(${containers.compact}, calc(100vw - ${spacing.s80}))`,
     backgroundColor: "#ffffff",
     borderRadius: 10,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "rgba(0, 0, 0, 0.08)",
     boxShadow: "0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)",
-    padding: "10px 12px",
+    paddingBlock: spacing.s8,
+    paddingInline: spacing.s16,
     textAlign: "start",
     userSelect: "none",
     cursor: "pointer",
@@ -116,7 +117,7 @@ const styles = stylex.create({
   cardTitle: {
     display: "block",
     margin: 0,
-    marginBottom: 4,
+    marginBottom: spacing.s4,
     fontSize: 13,
     fontWeight: 600,
     lineHeight: 1.35,

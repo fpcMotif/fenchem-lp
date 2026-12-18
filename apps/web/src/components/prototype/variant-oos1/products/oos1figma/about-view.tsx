@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Factory, Leaf, Recycle } from "lucide-react";
 import { m, useScroll, useTransform } from "motion/react";
@@ -153,7 +153,7 @@ const styles = stylex.create({
     paddingInline: { default: 16, [media.tablet]: 40, [LG]: 0 },
   },
   profilePhotoCell: {
-    paddingInlineStart: { default: 0, [LG]: layout.inset120 },
+    paddingInlineStart: { default: 0, [LG]: spacing.marginDesktop },
     paddingInlineEnd: { default: 0, [LG]: 48 },
   },
   profilePhoto: {
@@ -171,7 +171,7 @@ const styles = stylex.create({
     flexDirection: "column",
     gap: { default: 24, [DESKTOP]: 48 },
     paddingInlineStart: { default: 0, [LG]: 48 },
-    paddingInlineEnd: { default: 0, [LG]: layout.inset120 },
+    paddingInlineEnd: { default: 0, [LG]: spacing.marginDesktop },
     paddingBottom: { default: 0, [LG]: 28 },
   },
   profileName: {

@@ -1,5 +1,5 @@
 import { Flow } from "../../../shared/flow";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
@@ -46,7 +46,7 @@ const styles = stylex.create({
     right: "100%",
     top: 0,
     bottom: 0,
-    width: `calc((min(100cqw, 1440px) - 2 * ${layout.inset120} - 800px) / 2)`,
+    width: `calc((min(100cqw, 1440px) - 2 * ${spacing.marginDesktop} - 800px) / 2)`,
     pointerEvents: "none",
   },
   railSticky: {

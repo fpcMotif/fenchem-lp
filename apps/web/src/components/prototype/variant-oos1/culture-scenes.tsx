@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { ReactNode } from "react";
 
@@ -26,11 +26,11 @@ const styles = stylex.create({
   },
 
   header: {
-    marginBottom: { default: 40, [DESKTOP]: 64 },
+    marginBottom: { default: spacing.s40, [DESKTOP]: spacing.s64 },
   },
   title: {
     margin: 0,
-    paddingTop: 12,
+    paddingTop: spacing.s16,
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
@@ -41,13 +41,13 @@ const styles = stylex.create({
   cards: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "repeat(3, minmax(0, 1fr))" },
-    gap: { default: 20, [LG]: 24 },
+    gap: { default: spacing.s24, [LG]: spacing.gutter },
   },
   card: {
     display: "flex",
     flexDirection: { default: "row", [LG]: "column" },
     alignItems: { default: "center", [LG]: "stretch" },
-    gap: { default: 16, [LG]: 0 },
+    gap: { default: spacing.s16, [LG]: 0 },
   },
   tile: {
     flexShrink: 0,
@@ -66,7 +66,7 @@ const styles = stylex.create({
   },
   cardTitle: {
     margin: 0,
-    marginTop: { default: 0, [LG]: 20 },
+    marginTop: { default: 0, [LG]: spacing.s24 },
     fontSize: { default: 18, [LG]: 22, [DESKTOP]: 24 },
     fontWeight: 700,
     lineHeight: 1.3,
@@ -75,7 +75,7 @@ const styles = stylex.create({
   },
   cardDesc: {
     margin: 0,
-    marginTop: { default: 6, [LG]: 10 },
+    marginTop: spacing.s8,
     fontSize: 14,
     lineHeight: 1.8,
     letterSpacing: "0.02em",

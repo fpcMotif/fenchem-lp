@@ -133,3 +133,51 @@ export const breakpoints = stylex.defineConsts({
   motionOk: "@media (prefers-reduced-motion: no-preference)",
   dark: "@media (prefers-color-scheme: dark)",
 });
+
+export const spacing = stylex.defineConsts({
+  // 8px modular scale (with micro optical steps <= 4px)
+  s0: "0px",
+  s2: "2px",
+  s4: "4px",
+  s8: "8px",
+  s16: "16px",
+  s24: "24px",
+  s32: "32px",
+  s40: "40px",
+  s48: "48px",
+  s56: "56px",
+  s64: "64px",
+  s72: "72px",
+  s80: "80px",
+  s88: "88px",
+  s96: "96px",
+  s104: "104px",
+  s112: "112px",
+  s120: "120px",
+  s128: "128px",
+  s144: "144px",
+  s176: "176px",
+  s256: "256px",
+  s320: "320px",
+  s336: "336px",
+  s352: "352px",
+
+  // Semantic layout rhythm (DESIGN-STITCH.md)
+  unit: "8px",
+  gutter: "24px",
+  marginMobile: "16px",
+  marginTablet: "40px",
+  marginDesktop: "64px",
+  sectionGap: "96px",
+});
+
+export const containers = stylex.defineConsts({
+  compact: "240px",
+  xs: "520px",
+  sm: "640px",
+  md: "768px",
+  lg: "920px",
+  xl: "1090px",
+  wide: "1280px",
+  max: "1440px",
+});

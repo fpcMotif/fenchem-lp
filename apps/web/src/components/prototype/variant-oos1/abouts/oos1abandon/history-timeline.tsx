@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -31,7 +31,7 @@ import {
   yearAt,
 } from "../../history-helix";
 import { RiseReveal } from "../../rise-reveal";
-import { color, ease, font, layout, media } from "../../tokens.stylex";
+import { color, ease, font, media } from "../../tokens.stylex";
 
 const PAGE = "#f3f5fa";
 const MUTED_INK = "rgba(26, 26, 26, 0.22)";
@@ -98,7 +98,7 @@ const styles = stylex.create({
     maxWidth: 1440,
     marginInline: "auto",
     boxSizing: "border-box",
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset120 },
+    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: spacing.marginDesktop },
   },
 
   header: {
@@ -165,7 +165,7 @@ const styles = stylex.create({
     overflowY: "hidden",
     overscrollBehaviorX: "contain",
     scrollSnapType: "x proximity",
-    scrollPaddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset120 },
+    scrollPaddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: spacing.marginDesktop },
     scrollbarWidth: "none",
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
@@ -181,7 +181,7 @@ const styles = stylex.create({
     paddingInline: {
       default: `calc(${SHELL_EDGE} + 16px)`,
       [media.tablet]: `calc(${SHELL_EDGE} + 40px)`,
-      [DESKTOP]: `calc(${SHELL_EDGE} + ${layout.inset120})`,
+      [DESKTOP]: `calc(${SHELL_EDGE} + ${spacing.marginDesktop})`,
     },
     willChange: "transform",
   },

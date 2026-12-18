@@ -1,5 +1,5 @@
 import { Flow } from "../shared/flow";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
@@ -25,8 +25,8 @@ const DESKTOP = breakpoints.xl;
 
 const styles = stylex.create({
   pageSection: {
-    paddingTop: { default: 32, [DESKTOP]: 48 },
-    paddingBottom: { default: 48, [DESKTOP]: 72 },
+    paddingTop: { default: spacing.s32, [DESKTOP]: spacing.s48 },
+    paddingBottom: { default: spacing.s48, [DESKTOP]: spacing.s72 },
     containerType: "inline-size",
   },
   articleWrapper: {
@@ -37,7 +37,7 @@ const styles = stylex.create({
     minWidth: 0,
   },
   compactArticle: {
-    paddingBlock: { default: 28, [DESKTOP]: 40 },
+    paddingBlock: { default: spacing.s32, [DESKTOP]: spacing.s40 },
     borderBottomWidth: { default: 1, ":last-child": 0 },
     borderBottomStyle: "solid",
     borderBottomColor: HAIRLINE,
@@ -49,8 +49,8 @@ const styles = stylex.create({
       [breakpoints.md]: "minmax(0, 5fr) minmax(0, 7fr)",
     },
     alignItems: "center",
-    columnGap: { default: 0, [breakpoints.md]: 40, [DESKTOP]: 72 },
-    rowGap: 20,
+    columnGap: { default: 0, [breakpoints.md]: spacing.s40, [DESKTOP]: spacing.s72 },
+    rowGap: spacing.s24,
   },
   articleHeadReverse: {
     gridTemplateColumns: {
@@ -76,12 +76,12 @@ const styles = stylex.create({
   compactText: {
     display: "flex",
     flexDirection: "column",
-    gap: 10,
+    gap: spacing.s8,
     minWidth: 0,
-    maxWidth: 640,
+    maxWidth: containers.sm,
   },
   readingColumn: {
-    maxWidth: 860,
+    maxWidth: containers.lg,
   },
   compactTitle: {
     margin: 0,
@@ -112,8 +112,8 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 16,
-    paddingTop: 6,
+    gap: spacing.s16,
+    paddingTop: spacing.s8,
   },
   compactButton: {
     whiteSpace: "nowrap",
@@ -121,14 +121,14 @@ const styles = stylex.create({
   compactPreview: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 22, [DESKTOP]: 26 },
-    paddingTop: { default: 28, [DESKTOP]: 36 },
-    paddingBottom: { default: 24, [DESKTOP]: 32 },
+    gap: spacing.s24,
+    paddingTop: { default: spacing.s32, [DESKTOP]: spacing.s40 },
+    paddingBottom: { default: spacing.s24, [DESKTOP]: spacing.s32 },
   },
   coreViewBox: {
-    marginBlock: 6,
-    paddingBlock: { default: 18, [DESKTOP]: 22 },
-    paddingInline: { default: 20, [DESKTOP]: 26 },
+    marginBlock: spacing.s8,
+    paddingBlock: { default: spacing.s16, [DESKTOP]: spacing.s24 },
+    paddingInline: spacing.s24,
     backgroundColor: color.pageTint,
   },
   coreViewParagraph: {
@@ -140,12 +140,12 @@ const styles = stylex.create({
   coreViewLabel: {
     fontWeight: 700,
     color: colors.brandBlue700,
-    marginInlineEnd: 10,
+    marginInlineEnd: spacing.s8,
   },
   paragraphStack: {
     display: "flex",
     flexDirection: "column",
-    gap: 16,
+    gap: spacing.s16,
   },
   bodyParagraph: {
     margin: 0,
@@ -166,10 +166,10 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     flexShrink: 0,
-    gap: 6,
+    gap: spacing.s8,
     height: 40,
-    paddingInlineStart: 20,
-    paddingInlineEnd: 16,
+    paddingInlineStart: spacing.s24,
+    paddingInlineEnd: spacing.s16,
     borderRadius: 999,
     borderWidth: 1,
     borderStyle: "solid",
@@ -212,9 +212,9 @@ const styles = stylex.create({
   expandedInner: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 44, [DESKTOP]: 56 },
-    paddingTop: { default: 32, [DESKTOP]: 44 },
-    marginTop: 8,
+    gap: { default: spacing.s48, [DESKTOP]: spacing.s56 },
+    paddingTop: { default: spacing.s32, [DESKTOP]: spacing.s48 },
+    marginTop: spacing.s8,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: HAIRLINE,
@@ -222,7 +222,7 @@ const styles = stylex.create({
   chapterSection: {
     display: "flex",
     flexDirection: "column",
-    gap: 18,
+    gap: spacing.s16,
   },
   chapterHeading: {
     margin: 0,
@@ -234,10 +234,10 @@ const styles = stylex.create({
   },
   bulletList: {
     margin: 0,
-    paddingInlineStart: 20,
+    paddingInlineStart: spacing.s24,
     display: "flex",
     flexDirection: "column",
-    gap: 10,
+    gap: spacing.s8,
   },
   bulletItem: {
     fontSize: { default: 15, [DESKTOP]: 16 },
@@ -260,10 +260,10 @@ const styles = stylex.create({
       default: "1fr",
       [breakpoints.md]: "220px minmax(0, 1fr)",
     },
-    columnGap: 32,
-    rowGap: 6,
+    columnGap: spacing.s32,
+    rowGap: spacing.s8,
     alignItems: "baseline",
-    paddingBlock: { default: 18, [DESKTOP]: 22 },
+    paddingBlock: { default: spacing.s16, [DESKTOP]: spacing.s24 },
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: HAIRLINE,
@@ -278,9 +278,9 @@ const styles = stylex.create({
 
   // Section 六: 开发提示 box + 说明
   devPromptBox: {
-    marginTop: 6,
-    paddingBlock: { default: 16, [DESKTOP]: 20 },
-    paddingInline: { default: 20, [DESKTOP]: 24 },
+    marginTop: spacing.s8,
+    paddingBlock: { default: spacing.s16, [DESKTOP]: spacing.s24 },
+    paddingInline: spacing.s24,
     backgroundColor: color.pageTint,
   },
   devPromptParagraph: {
@@ -292,7 +292,7 @@ const styles = stylex.create({
   devPromptLabel: {
     fontWeight: 700,
     color: colors.brandBlue700,
-    marginInlineEnd: 10,
+    marginInlineEnd: spacing.s8,
   },
   disclaimer: {
     margin: 0,

@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ArrowRight, Check, CheckCircle2, Copy, Download, MapPin, Plus } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
@@ -95,11 +95,11 @@ const styles = stylex.create({
     objectFit: "cover",
   },
   sectionHead: {
-    maxWidth: 720,
-    marginBottom: { default: 40, [DESKTOP]: 56 },
+    maxWidth: containers.md,
+    marginBottom: { default: spacing.s40, [DESKTOP]: spacing.s56 },
   },
   sectionHeadTight: {
-    marginBottom: { default: 32, [DESKTOP]: 40 },
+    marginBottom: { default: spacing.s32, [DESKTOP]: spacing.s40 },
   },
   sectionTitle: {
     margin: 0,
@@ -111,7 +111,7 @@ const styles = stylex.create({
   },
   sectionLead: {
     margin: 0,
-    marginTop: 14,
+    marginTop: spacing.s16,
     maxWidth: "36em",
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.8,
@@ -126,12 +126,12 @@ const styles = stylex.create({
       default: "1fr",
       [breakpoints.lg]: "minmax(0, 0.82fr) minmax(0, 1.18fr)",
     },
-    gap: { default: 48, [DESKTOP]: 96 },
+    gap: { default: spacing.s48, [DESKTOP]: spacing.sectionGap },
     alignItems: "start",
   },
   inquiryAside: {
     position: { default: "static", [breakpoints.lg]: "sticky" },
-    top: `calc(${layout.headerHeight} + ${layout.subBarHeight} + 40px)`,
+    top: `calc(${layout.headerHeight} + ${layout.subBarHeight} + ${spacing.s40})`,
   },
   details: {
     margin: 0,
@@ -142,9 +142,9 @@ const styles = stylex.create({
   detailRow: {
     display: "grid",
     gridTemplateColumns: "88px minmax(0, 1fr)",
-    columnGap: 16,
+    columnGap: spacing.s16,
     alignItems: "baseline",
-    paddingBlock: 18,
+    paddingBlock: spacing.s16,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: HAIRLINE,
@@ -177,13 +177,13 @@ const styles = stylex.create({
   promises: {
     display: "flex",
     flexDirection: "column",
-    gap: 10,
-    marginTop: 28,
+    gap: spacing.s8,
+    marginTop: spacing.s32,
   },
   promise: {
     display: "flex",
     alignItems: "center",
-    gap: 10,
+    gap: spacing.s8,
     fontSize: 14,
     fontWeight: 500,
     lineHeight: 1.5,
@@ -196,9 +196,9 @@ const styles = stylex.create({
   brochureButton: {
     display: "inline-flex",
     alignItems: "center",
-    gap: 10,
+    gap: spacing.s8,
     minHeight: 44,
-    marginTop: 20,
+    marginTop: spacing.s24,
     padding: 0,
     borderWidth: 0,
     backgroundColor: "transparent",
@@ -214,12 +214,13 @@ const styles = stylex.create({
 
   formPanel: {
     backgroundColor: color.pageTint,
-    padding: { default: "32px 20px", [breakpoints.md]: 40, [DESKTOP]: 48 },
+    paddingBlock: { default: spacing.s32, [breakpoints.md]: spacing.s40, [DESKTOP]: spacing.s48 },
+    paddingInline: { default: spacing.s24, [breakpoints.md]: spacing.s40, [DESKTOP]: spacing.s48 },
   },
   form: {
     display: "flex",
     flexDirection: "column",
-    gap: 24,
+    gap: spacing.s24,
   },
   fieldset: {
     minWidth: 0,
@@ -229,12 +230,12 @@ const styles = stylex.create({
   },
   legend: {
     padding: 0,
-    marginBottom: 10,
+    marginBottom: spacing.s8,
   },
   subjectList: {
     display: "flex",
     flexWrap: "wrap",
-    gap: 8,
+    gap: spacing.s8,
   },
   subjectOption: {
     position: "relative",
@@ -245,7 +246,7 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     height: 40,
-    paddingInline: 16,
+    paddingInline: spacing.s16,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: { default: FIELD_BORDER, ":hover": { default: null, [HOVER]: color.ink } },
@@ -274,7 +275,7 @@ const styles = stylex.create({
     outlineOffset: 2,
   },
   subjectChipActive: {
-    paddingInline: 15,
+    paddingInline: spacing.s16,
     borderWidth: 2,
     borderColor: {
       default: colors.brandBlue700,
@@ -286,13 +287,13 @@ const styles = stylex.create({
   fieldGrid: {
     display: "grid",
     gridTemplateColumns: { default: "1fr", [breakpoints.md]: "repeat(2, minmax(0, 1fr))" },
-    columnGap: 20,
-    rowGap: 24,
+    columnGap: spacing.s24,
+    rowGap: spacing.s24,
   },
   field: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
     minWidth: 0,
   },
   fieldFull: {
@@ -305,14 +306,14 @@ const styles = stylex.create({
     color: color.ink,
   },
   requiredMark: {
-    marginInlineStart: 2,
+    marginInlineStart: spacing.s2,
     color: REQUIRED_MARK,
   },
   input: {
     boxSizing: "border-box",
     width: "100%",
     height: 48,
-    paddingInline: 14,
+    paddingInline: spacing.s16,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: {
@@ -337,7 +338,7 @@ const styles = stylex.create({
   textarea: {
     height: "auto",
     minHeight: 140,
-    paddingBlock: 12,
+    paddingBlock: spacing.s16,
     lineHeight: 1.7,
     resize: "vertical",
   },
@@ -346,9 +347,9 @@ const styles = stylex.create({
     flexDirection: { default: "column", [breakpoints.md]: "row" },
     alignItems: { default: "stretch", [breakpoints.md]: "center" },
     justifyContent: "space-between",
-    gap: { default: 20, [breakpoints.md]: 32 },
-    marginTop: 8,
-    paddingTop: 24,
+    gap: { default: spacing.s24, [breakpoints.md]: spacing.s32 },
+    marginTop: spacing.s8,
+    paddingTop: spacing.s24,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: HAIRLINE,
@@ -356,7 +357,7 @@ const styles = stylex.create({
   consent: {
     display: "flex",
     alignItems: "flex-start",
-    gap: 12,
+    gap: spacing.s16,
     minWidth: 0,
     maxWidth: { default: "none", [breakpoints.md]: "26em" },
     fontSize: 13,
@@ -369,7 +370,7 @@ const styles = stylex.create({
     width: 18,
     height: 18,
     margin: 0,
-    marginTop: 3,
+    marginTop: spacing.s4,
     accentColor: colors.brandBlue700,
     cursor: "pointer",
   },
@@ -377,11 +378,11 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: 10,
+    gap: spacing.s8,
     flexShrink: 0,
     height: 52,
-    paddingInlineStart: 28,
-    paddingInlineEnd: 26,
+    paddingInlineStart: spacing.s32,
+    paddingInlineEnd: spacing.s24,
     borderWidth: 0,
     borderRadius: 0,
     backgroundColor: {
@@ -431,7 +432,7 @@ const styles = stylex.create({
     justifyContent: "center",
     alignItems: "flex-start",
     flexGrow: 1,
-    gap: 16,
+    gap: spacing.s16,
   },
   doneIcon: {
     color: colors.brandBlue700,
@@ -443,7 +444,7 @@ const styles = stylex.create({
     lineHeight: 1.3,
     color: color.ink,
     outlineStyle: "none",
-    scrollMarginTop: `calc(${layout.headerHeight} + ${layout.subBarHeight} + 24px)`,
+    scrollMarginTop: `calc(${layout.headerHeight} + ${layout.subBarHeight} + ${spacing.s24})`,
   },
   doneText: {
     margin: 0,
@@ -455,7 +456,7 @@ const styles = stylex.create({
   },
   doneSteps: {
     alignSelf: "stretch",
-    marginTop: 8,
+    marginTop: spacing.s8,
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: HAIRLINE,
@@ -463,8 +464,8 @@ const styles = stylex.create({
   doneStep: {
     display: "flex",
     alignItems: "baseline",
-    gap: 16,
-    paddingBlock: 14,
+    gap: spacing.s16,
+    paddingBlock: spacing.s16,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: HAIRLINE,
@@ -485,8 +486,8 @@ const styles = stylex.create({
     display: "inline-flex",
     alignItems: "center",
     height: 44,
-    marginTop: 8,
-    paddingInline: 20,
+    marginTop: spacing.s8,
+    paddingInline: spacing.s24,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.brandBlue700,
@@ -517,7 +518,7 @@ const styles = stylex.create({
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    gap: 16,
+    gap: spacing.s16,
   },
   mapFrame: {
     position: "relative",
@@ -563,13 +564,13 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 14,
+    gap: spacing.s16,
     translate: "-50% calc(-100% - 7px)",
     pointerEvents: "none",
   },
   mapPinLabel: {
-    paddingBlock: 6,
-    paddingInline: 12,
+    paddingBlock: spacing.s8,
+    paddingInline: spacing.s16,
     borderRadius: 999,
     backgroundColor: colors.paper,
     boxShadow: "0 6px 16px -6px rgba(11, 42, 92, 0.35)",
@@ -602,10 +603,10 @@ const styles = stylex.create({
     zIndex: 1,
     display: "flex",
     flexDirection: "column",
-    gap: 14,
+    gap: spacing.s16,
     boxSizing: "border-box",
     width: { default: "100%", [breakpoints.lg]: 380 },
-    padding: { default: 24, [DESKTOP]: 28 },
+    padding: { default: spacing.s24, [DESKTOP]: spacing.s32 },
     backgroundColor: colors.paper,
     boxShadow: { default: "none", [breakpoints.lg]: MAP_SHADOW },
   },
@@ -619,29 +620,29 @@ const styles = stylex.create({
   visitFacts: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
   },
   visitFact: {
     display: "flex",
     alignItems: "flex-start",
-    gap: 10,
+    gap: spacing.s8,
     fontSize: 14,
     lineHeight: 1.7,
     color: color.bodyText,
   },
   visitFactIcon: {
     flexShrink: 0,
-    marginTop: 4,
+    marginTop: spacing.s4,
     color: colors.brandBlue700,
   },
   visitActions: {
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    columnGap: 20,
-    rowGap: 8,
-    marginTop: 4,
-    paddingTop: 18,
+    columnGap: spacing.s24,
+    rowGap: spacing.s8,
+    marginTop: spacing.s4,
+    paddingTop: spacing.s16,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: HAIRLINE,
@@ -649,9 +650,9 @@ const styles = stylex.create({
   visitBook: {
     display: "inline-flex",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
     height: 44,
-    paddingInline: 20,
+    paddingInline: spacing.s24,
     backgroundColor: {
       default: colors.brandBlue700,
       ":hover": { default: null, [HOVER]: colors.brandBlue800 },
@@ -680,7 +681,7 @@ const styles = stylex.create({
       default: "1fr",
       [breakpoints.lg]: "minmax(0, 0.82fr) minmax(0, 1.18fr)",
     },
-    gap: { default: 8, [DESKTOP]: 96 },
+    gap: { default: spacing.s8, [DESKTOP]: spacing.sectionGap },
     alignItems: "start",
   },
   faqPhone: {
@@ -703,8 +704,8 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 24,
-    paddingBlock: { default: 20, [DESKTOP]: 24 },
+    gap: spacing.gutter,
+    paddingBlock: spacing.s24,
     listStyle: "none",
     fontSize: { default: 16, [DESKTOP]: 17 },
     fontWeight: 700,
@@ -741,8 +742,8 @@ const styles = stylex.create({
   faqAnswer: {
     margin: 0,
     maxWidth: "38em",
-    paddingBottom: 24,
-    paddingInlineEnd: { default: 0, [breakpoints.md]: 56 },
+    paddingBottom: spacing.s24,
+    paddingInlineEnd: { default: 0, [breakpoints.md]: spacing.s56 },
     fontSize: 15,
     lineHeight: 1.9,
     color: color.bodyText,

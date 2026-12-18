@@ -1,7 +1,7 @@
 import { Collapse } from "../shared/collapse";
 import { m, useInstantLayoutTransition } from "motion/react";
 import { ChevronDown, Plus } from "lucide-react";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import {
   useEffect,
@@ -49,9 +49,8 @@ const LG = breakpoints.lg;
 const DESKTOP = breakpoints.xl;
 const HOVER = "@media (hover: hover) and (pointer: fine)";
 
-const GUTTER = 24;
 const TWELVE = "repeat(12, minmax(0, 1fr))";
-const HEAD_SPACE = { default: 32, [DESKTOP]: 56 } as const;
+const HEAD_SPACE = { default: spacing.s32, [DESKTOP]: spacing.s56 } as const;
 const CARD_RADIUS = { default: 12, [DESKTOP]: 16 } as const;
 
 const NO_AREAS: SolutionArea[] = [];
@@ -190,7 +189,7 @@ const panelIn = stylex.keyframes({
 
 const styles = stylex.create({
   section: {
-    paddingBlock: { default: 72, [DESKTOP]: 128 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s128 },
     scrollMarginTop: layout.headerHeight,
   },
   bandSurface: {
@@ -209,8 +208,8 @@ const styles = stylex.create({
   },
   sectionLead: {
     margin: 0,
-    marginTop: 12,
-    maxWidth: 520,
+    marginTop: spacing.s16,
+    maxWidth: containers.xs,
     fontSize: 16,
     lineHeight: "26px",
     color: color.bodyText,
@@ -229,8 +228,8 @@ const styles = stylex.create({
   ledgerGrid: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr) 32px", [LG]: TWELVE },
-    columnGap: { default: 12, [LG]: GUTTER },
-    paddingInline: { default: 20, [LG]: 32 },
+    columnGap: { default: spacing.s16, [LG]: spacing.gutter },
+    paddingInline: { default: spacing.s24, [LG]: spacing.s32 },
   },
   colName: { gridColumn: { default: null, [LG]: "1 / 5" } },
   colPreview: { gridColumn: { default: null, [LG]: "5 / 12" } },
@@ -258,7 +257,7 @@ const styles = stylex.create({
   ledgerTrigger: {
     alignItems: "start",
     width: "100%",
-    paddingBlock: 18,
+    paddingBlock: spacing.s16,
     borderWidth: 0,
     backgroundColor: {
       default: "transparent",
@@ -281,7 +280,7 @@ const styles = stylex.create({
   },
   ledgerHead: {
     margin: 0,
-    paddingBlock: 16,
+    paddingBlock: spacing.s16,
     backgroundColor: TINT_HEAD,
     fontSize: 12,
     fontWeight: 500,
@@ -314,7 +313,7 @@ const styles = stylex.create({
   ledgerPreview: {
     display: { default: "none", [LG]: "flex" },
     alignItems: "center",
-    gap: 6,
+    gap: spacing.s8,
     alignSelf: "center",
     overflow: "hidden",
     maskImage: "linear-gradient(to right, #000 calc(100% - 56px), transparent)",
@@ -331,7 +330,7 @@ const styles = stylex.create({
     alignItems: "center",
     flexShrink: 0,
     height: 26,
-    paddingInline: 10,
+    paddingInline: spacing.s8,
     borderRadius: 999,
     borderWidth: 1,
     borderStyle: "solid",
@@ -362,8 +361,9 @@ const styles = stylex.create({
     justifySelf: "end",
     width: 32,
     height: 32,
+    // Optical vertical alignment of 32px toggle button to 24px row line-height
     marginBlock: -4,
-    marginInlineEnd: -6,
+    marginInlineEnd: `calc(${spacing.s8} * -1)`,
     borderRadius: 999,
     backgroundColor: {
       default: TINT_FILL,
@@ -388,14 +388,14 @@ const styles = stylex.create({
     overflow: "hidden",
   },
   ledgerPanel: {
-    rowGap: 20,
-    paddingTop: 4,
-    paddingBottom: 28,
+    rowGap: spacing.s24,
+    paddingTop: spacing.s4,
+    paddingBottom: spacing.s32,
   },
   solutionsEmpty: {
     margin: 0,
-    paddingBlock: 64,
-    paddingInline: 24,
+    paddingBlock: spacing.s64,
+    paddingInline: spacing.s24,
     borderRadius: CARD_RADIUS,
     backgroundColor: color.pageTint,
     fontSize: 15,
@@ -424,7 +424,7 @@ const styles = stylex.create({
     display: { default: "none", [LG]: "grid" },
     gridColumn: "1 / -1",
     gridTemplateColumns: "subgrid",
-    paddingBlock: 12,
+    paddingBlock: spacing.s16,
     backgroundColor: TINT_HEAD,
     fontSize: 12,
     fontWeight: 500,
@@ -444,21 +444,21 @@ const styles = stylex.create({
     gridColumn: "1 / -1",
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "subgrid" },
-    rowGap: 4,
-    paddingBlock: 16,
-    paddingInline: { default: 16, [LG]: 0 },
+    rowGap: spacing.s4,
+    paddingBlock: spacing.s16,
+    paddingInline: { default: spacing.s16, [LG]: 0 },
     borderTopWidth: { default: 1, ":first-child": 0 },
     borderTopStyle: "solid",
     borderTopColor: TINT_RULE_SOFT,
   },
   colMaterialName: {
     gridColumn: { default: null, [LG]: "1 / 5" },
-    paddingInlineStart: { default: 0, [LG]: 20 },
+    paddingInlineStart: { default: 0, [LG]: spacing.s24 },
   },
   colMaterialInci: { gridColumn: { default: null, [LG]: "5 / 8" } },
   colMaterialFeatures: {
     gridColumn: { default: null, [LG]: "8 / 13" },
-    paddingInlineEnd: { default: 0, [LG]: 20 },
+    paddingInlineEnd: { default: 0, [LG]: spacing.s24 },
   },
   materialName: {
     display: "flex",
@@ -473,13 +473,13 @@ const styles = stylex.create({
     display: "flex",
     flexWrap: "wrap",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
   },
   materialTag: {
     display: "inline-flex",
     alignItems: "center",
     height: 20,
-    paddingInline: 8,
+    paddingInline: spacing.s8,
     borderRadius: 999,
     backgroundColor: colors.brandBlue100,
     fontSize: 11,
@@ -496,7 +496,7 @@ const styles = stylex.create({
   },
   materialFeatures: {
     margin: 0,
-    marginTop: { default: 4, [LG]: 0 },
+    marginTop: { default: spacing.s4, [LG]: 0 },
     fontSize: 14,
     lineHeight: "24px",
     color: TINT_BODY,
@@ -507,12 +507,24 @@ const styles = stylex.create({
     position: "relative",
     display: "flex",
     flexWrap: { default: "nowrap", [DESKTOP]: "wrap" },
-    gap: 8,
+    gap: spacing.s8,
     minWidth: 0,
-    marginInline: { default: -16, [media.tablet]: -40, [DESKTOP]: 0 },
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: 0 },
-    paddingBlock: 4,
-    scrollPaddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: 0 },
+    marginInline: {
+      default: `calc(${spacing.marginMobile} * -1)`,
+      [media.tablet]: `calc(${spacing.marginTablet} * -1)`,
+      [DESKTOP]: 0,
+    },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: 0,
+    },
+    paddingBlock: spacing.s4,
+    scrollPaddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: 0,
+    },
     overflowX: { default: "auto", [DESKTOP]: "visible" },
     scrollbarWidth: "none",
     overscrollBehaviorX: "contain",
@@ -521,9 +533,9 @@ const styles = stylex.create({
     flexShrink: 0,
     display: "inline-flex",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
     height: 40,
-    paddingInline: 16,
+    paddingInline: spacing.s16,
     boxSizing: "border-box",
     borderWidth: 0,
     borderRadius: 999,
@@ -563,17 +575,17 @@ const styles = stylex.create({
   solutionFilter: {
     position: "relative",
     display: { default: "block", [DESKTOP]: "none" },
-    marginTop: 16,
+    marginTop: spacing.s16,
     zIndex: 2,
   },
   solutionFilterButton: {
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 12,
+    gap: spacing.s16,
     width: "100%",
     minHeight: 48,
-    paddingInline: 16,
+    paddingInline: spacing.s16,
     boxSizing: "border-box",
     borderWidth: 1,
     borderStyle: "solid",
@@ -615,7 +627,7 @@ const styles = stylex.create({
     insetInline: 0,
     zIndex: 3,
     margin: 0,
-    padding: 6,
+    padding: spacing.s8,
     listStyleType: "none",
     maxHeight: 320,
     overflowY: "auto",
@@ -631,10 +643,10 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    gap: 2,
+    gap: spacing.s2,
     width: "100%",
-    paddingBlock: 10,
-    paddingInline: 12,
+    paddingBlock: spacing.s8,
+    paddingInline: spacing.s16,
     borderWidth: 0,
     borderRadius: 8,
     backgroundColor: { default: "transparent", ":hover": TINT_FILL },
@@ -668,8 +680,8 @@ const styles = stylex.create({
       default: "minmax(0, 1fr)",
       [DESKTOP]: "320px minmax(0, 1fr)",
     },
-    rowGap: 12,
-    marginTop: { default: 16, [DESKTOP]: 24 },
+    rowGap: spacing.s16,
+    marginTop: { default: spacing.s16, [DESKTOP]: spacing.s24 },
     minHeight: { default: null, [DESKTOP]: 600 },
     overflow: { default: null, [DESKTOP]: "hidden" },
     borderWidth: { default: 0, [DESKTOP]: 1 },
@@ -689,11 +701,11 @@ const styles = stylex.create({
     position: { default: "relative", [LG]: "absolute" },
     inset: { default: null, [LG]: 0 },
     display: { default: "flex", [LG]: "block" },
-    gap: 2,
-    paddingTop: { default: 4, [LG]: 8 },
-    paddingBottom: { default: 4, [LG]: 12 },
-    paddingInlineStart: { default: 4, [LG]: 18 },
-    paddingInlineEnd: { default: 4, [LG]: 0 },
+    gap: spacing.s2,
+    paddingTop: { default: spacing.s4, [LG]: spacing.s8 },
+    paddingBottom: { default: spacing.s4, [LG]: spacing.s16 },
+    paddingInlineStart: { default: spacing.s4, [LG]: spacing.s16 },
+    paddingInlineEnd: { default: spacing.s4, [LG]: 0 },
     scrollPaddingInline: 4,
     scrollPaddingTop: { default: null, [LG]: 8 },
     overflowX: { default: "auto", [LG]: "hidden" },
@@ -742,9 +754,9 @@ const styles = stylex.create({
     alignItems: "baseline",
     flexShrink: 0,
     width: { default: null, [LG]: "100%" },
-    paddingBlock: { default: 8, [LG]: 12 },
-    paddingInlineStart: { default: 14, [LG]: 16 },
-    paddingInlineEnd: { default: 16, [LG]: 24 },
+    paddingBlock: { default: spacing.s8, [LG]: spacing.s16 },
+    paddingInlineStart: spacing.s16,
+    paddingInlineEnd: { default: spacing.s16, [LG]: spacing.s24 },
     borderWidth: 0,
     borderRadius: { default: 9, [LG]: 12 },
     backgroundColor: "transparent",
@@ -794,7 +806,7 @@ const styles = stylex.create({
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    gap: 2,
+    gap: spacing.s2,
     minWidth: 0,
   },
   tabTitle: {
@@ -829,9 +841,9 @@ const styles = stylex.create({
   },
   sheet: {
     minWidth: 0,
-    paddingInline: { default: 20, [MD]: 40, [DESKTOP]: 48 },
-    paddingTop: { default: 28, [MD]: 40, [DESKTOP]: 44 },
-    paddingBottom: { default: 12, [MD]: 20 },
+    paddingInline: { default: spacing.s24, [MD]: spacing.s40, [DESKTOP]: spacing.s48 },
+    paddingTop: { default: spacing.s32, [MD]: spacing.s40, [DESKTOP]: spacing.s48 },
+    paddingBottom: { default: spacing.s16, [MD]: spacing.s24 },
     borderWidth: { default: 1, [DESKTOP]: 0 },
     borderStyle: "solid",
     borderColor: TINT_RULE,
@@ -850,7 +862,7 @@ const styles = stylex.create({
     animationTimingFunction: ease.out,
   },
   sheetHead: {
-    paddingBottom: { default: 20, [MD]: 28 },
+    paddingBottom: { default: spacing.s24, [MD]: spacing.s32 },
   },
   sheetTitle: {
     margin: 0,
@@ -863,7 +875,7 @@ const styles = stylex.create({
   },
   sheetSubtitle: {
     margin: 0,
-    marginTop: 8,
+    marginTop: spacing.s8,
     maxWidth: "40em",
     fontSize: 15,
     lineHeight: 1.6,
@@ -875,16 +887,16 @@ const styles = stylex.create({
     gridTemplateColumns: { default: "minmax(0, 1fr)", [DESKTOP]: "repeat(2, minmax(0, 1fr))" },
     gridTemplateRows: { default: "none", [DESKTOP]: "repeat(3, auto)" },
     gridAutoFlow: { default: "row", [DESKTOP]: "column" },
-    columnGap: { default: 0, [DESKTOP]: 48 },
+    columnGap: { default: 0, [DESKTOP]: spacing.s48 },
     margin: 0,
   },
   field: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [MD]: "88px minmax(0, 1fr)" },
     alignContent: "start",
-    columnGap: 16,
-    rowGap: 6,
-    paddingBlock: { default: 16, [MD]: 20 },
+    columnGap: spacing.s16,
+    rowGap: spacing.s8,
+    paddingBlock: { default: spacing.s16, [MD]: spacing.s24 },
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: TINT_RULE_SOFT,
@@ -909,7 +921,7 @@ const styles = stylex.create({
   lines: {
     display: "flex",
     flexDirection: "column",
-    gap: 6,
+    gap: spacing.s8,
     margin: 0,
     padding: 0,
     listStyleType: "none",
@@ -928,7 +940,7 @@ const styles = stylex.create({
     overflowWrap: "anywhere",
   },
   note: {
-    marginInlineStart: 6,
+    marginInlineStart: spacing.s8,
     fontSize: 13,
     color: TINT_MUTED,
   },
@@ -1073,7 +1085,6 @@ function LedgerRow({
         id={panelId}
         {...stylex.props(styles.ledgerPanelClip)}
         open={open}
-
         transition={{ duration: reduce ? 0 : 0.28, ease: EASE }}
       >
         <div {...stylex.props(styles.ledgerGrid, styles.ledgerPanel)}>
@@ -1220,22 +1231,20 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
   );
   const area = browse.area;
   const selectedId = browse.status === "showing" ? browse.selectedId : undefined;
-  const [filterOpen, setFilterOpen] = useState(false);
+  const filterKey = `${categoryId}:${area}`;
+  const [openFilterKey, setOpenFilterKey] = useState<string | null>(null);
+  const filterOpen = openFilterKey === filterKey;
   const filterRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setFilterOpen(false);
-  }, [area, categoryId]);
 
   useEffect(() => {
     if (!filterOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && filterRef.current?.contains(target)) return;
-      setFilterOpen(false);
+      setOpenFilterKey(null);
     };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setFilterOpen(false);
+      if (event.key === "Escape") setOpenFilterKey(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -1379,7 +1388,10 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                   key={entry.id}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => send({ type: "pickArea", area: entry.id })}
+                  onClick={() => {
+                    send({ type: "pickArea", area: entry.id });
+                    setOpenFilterKey(null);
+                  }}
                   {...stylex.props(styles.area, isActive && styles.areaActive)}
                 >
                   <span {...stylex.props(styles.areaLabel)}>{entry.label}</span>
@@ -1395,7 +1407,9 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
               aria-haspopup="listbox"
               aria-expanded={filterOpen}
               aria-controls={`${uid}-solutions`}
-              onClick={() => setFilterOpen((open) => !open)}
+              onClick={() =>
+                setOpenFilterKey((current) => (current === filterKey ? null : filterKey))
+              }
               {...stylex.props(styles.solutionFilterButton)}
             >
               <span {...stylex.props(styles.solutionFilterLabel)}>{selected.title}</span>
@@ -1427,7 +1441,7 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                       aria-selected={isSelected}
                       onClick={() => {
                         send({ type: "pickSolution", id: item.id });
-                        setFilterOpen(false);
+                        setOpenFilterKey(null);
                       }}
                       {...stylex.props(
                         styles.solutionFilterOption,

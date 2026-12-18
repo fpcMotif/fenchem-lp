@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -31,7 +31,7 @@ import {
   yearAt,
 } from "./history-helix";
 import { RiseReveal } from "./rise-reveal";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { color, ease, font, media } from "./tokens.stylex";
 
 const MUTED_INK = "rgba(26, 26, 26, 0.22)";
 const UNLIT_YEAR_INK = "rgba(26, 26, 26, 0.52)";
@@ -83,28 +83,33 @@ const styles = stylex.create({
   },
   panel: {
     boxSizing: "border-box",
-    paddingBlock: { default: 72, [DESKTOP]: 128 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s128 },
   },
   panelPinned: {
     position: "sticky",
     display: "flex",
     flexDirection: "column",
     justifyContent: "center",
-    paddingBlock: "clamp(20px, 4svh, 48px)",
+    paddingBlock: `clamp(${spacing.s24}, 4svh, ${spacing.s48})`,
   },
   shell: {
     width: "100%",
+    maxWidth: containers.max,
     marginInline: "auto",
     boxSizing: "border-box",
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.insetFluid },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
   },
 
   header: {
     display: "flex",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    gap: 24,
-    marginBottom: { default: 28, [DESKTOP]: 40 },
+    gap: spacing.gutter,
+    marginBottom: { default: spacing.s32, [DESKTOP]: spacing.s40 },
   },
   title: {
     margin: 0,
@@ -157,7 +162,11 @@ const styles = stylex.create({
     overflowY: "hidden",
     overscrollBehaviorX: "contain",
     scrollSnapType: "x proximity",
-    scrollPaddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.insetFluid },
+    scrollPaddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
     scrollbarWidth: "none",
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
@@ -170,7 +179,11 @@ const styles = stylex.create({
     gridAutoColumns: { default: 200, [breakpoints.md]: 232, [breakpoints.lg]: 248, [DESKTOP]: 280 },
     gridTemplateRows: { default: "auto 48px auto", [breakpoints.lg]: "auto 56px auto" },
     width: "max-content",
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.insetFluid },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
     willChange: "transform",
   },
   list: {
@@ -193,10 +206,10 @@ const styles = stylex.create({
   item: {
     position: "relative",
     display: "flex",
-    gap: 14,
+    gap: spacing.s16,
     boxSizing: "border-box",
-    paddingInlineStart: { default: 16, [breakpoints.md]: 20 },
-    paddingInlineEnd: 24,
+    paddingInlineStart: { default: spacing.s16, [breakpoints.md]: spacing.s24 },
+    paddingInlineEnd: spacing.s24,
     scrollSnapAlign: "start",
   },
   itemLast: {
@@ -207,13 +220,13 @@ const styles = stylex.create({
     gridRow: 1,
     alignSelf: "end",
     flexDirection: "column-reverse",
-    paddingBottom: { default: 14, [breakpoints.lg]: 18 },
+    paddingBottom: spacing.s16,
   },
   itemBelow: {
     gridRow: 3,
     alignSelf: "start",
     flexDirection: "column",
-    paddingTop: { default: 14, [breakpoints.lg]: 18 },
+    paddingTop: spacing.s16,
   },
   pole: {
     position: "absolute",
@@ -254,7 +267,7 @@ const styles = stylex.create({
   year: {
     display: "flex",
     alignItems: "baseline",
-    gap: 10,
+    gap: spacing.s8,
     margin: 0,
     fontFamily: font.display,
     fontSize: { default: 30, [breakpoints.md]: 34, [DESKTOP]: 40 },
@@ -276,7 +289,7 @@ const styles = stylex.create({
   events: {
     display: "flex",
     flexDirection: "column",
-    gap: 6,
+    gap: spacing.s8,
     maxWidth: "23em",
     margin: 0,
     padding: 0,
@@ -384,8 +397,8 @@ const styles = stylex.create({
   controls: {
     display: "flex",
     justifyContent: "flex-end",
-    gap: 8,
-    marginTop: { default: 16, [DESKTOP]: 20 },
+    gap: spacing.s8,
+    marginTop: { default: spacing.s16, [DESKTOP]: spacing.s24 },
   },
   controlButton: {
     display: "flex",
@@ -430,7 +443,7 @@ function usePinnable() {
   );
 }
 
-const PINNED_MIN_PADDING = 20;
+const PINNED_MIN_PADDING = 24;
 
 function useFitsPinned(
   headerRef: RefObject<HTMLDivElement | null>,

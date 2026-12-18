@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useId } from "react";
 
@@ -12,7 +12,7 @@ const WORD_TRACKING = "0.06em";
 const DESKTOP = breakpoints.xl;
 // "FENCHEM" advances 4.36em at its tracking, so this size keeps the desktop inset each side.
 const WORD_EM_WIDTH = 4.36;
-const WORD_SIZE = `min(360px, (100vw - 2 * ${layout.inset124}) / ${WORD_EM_WIDTH})`;
+const WORD_SIZE = `min(360px, (100vw - 2 * ${spacing.marginDesktop}) / ${WORD_EM_WIDTH})`;
 const WORD_CAP_ABOVE_EDGE = 0.581;
 
 export type ContactCtaAction = {
@@ -31,9 +31,13 @@ const styles = stylex.create({
     display: "flex",
     justifyContent: "center",
     overflow: "clip",
-    paddingTop: { default: 80, [DESKTOP]: 128 },
+    paddingTop: { default: spacing.s80, [DESKTOP]: spacing.s128 },
     paddingBottom: `calc(${WORD_SIZE} * ${WORD_CAP_ABOVE_EDGE})`,
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset124 },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
     scrollMarginTop: layout.headerHeight,
     backgroundColor: color.blueTint,
   },
@@ -59,15 +63,15 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 32,
-    maxWidth: 720,
+    gap: spacing.s32,
+    maxWidth: containers.md,
     textAlign: "center",
   },
   heading: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 16,
+    gap: spacing.s16,
   },
   title: {
     margin: 0,
@@ -88,7 +92,7 @@ const styles = stylex.create({
     display: "flex",
     flexWrap: "wrap",
     justifyContent: "center",
-    gap: 16,
+    gap: spacing.s16,
   },
   button: {
     display: "inline-flex",
@@ -98,7 +102,7 @@ const styles = stylex.create({
     boxSizing: "border-box",
     minWidth: 160,
     height: 48,
-    paddingInline: 24,
+    paddingInline: spacing.s24,
     borderWidth: 0,
     borderRadius: 0,
     fontFamily: "inherit",
