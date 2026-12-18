@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { m, useInView, useScroll, useTransform } from "motion/react";
@@ -81,13 +81,21 @@ const styles = stylex.create({
   },
   shell: {
     width: "100%",
-    maxWidth: 1440,
+    maxWidth: containers.max,
     marginInline: "auto",
     boxSizing: "border-box",
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset120 },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
   },
   section: {
-    paddingBlock: { default: 56, [media.tablet]: 96, [DESKTOP]: 144 },
+    paddingBlock: {
+      default: spacing.s56,
+      [media.tablet]: spacing.sectionGap,
+      [DESKTOP]: spacing.s144,
+    },
   },
   paper: { backgroundColor: colors.paper },
   surface: { backgroundColor: SURFACE },
@@ -131,8 +139,8 @@ const styles = stylex.create({
   intro: {
     display: "flex",
     flexDirection: "column",
-    gap: 16,
-    maxWidth: 640,
+    gap: spacing.s16,
+    maxWidth: containers.sm,
   },
 
   button: {
@@ -143,7 +151,7 @@ const styles = stylex.create({
     boxSizing: "border-box",
     minWidth: 144,
     height: 48,
-    paddingInline: 24,
+    paddingInline: spacing.s24,
     borderWidth: 0,
     fontFamily: "inherit",
     fontSize: 16,
@@ -173,23 +181,26 @@ const styles = stylex.create({
   actions: {
     display: "flex",
     flexWrap: "wrap",
-    gap: 12,
+    gap: spacing.s16,
   },
 
   hero: {
-    paddingTop: { default: `calc(${layout.headerHeight} + 40px)`, [DESKTOP]: "136px" },
+    paddingTop: {
+      default: `calc(${layout.headerHeight} + ${spacing.s40})`,
+      [DESKTOP]: `calc(${layout.headerHeight} + ${spacing.s56})`,
+    },
   },
   heroGrid: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [DESKTOP]: "7fr 5fr" },
     alignItems: "end",
-    gap: { default: 24, [DESKTOP]: 48 },
-    paddingBottom: { default: 32, [DESKTOP]: 48 },
+    gap: { default: spacing.gutter, [DESKTOP]: spacing.s48 },
+    paddingBottom: { default: spacing.s32, [DESKTOP]: spacing.s48 },
   },
   heroAside: {
     display: "flex",
     flexDirection: "column",
-    gap: 24,
+    gap: spacing.s24,
   },
   heroFigure: {
     position: "relative",
@@ -213,13 +224,13 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [breakpoints.md]: "5fr 6fr" },
     alignItems: "center",
-    gap: { default: 32, [DESKTOP]: 72 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s72 },
   },
   aboutCopy: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    gap: 24,
+    gap: spacing.s24,
   },
   photoFrame: {
     margin: 0,
@@ -229,7 +240,7 @@ const styles = stylex.create({
   },
 
   strengthsHead: {
-    marginBottom: { default: 40, [DESKTOP]: 64 },
+    marginBottom: { default: spacing.s40, [DESKTOP]: spacing.s64 },
   },
   quadrants: {
     display: "grid",
@@ -243,9 +254,9 @@ const styles = stylex.create({
     display: "flex",
     flexDirection: "column",
     justifyContent: "space-between",
-    gap: 32,
+    gap: spacing.s32,
     minHeight: { default: 320, [DESKTOP]: 360 },
-    padding: { default: 24, [DESKTOP]: 40 },
+    padding: { default: spacing.s24, [DESKTOP]: spacing.s40 },
     boxSizing: "border-box",
     overflow: "hidden",
   },
@@ -255,14 +266,17 @@ const styles = stylex.create({
   quadrantText: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
   },
   blue: { backgroundColor: "#4668a5", color: colors.paper },
   gray: { backgroundColor: "#e3e3e3", color: color.ink },
   green: { backgroundColor: "#93c170", color: color.ink },
   cream: { backgroundColor: "#fffae5", color: color.ink },
   proofPhoto: {
-    marginInline: { default: -24, [DESKTOP]: -40 },
+    marginInline: {
+      default: `calc(${spacing.s24} * -1)`,
+      [DESKTOP]: `calc(${spacing.s40} * -1)`,
+    },
     marginTop: 0,
     marginBottom: 0,
     height: { default: 160, [DESKTOP]: 200 },
@@ -271,7 +285,7 @@ const styles = stylex.create({
   figure: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
     margin: 0,
   },
   figureValue: {
@@ -286,7 +300,7 @@ const styles = stylex.create({
     fontVariantNumeric: "tabular-nums",
   },
   figureUnit: {
-    marginInlineStart: 4,
+    marginInlineStart: spacing.s4,
     fontSize: { default: 20, [DESKTOP]: 24 },
     fontWeight: 700,
     letterSpacing: 0,
@@ -304,8 +318,8 @@ const styles = stylex.create({
     flexWrap: "wrap",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    gap: 24,
-    marginBottom: { default: 40, [DESKTOP]: 64 },
+    gap: spacing.gutter,
+    marginBottom: { default: spacing.s40, [DESKTOP]: spacing.s64 },
   },
   productGrid: {
     display: "grid",
@@ -314,12 +328,12 @@ const styles = stylex.create({
       [breakpoints.sm]: "repeat(2, minmax(0, 1fr))",
       [DESKTOP]: "repeat(4, minmax(0, 1fr))",
     },
-    gap: { default: 40, [breakpoints.sm]: 24 },
+    gap: { default: spacing.s40, [breakpoints.sm]: spacing.gutter },
   },
   product: {
     display: "flex",
     flexDirection: "column",
-    gap: 16,
+    gap: spacing.s16,
   },
   productPhoto: {
     margin: 0,
@@ -330,20 +344,20 @@ const styles = stylex.create({
   productText: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
   },
   tags: {
     display: "flex",
     flexWrap: "wrap",
-    gap: 8,
+    gap: spacing.s8,
     margin: 0,
-    marginTop: 8,
+    marginTop: spacing.s8,
     padding: 0,
     listStyle: "none",
   },
   tag: {
-    paddingBlock: 4,
-    paddingInline: 10,
+    paddingBlock: spacing.s4,
+    paddingInline: spacing.s8,
     backgroundColor: colors.paper,
     fontSize: 14,
     lineHeight: 1.5,
@@ -354,7 +368,7 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [DESKTOP]: "4fr 8fr" },
     alignItems: "center",
-    gap: { default: 32, [DESKTOP]: 48 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s48 },
   },
   map: {
     display: "block",
@@ -368,18 +382,18 @@ const styles = stylex.create({
       [breakpoints.md]: "repeat(3, minmax(0, 1fr))",
       [DESKTOP]: "repeat(5, minmax(0, 1fr))",
     },
-    gap: { default: 32, [DESKTOP]: 24 },
-    marginTop: { default: 48, [DESKTOP]: 72 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.gutter },
+    marginTop: { default: spacing.s48, [DESKTOP]: spacing.s72 },
   },
   region: {
     display: "flex",
     flexDirection: "column",
-    gap: 12,
+    gap: spacing.s16,
   },
   cityList: {
     display: "flex",
     flexDirection: "column",
-    gap: 6,
+    gap: spacing.s8,
     margin: 0,
     padding: 0,
     listStyle: "none",
@@ -388,18 +402,18 @@ const styles = stylex.create({
   newsGrid: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [DESKTOP]: "4fr 8fr" },
-    gap: { default: 32, [DESKTOP]: 48 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s48 },
   },
   newsHead: {
     display: "flex",
     flexDirection: "column",
     alignItems: "flex-start",
-    gap: 24,
+    gap: spacing.s24,
   },
   newsList: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 32, [DESKTOP]: 40 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s40 },
     margin: 0,
     padding: 0,
     listStyle: "none",
@@ -407,7 +421,7 @@ const styles = stylex.create({
   newsItem: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [breakpoints.md]: "minmax(0, 1fr) 320px" },
-    gap: { default: 8, [breakpoints.md]: 24 },
+    gap: { default: spacing.s8, [breakpoints.md]: spacing.gutter },
   },
   newsWhen: {
     color: colors.brandBlue700,
@@ -415,11 +429,11 @@ const styles = stylex.create({
   newsMain: {
     display: "flex",
     flexDirection: "column",
-    gap: 8,
+    gap: spacing.s8,
   },
 
   close: {
-    paddingTop: { default: 72, [DESKTOP]: 144 },
+    paddingTop: { default: spacing.s72, [DESKTOP]: spacing.s144 },
     overflow: "hidden",
   },
   closeRow: {
@@ -427,11 +441,11 @@ const styles = stylex.create({
     flexWrap: "wrap",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    gap: 24,
+    gap: spacing.gutter,
   },
   wordmark: {
     display: "block",
-    marginTop: { default: 48, [DESKTOP]: 72 },
+    marginTop: { default: spacing.s48, [DESKTOP]: spacing.s72 },
     fontFamily: FIGURE_FONT,
     fontSize: {
       default: `calc((100vw - 32px) / ${WORDMARK_EM_WIDTH})`,

@@ -1,5 +1,5 @@
 import { Flow } from "../shared/flow";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useSearch } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
@@ -51,7 +51,7 @@ const styles = stylex.create({
     alignItems: "center",
     boxSizing: "border-box",
     height: { default: 240, [breakpoints.md]: "clamp(280px, 31vw, 480px)" },
-    paddingTop: { default: 36, [media.tablet]: 32, [DESKTOP]: 0 },
+    paddingTop: { default: spacing.s40, [media.tablet]: spacing.s32, [DESKTOP]: 0 },
     overflow: "hidden",
     backgroundColor: color.navyDeep,
     color: colors.paper,
@@ -125,14 +125,14 @@ const styles = stylex.create({
     alignItems: { default: "stretch", [breakpoints.md]: "center" },
     flexDirection: { default: "column", [breakpoints.md]: "row" },
     justifyContent: "space-between",
-    gap: { default: 12, [breakpoints.md]: 24 },
-    paddingBlock: { default: 12, [breakpoints.md]: 0 },
+    gap: { default: spacing.s16, [breakpoints.md]: spacing.gutter },
+    paddingBlock: { default: spacing.s16, [breakpoints.md]: 0 },
     height: { default: "auto", [breakpoints.md]: layout.subBarHeight },
   },
   breadcrumb: {
     display: "flex",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
     flexShrink: 0,
     fontFamily: SUB_BAR_FONT,
     fontSize: 13,
@@ -168,13 +168,13 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: { default: "flex-start", [breakpoints.md]: "flex-end" },
-    gap: { default: 10, [breakpoints.md]: 12 },
+    gap: spacing.s8,
     flexGrow: 1,
     minWidth: 0,
-    marginInline: { default: -16, [breakpoints.md]: 0 },
-    paddingInlineStart: { default: 16, [breakpoints.md]: 0 },
-    paddingInlineEnd: { default: 24, [breakpoints.md]: 0 },
-    paddingBlock: 4,
+    marginInline: { default: `calc(${spacing.marginMobile} * -1)`, [breakpoints.md]: 0 },
+    paddingInlineStart: { default: spacing.marginMobile, [breakpoints.md]: 0 },
+    paddingInlineEnd: { default: spacing.s24, [breakpoints.md]: 0 },
+    paddingBlock: spacing.s4,
     fontFamily: SUB_BAR_FONT,
     overflowX: "auto",
     scrollbarWidth: "none",
@@ -191,7 +191,7 @@ const styles = stylex.create({
     justifyContent: "center",
     flexShrink: 0,
     height: 36,
-    paddingInline: 18,
+    paddingInline: spacing.s16,
     borderRadius: 999,
     backgroundColor: { default: color.chip, ":hover": color.chipHover },
     fontSize: 13,
@@ -224,13 +224,13 @@ const styles = stylex.create({
     color: { default: colors.paper, ":hover": colors.paper },
   },
   spotlightSection: {
-    paddingTop: { default: 48, [DESKTOP]: 128 },
-    paddingBottom: { default: 72, [DESKTOP]: 128 },
+    paddingTop: { default: spacing.s48, [DESKTOP]: spacing.s128 },
+    paddingBottom: { default: spacing.s72, [DESKTOP]: spacing.s128 },
   },
   spotlightGrid: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "minmax(0, 0.85fr) minmax(0, 1.15fr)" },
-    gap: { default: 32, [DESKTOP]: 64 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s64 },
     alignItems: "center",
   },
   spotlightText: {
@@ -251,7 +251,7 @@ const styles = stylex.create({
   },
   spotlightTagline: {
     margin: 0,
-    marginTop: 6,
+    marginTop: spacing.s8,
     lineHeight: 1.6,
     fontSize: { default: 15, [DESKTOP]: 17 },
     fontWeight: 700,
@@ -275,7 +275,7 @@ const styles = stylex.create({
   cardBody: {
     display: "flex",
     flexDirection: "column",
-    gap: 4,
+    gap: spacing.s4,
   },
   cardName: {
     fontFamily: SPOTLIGHT_FONT,
@@ -294,8 +294,8 @@ const styles = stylex.create({
   productList: {
     display: "flex",
     flexDirection: "column",
-    gap: 20,
-    marginTop: { default: 24, [DESKTOP]: 32 },
+    gap: spacing.s24,
+    marginTop: { default: spacing.s24, [DESKTOP]: spacing.s32 },
   },
   productText: {
     appearance: "none",

@@ -1,5 +1,5 @@
 import { LightboxStage } from "../shared/lightbox-stage";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -62,7 +62,7 @@ const styles = stylex.create({
   },
 
   sectionHeader: {
-    marginBottom: { default: 40, [DESKTOP]: 64 },
+    marginBottom: { default: spacing.s40, [DESKTOP]: spacing.s64 },
   },
   historyBand: {
     backgroundColor: color.neutralTint,
@@ -101,7 +101,7 @@ const styles = stylex.create({
     borderWidth: 0,
   },
   profile: {
-    paddingBlock: { default: 72, [DESKTOP]: 128 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s128 },
     backgroundColor: colors.paper,
   },
   profileGrid: {
@@ -112,7 +112,7 @@ const styles = stylex.create({
       [DESKTOP]: "minmax(0, 552px) minmax(0, 1fr)",
     },
     alignItems: "center",
-    gap: { default: 32, [LG]: 64 },
+    gap: { default: spacing.s32, [LG]: spacing.s64 },
   },
   profilePhoto: {
     position: "relative",
@@ -135,7 +135,7 @@ const styles = stylex.create({
   profileTextCell: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 24, [DESKTOP]: 48 },
+    gap: { default: spacing.s24, [DESKTOP]: spacing.s48 },
   },
   profileName: {
     margin: 0,
@@ -149,7 +149,7 @@ const styles = stylex.create({
   },
   profileEnglish: {
     margin: 0,
-    marginTop: { default: 10, [DESKTOP]: 6 },
+    marginTop: spacing.s8,
     fontSize: { default: 18, [DESKTOP]: 24 },
     fontWeight: 500,
     lineHeight: "29px",
@@ -178,7 +178,7 @@ const styles = stylex.create({
   },
 
   campusSection: {
-    paddingBlock: { default: 72, [DESKTOP]: 128 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s128 },
     backgroundColor: colors.paper,
   },
   lightbox: {
@@ -209,13 +209,14 @@ const styles = stylex.create({
     width: "100%",
     height: "100%",
     boxSizing: "border-box",
-    padding: { default: "64px 12px", [breakpoints.md]: "72px 104px" },
+    paddingBlock: { default: spacing.s64, [breakpoints.md]: spacing.s72 },
+    paddingInline: { default: spacing.s16, [breakpoints.md]: spacing.s104 },
   },
   lightboxFigure: {
     display: "flex",
     flexDirection: "column",
     alignItems: "center",
-    gap: 16,
+    gap: spacing.s16,
     margin: 0,
     maxWidth: "100%",
     animationTimingFunction: ease.out,
@@ -230,7 +231,7 @@ const styles = stylex.create({
   },
   lightboxImage: {
     display: "block",
-    maxWidth: "min(1400px, 100%)",
+    maxWidth: `min(${containers.max}, 100%)`,
     maxHeight: "calc(100dvh - 200px)",
     width: "auto",
     height: "auto",
@@ -269,12 +270,12 @@ const styles = stylex.create({
   lightboxPrev: {
     top: "50%",
     insetInlineStart: { default: 12, [breakpoints.md]: 32 },
-    marginTop: -24,
+    marginTop: `calc(${spacing.s24} * -1)`,
   },
   lightboxNext: {
     top: "50%",
     insetInlineEnd: { default: 12, [breakpoints.md]: 32 },
-    marginTop: -24,
+    marginTop: `calc(${spacing.s24} * -1)`,
   },
   lightboxClose: {
     top: { default: 12, [breakpoints.md]: 24 },
@@ -282,15 +283,15 @@ const styles = stylex.create({
   },
 
   rdSection: {
-    paddingBlock: { default: 72, [DESKTOP]: 128 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s128 },
     backgroundColor: colors.paper,
   },
   rdHead: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "minmax(0, 1fr) minmax(0, 1fr)" },
     alignItems: "end",
-    gap: { default: 16, [LG]: 48 },
-    marginBottom: { default: 32, [DESKTOP]: 56 },
+    gap: { default: spacing.s16, [LG]: spacing.s48 },
+    marginBottom: { default: spacing.s32, [DESKTOP]: spacing.s56 },
   },
 
   rdFigure: {
@@ -310,8 +311,8 @@ const styles = stylex.create({
   rdPillar: {
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "minmax(0, 1fr) minmax(0, 2fr)" },
-    gap: { default: 8, [LG]: 48 },
-    paddingBlock: { default: 24, [DESKTOP]: 32 },
+    gap: { default: spacing.s8, [LG]: spacing.s48 },
+    paddingBlock: { default: spacing.s24, [DESKTOP]: spacing.s32 },
     borderBottomWidth: 1,
     borderBottomStyle: "solid",
     borderBottomColor: RD_HAIRLINE,
@@ -340,7 +341,7 @@ const styles = stylex.create({
   },
 
   certSection: {
-    paddingBottom: { default: 72, [DESKTOP]: 128 },
+    paddingBottom: { default: spacing.s72, [DESKTOP]: spacing.s128 },
     backgroundColor: colors.paper,
   },
   certGrid: {
@@ -350,7 +351,7 @@ const styles = stylex.create({
       [MD]: "repeat(3, minmax(0, 1fr))",
       [LG]: "repeat(5, minmax(0, 1fr))",
     },
-    gap: 15,
+    gap: spacing.s16,
     margin: 0,
     padding: 0,
     listStyle: "none",
@@ -363,7 +364,7 @@ const styles = stylex.create({
   certLogo: {
     display: "block",
     width: "100%",
-    maxWidth: 228,
+    maxWidth: containers.compact,
     height: "auto",
     aspectRatio: "2 / 1",
     objectFit: "contain",
@@ -373,8 +374,8 @@ const styles = stylex.create({
     position: "relative",
     overflow: "hidden",
     isolation: "isolate",
-    paddingTop: { default: 260, [media.tablet]: 340, [DESKTOP]: 356 },
-    paddingBottom: { default: 64, [DESKTOP]: 127 },
+    paddingTop: { default: spacing.s256, [media.tablet]: spacing.s336, [DESKTOP]: spacing.s352 },
+    paddingBottom: { default: spacing.s64, [DESKTOP]: spacing.s128 },
     backgroundColor: "#0a2a26",
     color: "#ffffff",
   },
@@ -390,7 +391,7 @@ const styles = stylex.create({
   csrInner: {
     display: "flex",
     flexDirection: "column",
-    gap: { default: 32, [DESKTOP]: 14 },
+    gap: { default: spacing.s32, [DESKTOP]: spacing.s16 },
   },
   csrTitle: {
     margin: 0,
@@ -401,7 +402,7 @@ const styles = stylex.create({
   },
   csrStatement: {
     margin: 0,
-    marginTop: 20,
+    marginTop: spacing.s24,
     fontSize: { default: 22, [media.tablet]: 28, [DESKTOP]: 32 },
     fontWeight: 500,
     lineHeight: { default: 1.6, [DESKTOP]: 2.275 },

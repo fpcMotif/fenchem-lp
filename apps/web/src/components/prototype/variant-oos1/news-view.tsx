@@ -1,5 +1,5 @@
 import { Collapse } from "../shared/collapse";
-import { breakpoints } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
@@ -22,13 +22,13 @@ const BANNER = "/products/figma/oos1-news-banner.jpg";
 
 const styles = stylex.create({
   section: {
-    paddingTop: { default: 56, [DESKTOP]: 88 },
-    paddingBottom: { default: 72, [DESKTOP]: 112 },
+    paddingTop: { default: spacing.s56, [DESKTOP]: spacing.s88 },
+    paddingBottom: { default: spacing.s72, [DESKTOP]: spacing.s112 },
   },
   columns: {
     display: "grid",
     gridTemplateColumns: "1fr",
-    rowGap: { default: 64, [DESKTOP]: 88 },
+    rowGap: { default: spacing.s64, [DESKTOP]: spacing.s88 },
   },
   column: {
     minWidth: 0,
@@ -42,14 +42,14 @@ const styles = stylex.create({
   },
   columnLead: {
     margin: 0,
-    marginTop: 10,
+    marginTop: spacing.s8,
     fontSize: 15,
     lineHeight: 1.6,
     color: color.muted,
   },
   list: {
     margin: 0,
-    marginTop: 28,
+    marginTop: spacing.s32,
     padding: 0,
     listStyle: "none",
     borderTopWidth: 1,
@@ -63,8 +63,8 @@ const styles = stylex.create({
   },
   show: {
     display: "grid",
-    gap: 6,
-    paddingBlock: 22,
+    gap: spacing.s8,
+    paddingBlock: spacing.s24,
   },
   showTitle: {
     margin: 0,
@@ -82,10 +82,10 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "flex-start",
     justifyContent: "space-between",
-    gap: 20,
+    gap: spacing.s24,
     width: "100%",
     margin: 0,
-    paddingBlock: 22,
+    paddingBlock: spacing.s24,
     paddingInline: 0,
     borderWidth: 0,
     backgroundColor: "transparent",
@@ -99,7 +99,7 @@ const styles = stylex.create({
   },
   copy: {
     display: "grid",
-    gap: 8,
+    gap: spacing.s8,
     minWidth: 0,
   },
   storyTitle: {
@@ -120,14 +120,14 @@ const styles = stylex.create({
     flexBasis: "auto",
     width: 28,
     height: 28,
-    marginTop: 2,
+    marginTop: spacing.s2,
     color: color.ink,
   },
   body: {
     display: "grid",
-    gap: 14,
-    paddingBottom: 22,
-    maxWidth: 640,
+    gap: spacing.s16,
+    paddingBottom: spacing.s24,
+    maxWidth: containers.sm,
   },
   paragraph: {
     margin: 0,
@@ -137,8 +137,8 @@ const styles = stylex.create({
   },
   empty: {
     margin: 0,
-    marginTop: 28,
-    paddingBlock: 28,
+    marginTop: spacing.s32,
+    paddingBlock: spacing.s32,
     borderTopWidth: 1,
     borderTopStyle: "solid",
     borderTopColor: HAIRLINE,

@@ -1,4 +1,4 @@
-import { breakpoints } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { m, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
@@ -7,7 +7,7 @@ import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
 import { ABOUT_CAMPUS, ABOUT_CULTURE, ABOUT_MOMENT } from "../../about-data";
 import { RiseReveal } from "../../rise-reveal";
-import { color, layout, media } from "../../tokens.stylex";
+import { color, media } from "../../tokens.stylex";
 
 const FRAME_TINT = "#e6ecf7";
 const WASH_SAND = "#f8f4ec";
@@ -30,7 +30,7 @@ const styles = stylex.create({
     maxWidth: 1440,
     marginInline: "auto",
     boxSizing: "border-box",
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.inset120 },
+    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: spacing.marginDesktop },
   },
   header: {
     marginBottom: { default: 40, [DESKTOP]: 64 },

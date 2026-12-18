@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, containers, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronRight } from "lucide-react";
 import { useInView } from "motion/react";
@@ -44,17 +44,22 @@ export const kitStyles = stylex.create({
   },
   shell: {
     width: "100%",
+    maxWidth: containers.max,
     marginInline: "auto",
     boxSizing: "border-box",
   },
   inset120: {
-    paddingInline: { default: 16, [media.tablet]: 40, [DESKTOP]: layout.insetFluid },
+    paddingInline: {
+      default: spacing.marginMobile,
+      [media.tablet]: spacing.marginTablet,
+      [DESKTOP]: spacing.marginDesktop,
+    },
   },
   anchor: {
-    scrollMarginTop: `calc(${layout.headerHeight} + ${layout.subBarHeight} + 24px)`,
+    scrollMarginTop: `calc(${layout.headerHeight} + ${layout.subBarHeight} + ${spacing.s24})`,
   },
   section: {
-    paddingBlock: { default: 72, [DESKTOP]: 112 },
+    paddingBlock: { default: spacing.s72, [DESKTOP]: spacing.s112 },
   },
   sectionAlt: {
     backgroundColor: color.pageTint,
@@ -109,7 +114,7 @@ const styles = stylex.create({
     boxSizing: "border-box",
     minHeight: { default: 240, [breakpoints.md]: "clamp(300px, 31vw, 480px)" },
     paddingTop: {
-      default: `calc(${layout.headerHeight} + 40px)`,
+      default: `calc(${layout.headerHeight} + ${spacing.s40})`,
       [breakpoints.md]: layout.headerHeight,
     },
     backgroundColor: color.navyDeep,
@@ -134,19 +139,19 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "flex-end",
     justifyContent: "space-between",
-    gap: 40,
-    paddingBottom: { default: 44, [media.tablet]: 56, [DESKTOP]: 72 },
+    gap: spacing.s40,
+    paddingBottom: { default: spacing.s48, [media.tablet]: spacing.s56, [DESKTOP]: spacing.s72 },
   },
   bannerContentCompact: {
-    paddingBottom: { default: 32, [media.tablet]: 40, [DESKTOP]: 52 },
+    paddingBottom: { default: spacing.s32, [media.tablet]: spacing.s40, [DESKTOP]: spacing.s56 },
   },
   bannerContentTall: {
-    paddingBottom: { default: 44, [media.tablet]: 60, [DESKTOP]: 80 },
+    paddingBottom: { default: spacing.s48, [media.tablet]: spacing.s64, [DESKTOP]: spacing.s80 },
   },
   bannerText: {
     display: "flex",
     flexDirection: "column",
-    gap: 18,
+    gap: spacing.s16,
   },
   bannerTextHidden: {
     position: "absolute",
@@ -160,7 +165,7 @@ const styles = stylex.create({
     borderWidth: 0,
   },
   bannerTextCompact: {
-    gap: 12,
+    gap: spacing.s16,
   },
   bannerEyebrow: {
     margin: 0,
@@ -196,7 +201,7 @@ const styles = stylex.create({
   },
   bannerLead: {
     margin: 0,
-    maxWidth: 620,
+    maxWidth: containers.sm,
     fontSize: { default: 15, [DESKTOP]: 17 },
     lineHeight: 1.8,
     letterSpacing: "0.08em",
@@ -204,7 +209,7 @@ const styles = stylex.create({
     textWrap: "pretty",
   },
   bannerLeadTall: {
-    maxWidth: 640,
+    maxWidth: containers.sm,
   },
 
   subBar: {
@@ -219,13 +224,13 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: 24,
+    gap: spacing.gutter,
     height: layout.subBarHeight,
   },
   breadcrumb: {
     display: "flex",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
     flexShrink: 0,
     fontSize: 13,
     letterSpacing: "0.04em",
@@ -255,10 +260,10 @@ const styles = stylex.create({
   chipList: {
     display: "flex",
     alignItems: "center",
-    gap: 12,
+    gap: spacing.s8,
     flexGrow: 1,
     minWidth: 0,
-    paddingBlock: 4,
+    paddingBlock: spacing.s4,
     overflowX: "auto",
     scrollbarWidth: "none",
   },
@@ -269,7 +274,7 @@ const styles = stylex.create({
     alignItems: "center",
     flexShrink: 0,
     height: 36,
-    paddingInline: 18,
+    paddingInline: spacing.s16,
     borderRadius: 999,
     backgroundColor: { default: color.chip, ":hover": { default: null, [HOVER]: color.chipHover } },
     fontFamily: "inherit",

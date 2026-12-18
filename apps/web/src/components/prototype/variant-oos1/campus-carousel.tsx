@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, spacing } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useInView } from "motion/react";
 import { type KeyboardEvent, type PointerEvent, type WheelEvent, useRef, useState } from "react";
@@ -62,7 +62,7 @@ const styles = stylex.create({
     position: "relative",
     display: "flex",
     justifyContent: "center",
-    paddingBlock: { default: 16, [DESKTOP]: 24 },
+    paddingBlock: { default: spacing.s16, [DESKTOP]: spacing.s24 },
     overflowX: "clip",
     overscrollBehaviorX: "contain",
     touchAction: "pan-y",
@@ -119,10 +119,12 @@ const styles = stylex.create({
     insetInlineStart: 0,
     display: "flex",
     alignItems: "center",
-    gap: 8,
+    gap: spacing.s8,
     width: "100%",
     boxSizing: "border-box",
-    padding: { default: "12px 12px 36px", [DESKTOP]: "16px 16px 44px" },
+    paddingTop: spacing.s16,
+    paddingInline: spacing.s16,
+    paddingBottom: { default: spacing.s40, [DESKTOP]: spacing.s48 },
     backgroundImage: "linear-gradient(to bottom, rgba(6, 28, 66, 0.48), rgba(6, 28, 66, 0))",
     fontSize: { default: 12, [DESKTOP]: 13 },
     fontWeight: 600,
@@ -140,7 +142,7 @@ const styles = stylex.create({
     width: 26,
     height: 26,
     boxSizing: "border-box",
-    padding: 3,
+    padding: spacing.s4,
     borderRadius: "50%",
     backgroundColor: colors.paper,
     boxShadow: "0 0 0 1.5px rgba(255, 255, 255, 0.6)",
@@ -151,9 +153,9 @@ const styles = stylex.create({
     display: "flex",
     alignItems: "baseline",
     justifyContent: "center",
-    gap: 11,
+    gap: spacing.s8,
     margin: 0,
-    marginTop: { default: 8, [DESKTOP]: 12 },
+    marginTop: { default: spacing.s8, [DESKTOP]: spacing.s16 },
   },
   caption: {
     fontSize: 15,
@@ -173,7 +175,7 @@ const styles = stylex.create({
     width: TRACK_PX,
     height: 3,
     marginInline: "auto",
-    marginTop: { default: 14, [DESKTOP]: 18 },
+    marginTop: spacing.s16,
     borderRadius: 999,
     backgroundColor: "rgba(120, 120, 128, 0.16)",
     cursor: "pointer",
