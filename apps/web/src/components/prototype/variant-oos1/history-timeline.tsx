@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
@@ -397,7 +397,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: CONTROL_EDGE,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: { default: "transparent", ":hover": colors.paper },
     color: color.ink,
     cursor: { default: "pointer", ":disabled": "default" },

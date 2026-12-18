@@ -41,6 +41,8 @@ jobs:
 
       - run: bun scripts/check-delayed-dom-lookup.ts
 
+      - run: bun scripts/check-oos1-tokens.ts
+
       - run: bun run test:ui
 
   e2e:

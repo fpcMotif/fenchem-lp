@@ -12,7 +12,7 @@ import { LayoutGroup } from "motion/react";
 import { FooterLegal } from "../shared/footer-content";
 import { NewsAccordion } from "../shared/news-accordion";
 import { ProductSummary } from "../shared/product-summary";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import type { StyleXStyles } from "@stylexjs/stylex";
 import { useSearch } from "@tanstack/react-router";
@@ -56,7 +56,7 @@ import { useBalancedColumns } from "./balanced-columns";
 import { ContactCta } from "./contact-cta";
 import { HERO_BLOB_TWIST } from "./hero-blob-twist";
 import { RiseReveal } from "./rise-reveal";
-import { color, ease, font, layout, media, zIndex } from "./tokens.stylex";
+import { color, ease, elevation, font, hairline, layout, media, zIndex } from "./tokens.stylex";
 import { useActiveSection } from "./use-active-section";
 import {
   ABOUT,
@@ -404,9 +404,8 @@ const styles = stylex.create({
     transitionTimingFunction: "ease",
   },
   headerSolid: {
-    backgroundColor: "rgba(255, 255, 255, 0.94)",
-    backdropFilter: "blur(20px)",
-    boxShadow: "0 1px 0 0 rgba(26, 26, 26, 0.08)",
+    backgroundColor: colors.paper,
+    boxShadow: elevation.hairlineBottom,
   },
   headerInner: {
     display: "grid",
@@ -499,7 +498,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: color.ink,
-    borderRadius: 19,
+    borderRadius: radii.full,
     backgroundColor: { default: "transparent", ":hover": "rgba(7, 67, 174, 0.06)" },
     color: color.ink,
     cursor: "pointer",
@@ -544,7 +543,7 @@ const styles = stylex.create({
     marginInlineEnd: -8,
     padding: 0,
     borderWidth: 0,
-    borderRadius: 22,
+    borderRadius: radii.full,
     backgroundColor: { default: "transparent", ":hover": "rgba(7, 67, 174, 0.06)" },
     color: color.ink,
     cursor: "pointer",
@@ -566,7 +565,10 @@ const styles = stylex.create({
     paddingBlock: 8,
     paddingInline: { default: 8, [media.tablet]: 32 },
     backgroundColor: colors.paper,
-    boxShadow: "0 24px 48px -12px rgba(0, 0, 0, 0.12), 0 1px 0 0 rgba(0, 0, 0, 0.06)",
+    borderBottomWidth: 1,
+    borderBottomStyle: "solid",
+    borderBottomColor: hairline.cobalt,
+    boxShadow: elevation.card,
   },
   menuList: {
     display: "flex",
@@ -629,16 +631,12 @@ const styles = stylex.create({
     padding: 5,
     listStyleType: "none",
     boxSizing: "border-box",
-    backgroundImage:
-      "linear-gradient(165deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(235, 243, 255, 0.24) 100%)",
-    backdropFilter: "blur(24px) saturate(190%)",
-    WebkitBackdropFilter: "blur(24px) saturate(190%)",
+    backgroundColor: colors.paper,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "rgba(255, 255, 255, 0.48)",
-    borderRadius: 16,
-    boxShadow:
-      "inset 0 1px 0 0 rgba(255, 255, 255, 0.82), inset 0 -0.5px 0 0 rgba(255, 255, 255, 0.28), 0 18px 40px -14px rgba(11, 42, 92, 0.16), 0 1px 3px rgba(11, 42, 92, 0.05)",
+    borderColor: hairline.cobalt,
+    borderRadius: radii.xl,
+    boxShadow: elevation.card,
     transformOrigin: "top center",
   },
   navDropdownLink: {
@@ -647,7 +645,7 @@ const styles = stylex.create({
     justifyContent: "center",
     minHeight: 36,
     paddingInline: 18,
-    borderRadius: 11,
+    borderRadius: radii.lg,
     whiteSpace: "nowrap",
     fontSize: 14,
     fontWeight: 450,
@@ -655,11 +653,11 @@ const styles = stylex.create({
     color: { default: "rgba(18, 24, 38, 0.88)", ":hover": colors.brandBlue700 },
     backgroundColor: {
       default: "transparent",
-      ":hover": "rgba(255, 255, 255, 0.44)",
+      ":hover": color.pageTint,
     },
     boxShadow: {
-      default: "none",
-      ":hover": "inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 2px 8px -2px rgba(11, 42, 92, 0.06)",
+      default: elevation.none,
+      ":hover": elevation.subtle,
     },
     textDecoration: "none",
     transitionProperty: "color, background-color, box-shadow",
@@ -717,7 +715,7 @@ const styles = stylex.create({
     display: "block",
     width: "0.17em",
     height: "0.17em",
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: colors.brandBlue700,
     transformOrigin: "50% 100%",
     animationName: { default: dotBounce, [breakpoints.motionReduce]: fadeIn },
@@ -1102,9 +1100,9 @@ const styles = stylex.create({
     height: 160,
     marginTop: -80,
     marginLeft: -80,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: colors.paper,
-    boxShadow: "0 0 0 1px rgba(26, 26, 26, 0.08), 0 18px 40px -18px rgba(7, 67, 174, 0.35)",
+    boxShadow: elevation.badge,
     pointerEvents: "none",
   },
   badgeSvg: {
@@ -1239,7 +1237,7 @@ const styles = stylex.create({
     height: 10,
     marginLeft: -13,
     marginTop: -5,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     borderWidth: 1.5,
     borderStyle: "solid",
     borderColor: colors.brandBlue700,

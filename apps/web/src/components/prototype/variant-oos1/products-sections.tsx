@@ -1,7 +1,7 @@
 import { Collapse } from "../shared/collapse";
 import { m, useInstantLayoutTransition } from "motion/react";
 import { ChevronDown, Plus } from "lucide-react";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import {
   useEffect,
@@ -26,7 +26,7 @@ import {
   type SolutionItem,
 } from "./products-data";
 import { kitStyles } from "./subpage-kit";
-import { color, ease, layout, media } from "./tokens.stylex";
+import { color, ease, elevation, layout, media } from "./tokens.stylex";
 
 type AreaFilter = SolutionAreaId | "all";
 
@@ -38,7 +38,6 @@ const TINT_RULE_SOFT = "oklch(0.424 0.18 261.5 / 0.08)";
 const TINT_FILL = "oklch(0.965 0.009 261.5)";
 const TINT_HEAD = "oklch(0.958 0.011 261.5)";
 const DRAWER_FILL = "oklch(0.955 0.024 261.5)";
-const CARD_SHADOW = "0 1px 2px rgba(7, 67, 174, 0.04), 0 16px 40px -24px rgba(7, 67, 174, 0.18)";
 const ACCENT = colors.brandBlue700;
 const TAB_FLARE = 12;
 const FLARE_TOP = "radial-gradient(circle at 0 0, transparent 11.5px, #fff 12px)";
@@ -52,7 +51,6 @@ const HOVER = "@media (hover: hover) and (pointer: fine)";
 const GUTTER = 24;
 const TWELVE = "repeat(12, minmax(0, 1fr))";
 const HEAD_SPACE = { default: 32, [DESKTOP]: 56 } as const;
-const CARD_RADIUS = { default: 12, [DESKTOP]: 16 } as const;
 
 const NO_AREAS: SolutionArea[] = [];
 const NO_GROUPS: CatalogGroup[] = [];
@@ -222,9 +220,9 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: TINT_RULE,
-    borderRadius: CARD_RADIUS,
+    borderRadius: { default: radii.lg, [DESKTOP]: radii.xl },
     backgroundColor: colors.paper,
-    boxShadow: CARD_SHADOW,
+    boxShadow: elevation.card,
   },
   ledgerGrid: {
     display: "grid",
@@ -332,7 +330,7 @@ const styles = stylex.create({
     flexShrink: 0,
     height: 26,
     paddingInline: 10,
-    borderRadius: 999,
+    borderRadius: radii.full,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: {
@@ -364,7 +362,7 @@ const styles = stylex.create({
     height: 32,
     marginBlock: -4,
     marginInlineEnd: -6,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: {
       default: TINT_FILL,
       [stylex.when.ancestor(":hover")]: { default: TINT_FILL, [HOVER]: colors.brandBlue100 },
@@ -396,7 +394,7 @@ const styles = stylex.create({
     margin: 0,
     paddingBlock: 64,
     paddingInline: 24,
-    borderRadius: CARD_RADIUS,
+    borderRadius: { default: radii.lg, [DESKTOP]: radii.xl },
     backgroundColor: color.pageTint,
     fontSize: 15,
     lineHeight: "26px",
@@ -416,9 +414,9 @@ const styles = stylex.create({
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [LG]: "subgrid" },
     overflow: "hidden",
-    borderRadius: 10,
+    borderRadius: radii.lg,
     backgroundColor: colors.paper,
-    boxShadow: "0 1px 2px rgba(7, 67, 174, 0.06)",
+    boxShadow: elevation.subtle,
   },
   materialHead: {
     display: { default: "none", [LG]: "grid" },
@@ -480,7 +478,7 @@ const styles = stylex.create({
     alignItems: "center",
     height: 20,
     paddingInline: 8,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: colors.brandBlue100,
     fontSize: 11,
     fontWeight: 500,
@@ -526,7 +524,7 @@ const styles = stylex.create({
     paddingInline: 16,
     boxSizing: "border-box",
     borderWidth: 0,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: {
       default: TINT_FILL,
       ":hover": { default: TINT_FILL, [HOVER]: colors.brandBlue100 },
@@ -578,7 +576,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: TINT_RULE,
-    borderRadius: 12,
+    borderRadius: radii.lg,
     backgroundColor: colors.paper,
     fontFamily: "inherit",
     fontSize: 15,
@@ -624,8 +622,8 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: TINT_RULE,
-    borderRadius: 12,
-    boxShadow: CARD_SHADOW,
+    borderRadius: radii.lg,
+    boxShadow: elevation.card,
   },
   solutionFilterOption: {
     display: "flex",
@@ -636,7 +634,7 @@ const styles = stylex.create({
     paddingBlock: 10,
     paddingInline: 12,
     borderWidth: 0,
-    borderRadius: 8,
+    borderRadius: radii.md,
     backgroundColor: { default: "transparent", ":hover": TINT_FILL },
     fontFamily: "inherit",
     textAlign: "start",
@@ -675,9 +673,9 @@ const styles = stylex.create({
     borderWidth: { default: 0, [DESKTOP]: 1 },
     borderStyle: "solid",
     borderColor: TINT_RULE,
-    borderRadius: { default: 0, [DESKTOP]: 16 },
+    borderRadius: { default: radii.none, [DESKTOP]: radii.xl },
     backgroundColor: { default: null, [DESKTOP]: colors.paper },
-    boxShadow: { default: null, [DESKTOP]: CARD_SHADOW },
+    boxShadow: { default: null, [DESKTOP]: elevation.card },
   },
   railFrame: {
     display: { default: "none", [DESKTOP]: "block" },
@@ -700,7 +698,7 @@ const styles = stylex.create({
     overflowY: { default: "hidden", [LG]: "auto" },
     scrollbarWidth: "none",
     overscrollBehaviorX: "contain",
-    borderRadius: { default: 12, [LG]: 0 },
+    borderRadius: { default: radii.lg, [LG]: radii.none },
     backgroundColor: { default: TINT_FILL, [LG]: "transparent" },
   },
   railBar: {
@@ -731,7 +729,7 @@ const styles = stylex.create({
       left: 5.5,
       width: 6,
       height: 22,
-      borderRadius: 999,
+      borderRadius: radii.full,
       backgroundColor: "oklch(0.5 0.05 255 / 0.85)",
     },
   },
@@ -746,7 +744,7 @@ const styles = stylex.create({
     paddingInlineStart: { default: 14, [LG]: 16 },
     paddingInlineEnd: { default: 16, [LG]: 24 },
     borderWidth: 0,
-    borderRadius: { default: 9, [LG]: 12 },
+    borderRadius: { default: radii.md, [LG]: radii.lg },
     backgroundColor: "transparent",
     fontFamily: "inherit",
     textAlign: "start",
@@ -763,12 +761,12 @@ const styles = stylex.create({
     position: "absolute",
     inset: 0,
     pointerEvents: "none",
-    borderStartStartRadius: { default: 9, [LG]: 12 },
-    borderEndStartRadius: { default: 9, [LG]: 12 },
-    borderStartEndRadius: { default: 9, [LG]: 0 },
-    borderEndEndRadius: { default: 9, [LG]: 0 },
+    borderStartStartRadius: { default: radii.md, [LG]: radii.lg },
+    borderEndStartRadius: { default: radii.md, [LG]: radii.lg },
+    borderStartEndRadius: { default: radii.md, [LG]: radii.none },
+    borderEndEndRadius: { default: radii.md, [LG]: radii.none },
     backgroundColor: colors.paper,
-    boxShadow: { default: "0 1px 3px rgba(7, 67, 174, 0.1)", [LG]: "none" },
+    boxShadow: { default: elevation.tab, [LG]: elevation.none },
     "::before": {
       content: '""',
       position: "absolute",
@@ -835,9 +833,9 @@ const styles = stylex.create({
     borderWidth: { default: 1, [DESKTOP]: 0 },
     borderStyle: "solid",
     borderColor: TINT_RULE,
-    borderRadius: { default: 12, [DESKTOP]: 0 },
+    borderRadius: { default: radii.lg, [DESKTOP]: radii.none },
     backgroundColor: colors.paper,
-    boxShadow: { default: CARD_SHADOW, [DESKTOP]: "none" },
+    boxShadow: { default: elevation.card, [DESKTOP]: elevation.none },
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
     outlineColor: ACCENT,
@@ -1220,22 +1218,27 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
   );
   const area = browse.area;
   const selectedId = browse.status === "showing" ? browse.selectedId : undefined;
-  const [filterOpen, setFilterOpen] = useState(false);
+  const filterScope = `${categoryId}:${area}`;
+  const [openFilterScope, setOpenFilterScope] = useState<string | null>(null);
+  const filterOpen = openFilterScope === filterScope;
+  const setFilterOpen = (next: boolean | ((open: boolean) => boolean)) => {
+    setOpenFilterScope((prev) => {
+      const currentOpen = prev === filterScope;
+      const shouldOpen = typeof next === "function" ? next(currentOpen) : next;
+      return shouldOpen ? filterScope : null;
+    });
+  };
   const filterRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setFilterOpen(false);
-  }, [area, categoryId]);
 
   useEffect(() => {
     if (!filterOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && filterRef.current?.contains(target)) return;
-      setFilterOpen(false);
+      setOpenFilterScope(null);
     };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setFilterOpen(false);
+      if (event.key === "Escape") setOpenFilterScope(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
