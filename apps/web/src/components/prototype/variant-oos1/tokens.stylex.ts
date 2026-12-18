@@ -1,15 +1,15 @@
 import * as stylex from "@stylexjs/stylex";
 
-export const color = stylex.defineConsts({
-  ink: "#1a1a1a",
-  bodyText: "#4d4d4d",
-  muted: "#5d6470",
-  navyDeep: "#0b2a5c",
-  pageTint: "#f3f5fa",
-  blueTint: "#e6ecf7",
-  neutralTint: "#f6f6f6",
-  chip: "#f3f4f6",
-  chipHover: "#e5e7eb",
+export const color = stylex.defineVars({
+  ink: "var(--color-on-surface)",
+  bodyText: "var(--color-on-surface-variant)",
+  muted: "var(--color-on-surface-variant)",
+  navyDeep: "var(--color-inverse-surface)",
+  pageTint: "var(--color-surface-dim)",
+  blueTint: "var(--color-surface-container-high)",
+  neutralTint: "var(--color-surface-container-low)",
+  chip: "var(--color-surface-container)",
+  chipHover: "var(--color-surface-container-high)",
 });
 
 export const font = stylex.defineConsts({

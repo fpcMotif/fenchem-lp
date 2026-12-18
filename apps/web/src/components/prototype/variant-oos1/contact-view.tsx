@@ -25,7 +25,7 @@ import {
 } from "./contact-data";
 import { RiseReveal } from "./rise-reveal";
 import { SubPageBanner, SubPageNav, kitStyles } from "./subpage-kit";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { ease, font, layout, media } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.14)";
 const FIELD_BORDER = "#8a93a3";
@@ -106,7 +106,7 @@ const styles = stylex.create({
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "balance",
   },
   sectionLead: {
@@ -116,7 +116,7 @@ const styles = stylex.create({
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.8,
     letterSpacing: "0.03em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
 
@@ -137,7 +137,7 @@ const styles = stylex.create({
     margin: 0,
     borderTopWidth: 2,
     borderTopStyle: "solid",
-    borderTopColor: color.ink,
+    borderTopColor: colors.onSurface,
   },
   detailRow: {
     display: "grid",
@@ -152,7 +152,7 @@ const styles = stylex.create({
   detailTerm: {
     fontSize: 13,
     letterSpacing: "0.04em",
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
   detailValue: {
     margin: 0,
@@ -162,11 +162,11 @@ const styles = stylex.create({
     lineHeight: 1.6,
     letterSpacing: "0.01em",
     fontVariantNumeric: "tabular-nums",
-    color: color.ink,
+    color: colors.onSurface,
     overflowWrap: "break-word",
   },
   detailLink: {
-    color: { default: color.ink, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
+    color: { default: colors.onSurface, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
     textDecorationLine: { default: "none", ":hover": { default: null, [HOVER]: "underline" } },
     textDecorationThickness: 1,
     textUnderlineOffset: 4,
@@ -187,7 +187,7 @@ const styles = stylex.create({
     fontSize: 14,
     fontWeight: 500,
     lineHeight: 1.5,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   promiseIcon: {
     flexShrink: 0,
@@ -213,7 +213,7 @@ const styles = stylex.create({
   },
 
   formPanel: {
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
     padding: { default: "32px 20px", [breakpoints.md]: 40, [DESKTOP]: 48 },
   },
   form: {
@@ -248,12 +248,12 @@ const styles = stylex.create({
     paddingInline: 16,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: { default: FIELD_BORDER, ":hover": { default: null, [HOVER]: color.ink } },
+    borderColor: { default: FIELD_BORDER, ":hover": { default: null, [HOVER]: colors.onSurface } },
     backgroundColor: colors.paper,
     fontSize: 14,
     fontWeight: 500,
     letterSpacing: "0.02em",
-    color: color.ink,
+    color: colors.onSurface,
     whiteSpace: "nowrap",
     cursor: "pointer",
     userSelect: "none",
@@ -302,7 +302,7 @@ const styles = stylex.create({
     fontSize: 13,
     fontWeight: 500,
     letterSpacing: "0.02em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   requiredMark: {
     marginInlineStart: 2,
@@ -317,14 +317,14 @@ const styles = stylex.create({
     borderStyle: "solid",
     borderColor: {
       default: FIELD_BORDER,
-      ":hover": { default: null, [HOVER]: color.ink },
+      ":hover": { default: null, [HOVER]: colors.onSurface },
       ":focus-visible": colors.brandBlue700,
     },
     borderRadius: 0,
     backgroundColor: colors.paper,
     fontFamily: "inherit",
     fontSize: 15,
-    color: color.ink,
+    color: colors.onSurface,
     transitionProperty: "border-color",
     transitionDuration: "150ms",
     transitionTimingFunction: "ease",
@@ -332,7 +332,7 @@ const styles = stylex.create({
     outlineWidth: 1,
     outlineColor: colors.brandBlue700,
     outlineOffset: 0,
-    "::placeholder": { color: color.muted },
+    "::placeholder": { color: colors.onSurfaceVariant },
   },
   textarea: {
     height: "auto",
@@ -361,7 +361,7 @@ const styles = stylex.create({
     maxWidth: { default: "none", [breakpoints.md]: "26em" },
     fontSize: 13,
     lineHeight: 1.7,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     cursor: "pointer",
   },
   checkbox: {
@@ -441,7 +441,7 @@ const styles = stylex.create({
     fontSize: { default: 22, [DESKTOP]: 26 },
     fontWeight: 700,
     lineHeight: 1.3,
-    color: color.ink,
+    color: colors.onSurface,
     outlineStyle: "none",
     scrollMarginTop: `calc(${layout.headerHeight} + ${layout.subBarHeight} + 24px)`,
   },
@@ -450,7 +450,7 @@ const styles = stylex.create({
     maxWidth: "32em",
     fontSize: 15,
     lineHeight: 1.8,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
   doneSteps: {
@@ -470,7 +470,7 @@ const styles = stylex.create({
     borderTopColor: HAIRLINE,
     fontSize: 14,
     lineHeight: 1.6,
-    color: color.ink,
+    color: colors.onSurface,
   },
   doneStepIndex: {
     flexShrink: 0,
@@ -493,7 +493,7 @@ const styles = stylex.create({
     borderRadius: 0,
     backgroundColor: {
       default: colors.paper,
-      ":hover": { default: null, [HOVER]: color.blueTint },
+      ":hover": { default: null, [HOVER]: colors.surfaceContainerHigh },
     },
     fontFamily: "inherit",
     fontSize: 14,
@@ -511,7 +511,7 @@ const styles = stylex.create({
   },
 
   visitSection: {
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   visitStage: {
     position: "relative",
@@ -577,7 +577,7 @@ const styles = stylex.create({
     fontWeight: 700,
     letterSpacing: "0.06em",
     whiteSpace: "nowrap",
-    color: color.ink,
+    color: colors.onSurface,
   },
   mapPinHead: {
     display: "grid",
@@ -614,7 +614,7 @@ const styles = stylex.create({
     fontSize: { default: 17, [DESKTOP]: 18 },
     fontWeight: 700,
     lineHeight: 1.4,
-    color: color.ink,
+    color: colors.onSurface,
   },
   visitFacts: {
     display: "flex",
@@ -627,7 +627,7 @@ const styles = stylex.create({
     gap: 10,
     fontSize: 14,
     lineHeight: 1.7,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   visitFactIcon: {
     flexShrink: 0,
@@ -692,7 +692,7 @@ const styles = stylex.create({
   faqList: {
     borderTopWidth: 2,
     borderTopStyle: "solid",
-    borderTopColor: color.ink,
+    borderTopColor: colors.onSurface,
   },
   faqItem: {
     borderBottomWidth: 1,
@@ -709,7 +709,7 @@ const styles = stylex.create({
     fontSize: { default: 16, [DESKTOP]: 17 },
     fontWeight: 700,
     lineHeight: 1.5,
-    color: { default: color.ink, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
+    color: { default: colors.onSurface, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
     cursor: "pointer",
     transitionProperty: "color",
     transitionDuration: "150ms",
@@ -727,8 +727,8 @@ const styles = stylex.create({
     width: 32,
     height: 32,
     borderRadius: 999,
-    backgroundColor: color.chip,
-    color: color.ink,
+    backgroundColor: colors.surfaceContainer,
+    color: colors.onSurface,
     transitionProperty: "transform, background-color, color",
     transitionDuration: { default: "0s", [breakpoints.motionOk]: "200ms" },
     transitionTimingFunction: ease.out,
@@ -745,7 +745,7 @@ const styles = stylex.create({
     paddingInlineEnd: { default: 0, [breakpoints.md]: 56 },
     fontSize: 15,
     lineHeight: 1.9,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
     animationName: {
       default: null,

@@ -56,7 +56,7 @@ import { useBalancedColumns } from "./balanced-columns";
 import { ContactCta } from "./contact-cta";
 import { HERO_BLOB_TWIST } from "./hero-blob-twist";
 import { RiseReveal } from "./rise-reveal";
-import { color, ease, font, layout, media, zIndex } from "./tokens.stylex";
+import { ease, font, layout, media, zIndex } from "./tokens.stylex";
 import { useActiveSection } from "./use-active-section";
 import {
   ABOUT,
@@ -279,8 +279,8 @@ const PATTERN_TILE = {
 const styles = stylex.create({
   root: {
     position: "relative",
-    backgroundColor: color.pageTint,
-    color: color.ink,
+    backgroundColor: colors.surfaceDim,
+    color: colors.ink,
     fontFamily: font.body,
     WebkitFontSmoothing: "antialiased",
     MozOsxFontSmoothing: "grayscale",
@@ -340,14 +340,14 @@ const styles = stylex.create({
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "balance",
   },
   sectionLead: {
     margin: 0,
     fontSize: { default: 16, [DESKTOP]: 18 },
     lineHeight: 1.6,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textAlign: "center",
     textWrap: "pretty",
   },
@@ -356,7 +356,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 16,
     lineHeight: 1.2,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
 
@@ -387,7 +387,7 @@ const styles = stylex.create({
     color: colors.paper,
   },
   buttonSecondary: {
-    backgroundColor: { default: colors.paper, ":hover": color.blueTint },
+    backgroundColor: { default: colors.paper, ":hover": colors.surfaceContainerHigh },
     color: colors.brandBlue700,
   },
   buttonHero: { minWidth: 144, height: 48, paddingInline: 24 },
@@ -460,7 +460,7 @@ const styles = stylex.create({
     fontSize: { default: "clamp(14px, 1.11vw, 16px)", [DESKTOP]: 16 },
     fontWeight: 500,
     lineHeight: 1.2,
-    color: { default: color.ink, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurface, ":hover": colors.brandBlue700 },
     textDecoration: "none",
     transitionProperty: "color",
     transitionDuration: "150ms",
@@ -498,10 +498,10 @@ const styles = stylex.create({
     boxSizing: "border-box",
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: color.ink,
+    borderColor: colors.onSurface,
     borderRadius: 19,
     backgroundColor: { default: "transparent", ":hover": "rgba(7, 67, 174, 0.06)" },
-    color: color.ink,
+    color: colors.onSurface,
     cursor: "pointer",
     transitionProperty: "background-color",
     transitionDuration: "150ms",
@@ -515,7 +515,7 @@ const styles = stylex.create({
     fontFamily: `Arial, ${font.body}`,
     fontSize: 14,
     lineHeight: 1.2,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   langButton: {
     paddingBlock: 10,
@@ -527,7 +527,7 @@ const styles = stylex.create({
     fontFamily: "inherit",
     fontSize: 16,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     cursor: "pointer",
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
@@ -546,7 +546,7 @@ const styles = stylex.create({
     borderWidth: 0,
     borderRadius: 22,
     backgroundColor: { default: "transparent", ":hover": "rgba(7, 67, 174, 0.06)" },
-    color: color.ink,
+    color: colors.onSurface,
     cursor: "pointer",
     transitionProperty: "background-color",
     transitionDuration: "150ms",
@@ -583,7 +583,7 @@ const styles = stylex.create({
     fontSize: 16,
     fontWeight: 500,
     lineHeight: 1.2,
-    color: { default: color.ink, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurface, ":hover": colors.brandBlue700 },
     textDecoration: "none",
     transitionProperty: "color",
     transitionDuration: "150ms",
@@ -609,7 +609,7 @@ const styles = stylex.create({
     minHeight: 40,
     fontSize: 15,
     fontWeight: 400,
-    color: { default: color.bodyText, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurfaceVariant, ":hover": colors.brandBlue700 },
   },
   navItem: {
     position: "relative",
@@ -768,7 +768,7 @@ const styles = stylex.create({
     flexDirection: "column",
     gap: { default: 18, [DESKTOP]: 30 },
     margin: 0,
-    color: color.ink,
+    color: colors.onSurface,
   },
   heroHeadline: {
     display: "block",
@@ -876,7 +876,7 @@ const styles = stylex.create({
     fontSize: { default: 16, [DESKTOP]: 18 },
     fontWeight: 500,
     lineHeight: 1.8,
-    color: color.ink,
+    color: colors.onSurface,
     textAlign: "justify",
     textJustify: "inter-character",
     lineBreak: "strict",
@@ -925,7 +925,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 16,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
   },
   statFigure: {
     display: "flex",
@@ -1017,7 +1017,7 @@ const styles = stylex.create({
     minHeight: { default: 200, [breakpoints.md]: 280 },
     padding: { default: 24, [DESKTOP]: 40 },
     boxSizing: "border-box",
-    color: color.ink,
+    color: colors.onSurface,
   },
   quadrantUpper: {
     flexDirection: { default: "column", [breakpoints.md]: "column-reverse" },
@@ -1055,7 +1055,7 @@ const styles = stylex.create({
     alignItems: "inherit",
     gap: 32,
     flexGrow: 1,
-    color: color.ink,
+    color: colors.onSurface,
   },
   quadrantInverse: {
     color: "#ffffff",
@@ -1117,7 +1117,7 @@ const styles = stylex.create({
     fontSize: 10.5,
     fontWeight: 500,
     letterSpacing: "0.12em",
-    fill: color.ink,
+    fill: colors.onSurface,
   },
   badgeCross: {
     color: FOOTER_BLUE,
@@ -1128,7 +1128,7 @@ const styles = stylex.create({
     flexDirection: "column",
     alignItems: "center",
     paddingBlock: { default: 72, [DESKTOP]: 96 },
-    backgroundColor: color.neutralTint,
+    backgroundColor: colors.surfaceContainerLow,
   },
   productsCta: {
     paddingTop: 24,
@@ -1152,7 +1152,7 @@ const styles = stylex.create({
   productImageFrame: {
     overflow: "hidden",
     aspectRatio: "300 / 327",
-    backgroundColor: color.blueTint,
+    backgroundColor: colors.surfaceContainerHigh,
   },
   productImage: {
     display: "block",
@@ -1188,7 +1188,7 @@ const styles = stylex.create({
     fontSize: { default: 26, [DESKTOP]: 32 },
     fontWeight: 400,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
   },
   rule: {
     width: "100%",
@@ -1315,7 +1315,7 @@ const styles = stylex.create({
   officesBand: {
     paddingTop: 48,
     paddingBottom: { default: 72, [DESKTOP]: 96 },
-    backgroundColor: color.neutralTint,
+    backgroundColor: colors.surfaceContainerLow,
   },
   regions: {
     display: "grid",
@@ -1341,11 +1341,11 @@ const styles = stylex.create({
     height: 40,
     margin: 0,
     paddingInline: 16,
-    backgroundColor: color.blueTint,
+    backgroundColor: colors.surfaceContainerHigh,
     fontSize: 16,
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
   },
   regionBody: {
     flexGrow: 1,
@@ -1373,7 +1373,7 @@ const styles = stylex.create({
   },
   newsItem: {
     paddingBottom: 12,
-    backgroundColor: color.neutralTint,
+    backgroundColor: colors.surfaceContainerLow,
   },
   newsHeading: {
     margin: 0,
@@ -1394,7 +1394,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.2,
     textAlign: "start",
-    color: { default: color.ink, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurface, ":hover": colors.brandBlue700 },
     cursor: "pointer",
     transitionProperty: "color",
     transitionDuration: "150ms",

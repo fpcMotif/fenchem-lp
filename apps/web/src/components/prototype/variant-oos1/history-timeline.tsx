@@ -31,7 +31,7 @@ import {
   yearAt,
 } from "./history-helix";
 import { RiseReveal } from "./rise-reveal";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { ease, font, layout, media } from "./tokens.stylex";
 
 const MUTED_INK = "rgba(26, 26, 26, 0.22)";
 const UNLIT_YEAR_INK = "rgba(26, 26, 26, 0.52)";
@@ -112,7 +112,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.2,
     textWrap: "balance",
-    color: color.ink,
+    color: colors.onSurface,
   },
 
   odometer: {
@@ -124,7 +124,7 @@ const styles = stylex.create({
     lineHeight: 1,
     letterSpacing: "-0.04em",
     fontVariantNumeric: "tabular-nums",
-    color: color.ink,
+    color: colors.onSurface,
   },
   digitWindow: {
     display: "block",
@@ -268,7 +268,7 @@ const styles = stylex.create({
     transitionTimingFunction: ease.out,
   },
   yearLit: {
-    color: color.ink,
+    color: colors.onSurface,
   },
   yearActive: {
     color: colors.brandBlue700,
@@ -284,7 +284,7 @@ const styles = stylex.create({
     fontSize: { default: 14, [DESKTOP]: 15 },
     lineHeight: 1.65,
     letterSpacing: "0.04em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
   event: {
@@ -307,7 +307,7 @@ const styles = stylex.create({
     fontFamily: font.display,
     fontWeight: 600,
     letterSpacing: "0.01em",
-    color: color.ink,
+    color: colors.onSurface,
   },
 
   strandTrack: {
@@ -333,7 +333,7 @@ const styles = stylex.create({
     stroke: colors.brandGreen500,
   },
   nodeRing: {
-    fill: color.pageTint,
+    fill: colors.surfaceDim,
     stroke: BLUE_RING,
     strokeWidth: 1.25,
     transitionProperty: "stroke",
@@ -399,7 +399,7 @@ const styles = stylex.create({
     borderColor: CONTROL_EDGE,
     borderRadius: "50%",
     backgroundColor: { default: "transparent", ":hover": colors.paper },
-    color: color.ink,
+    color: colors.onSurface,
     cursor: { default: "pointer", ":disabled": "default" },
     opacity: { default: 1, ":disabled": 0.35 },
     transform: {

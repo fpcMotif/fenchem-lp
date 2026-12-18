@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
-import { color, ease, font, layout, media, texture, zIndex } from "./tokens.stylex";
+import { ease, font, layout, media, texture, zIndex } from "./tokens.stylex";
 import { useActiveSection } from "./use-active-section";
 
 /*
@@ -38,7 +38,7 @@ const dynamic = stylex.create({
 export const kitStyles = stylex.create({
   root: {
     backgroundColor: colors.paper,
-    color: color.ink,
+    color: colors.onSurface,
     fontFamily: font.body,
     minHeight: "100vh",
   },
@@ -57,7 +57,7 @@ export const kitStyles = stylex.create({
     paddingBlock: { default: 72, [DESKTOP]: 112 },
   },
   sectionAlt: {
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   focusRing: {
     outlineStyle: { default: "none", ":focus-visible": "solid" },
@@ -112,7 +112,7 @@ const styles = stylex.create({
       default: `calc(${layout.headerHeight} + 40px)`,
       [breakpoints.md]: layout.headerHeight,
     },
-    backgroundColor: color.navyDeep,
+    backgroundColor: colors.inverseSurface,
     color: colors.paper,
   },
   bannerImage: {
@@ -229,7 +229,7 @@ const styles = stylex.create({
     flexShrink: 0,
     fontSize: 13,
     letterSpacing: "0.04em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   breadcrumbLink: {
     position: "relative",
@@ -239,7 +239,10 @@ const styles = stylex.create({
     fontSize: "inherit",
     letterSpacing: "inherit",
     fontFamily: "inherit",
-    color: { default: color.bodyText, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
+    color: {
+      default: colors.onSurfaceVariant,
+      ":hover": { default: null, [HOVER]: colors.brandBlue700 },
+    },
     cursor: "pointer",
     "::before": {
       content: '""',
@@ -249,7 +252,7 @@ const styles = stylex.create({
     },
   },
   breadcrumbCurrent: {
-    color: color.ink,
+    color: colors.onSurface,
     fontWeight: 600,
   },
   chipList: {
@@ -271,12 +274,15 @@ const styles = stylex.create({
     height: 36,
     paddingInline: 18,
     borderRadius: 999,
-    backgroundColor: { default: color.chip, ":hover": { default: null, [HOVER]: color.chipHover } },
+    backgroundColor: {
+      default: colors.surfaceContainer,
+      ":hover": { default: null, [HOVER]: colors.surfaceContainerHigh },
+    },
     fontFamily: "inherit",
     fontSize: 13,
     fontWeight: 500,
     letterSpacing: "0.04em",
-    color: { default: color.ink, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
+    color: { default: colors.onSurface, ":hover": { default: null, [HOVER]: colors.brandBlue700 } },
     textDecoration: "none",
     whiteSpace: "nowrap",
     cursor: "pointer",

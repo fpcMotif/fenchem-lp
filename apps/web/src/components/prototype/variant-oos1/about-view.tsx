@@ -21,7 +21,7 @@ import { CTA } from "./content";
 import { CultureScenes } from "./culture-scenes";
 import { HistoryTimeline } from "./history-timeline";
 import { Reveal, SubPageNav, kitStyles } from "./subpage-kit";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { ease, font, layout, media } from "./tokens.stylex";
 import { AboutNavyBand } from "./about-navy-band";
 
 const RD_MAX_COLUMNS = 44;
@@ -47,8 +47,8 @@ const zoomIn = stylex.keyframes({
 
 const styles = stylex.create({
   root: {
-    backgroundColor: color.pageTint,
-    color: color.ink,
+    backgroundColor: colors.surfaceDim,
+    color: colors.onSurface,
     fontFamily: font.body,
   },
   fill: {
@@ -65,7 +65,7 @@ const styles = stylex.create({
     marginBottom: { default: 40, [DESKTOP]: 64 },
   },
   historyBand: {
-    backgroundColor: color.neutralTint,
+    backgroundColor: colors.surfaceContainerLow,
   },
   hero: {
     position: "relative",
@@ -73,7 +73,7 @@ const styles = stylex.create({
     alignItems: "flex-end",
     height: { default: 240, [MD]: "clamp(300px, 31vw, 480px)" },
     overflow: "hidden",
-    backgroundColor: color.navyDeep,
+    backgroundColor: colors.inverseSurface,
   },
   heroImage: {
     position: "absolute",
@@ -121,7 +121,7 @@ const styles = stylex.create({
     overflow: "hidden",
     margin: 0,
     aspectRatio: { default: "4 / 3", [LG]: "432 / 485" },
-    backgroundColor: color.blueTint,
+    backgroundColor: colors.surfaceContainerHigh,
   },
   profileLobby: {
     position: "absolute",
@@ -145,7 +145,7 @@ const styles = stylex.create({
     letterSpacing: "0.02em",
     textWrap: "balance",
     whiteSpace: { default: "normal", [DESKTOP]: "nowrap" },
-    color: color.ink,
+    color: colors.onSurface,
   },
   profileEnglish: {
     margin: 0,
@@ -154,7 +154,7 @@ const styles = stylex.create({
     fontWeight: 500,
     lineHeight: "29px",
     letterSpacing: "0.012em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   profileLead: {
     margin: 0,
@@ -166,14 +166,14 @@ const styles = stylex.create({
     textJustify: "inter-character",
     textWrap: "pretty",
     lineBreak: "strict",
-    color: color.ink,
+    color: colors.onSurface,
   },
   sectionTitle: {
     margin: 0,
     fontSize: { default: 26, [media.tablet]: 32, [DESKTOP]: 40 },
     fontWeight: 700,
     lineHeight: 1.2,
-    color: color.ink,
+    color: colors.onSurface,
     textWrap: "balance",
   },
 
@@ -298,7 +298,7 @@ const styles = stylex.create({
     overflow: "hidden",
     margin: 0,
     aspectRatio: { default: "4 / 3", [MD]: "16 / 7", [DESKTOP]: "12 / 5" },
-    backgroundColor: color.blueTint,
+    backgroundColor: colors.surfaceContainerHigh,
   },
   rdImage: {
     objectPosition: "50% 55%",
@@ -322,7 +322,7 @@ const styles = stylex.create({
     fontWeight: 600,
     lineHeight: 1.7,
     letterSpacing: "0.04em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   rdPillarDesc: {
     margin: 0,
@@ -336,7 +336,7 @@ const styles = stylex.create({
     overflowWrap: "anywhere",
     textAutospace: "normal",
     whiteSpace: "pre-line",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
 
   certSection: {

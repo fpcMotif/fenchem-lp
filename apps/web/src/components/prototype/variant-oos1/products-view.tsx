@@ -22,7 +22,7 @@ import {
 } from "./products-data";
 import { ProductCatalog, ProductSolutions } from "./products-sections";
 import { kitStyles } from "./subpage-kit";
-import { color, ease, font, layout, media, zIndex } from "./tokens.stylex";
+import { ease, font, layout, media, zIndex } from "./tokens.stylex";
 
 const MUTED_LABEL = "#52525b";
 const PHOTO_OUTLINE = "rgba(0, 0, 0, 0.1)";
@@ -39,7 +39,7 @@ const percentOf = (value: number, whole: number) => `${((value / whole) * 100).t
 const styles = stylex.create({
   root: {
     backgroundColor: "#ffffff",
-    color: color.ink,
+    color: colors.onSurface,
     fontFamily: font.body,
     minHeight: "100vh",
   },
@@ -53,7 +53,7 @@ const styles = stylex.create({
     height: { default: 240, [breakpoints.md]: "clamp(280px, 31vw, 480px)" },
     paddingTop: { default: 36, [media.tablet]: 32, [DESKTOP]: 0 },
     overflow: "hidden",
-    backgroundColor: color.navyDeep,
+    backgroundColor: colors.inverseSurface,
     color: colors.paper,
   },
   bannerFigure: {
@@ -109,7 +109,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.2,
     letterSpacing: "0.072em",
-    color: color.ink,
+    color: colors.onSurface,
   },
 
   subBar: {
@@ -137,7 +137,7 @@ const styles = stylex.create({
     fontFamily: SUB_BAR_FONT,
     fontSize: 13,
     letterSpacing: "0.04em",
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   breadcrumbLink: {
     position: "relative",
@@ -146,7 +146,7 @@ const styles = stylex.create({
     backgroundColor: "transparent",
     fontSize: "inherit",
     letterSpacing: "inherit",
-    color: { default: color.bodyText, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurfaceVariant, ":hover": colors.brandBlue700 },
     cursor: "pointer",
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
@@ -161,7 +161,7 @@ const styles = stylex.create({
     },
   },
   breadcrumbCurrent: {
-    color: color.ink,
+    color: colors.onSurface,
     fontWeight: 700,
   },
   chipList: {
@@ -193,11 +193,11 @@ const styles = stylex.create({
     height: 36,
     paddingInline: 18,
     borderRadius: 999,
-    backgroundColor: { default: color.chip, ":hover": color.chipHover },
+    backgroundColor: { default: colors.surfaceContainer, ":hover": colors.surfaceContainerHigh },
     fontSize: 13,
     fontWeight: 500,
     letterSpacing: "0.04em",
-    color: { default: color.ink, ":hover": colors.brandBlue700 },
+    color: { default: colors.onSurface, ":hover": colors.brandBlue700 },
     position: "relative",
     cursor: "pointer",
     whiteSpace: "nowrap",
@@ -270,7 +270,7 @@ const styles = stylex.create({
     outlineOffset: -1,
   },
   cardImgMissing: {
-    backgroundColor: color.chip,
+    backgroundColor: colors.surfaceContainer,
   },
   cardBody: {
     display: "flex",
@@ -289,7 +289,7 @@ const styles = stylex.create({
     maxWidth: "18em",
     fontSize: { default: 14, [DESKTOP]: 15 },
     lineHeight: 1.7,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   productList: {
     display: "flex",
@@ -305,7 +305,7 @@ const styles = stylex.create({
     fontFamily: "inherit",
     textAlign: "start",
     cursor: "pointer",
-    color: color.ink,
+    color: colors.onSurface,
     transitionProperty: "color",
     transitionDuration: "150ms",
     transitionTimingFunction: "ease",
@@ -337,7 +337,7 @@ const styles = stylex.create({
     lineHeight: SPOTLIGHT_HEADLINE.lineHeight / SPOTLIGHT_HEADLINE.fontSize,
     letterSpacing: `${(SPOTLIGHT_HEADLINE.letterSpacing / SPOTLIGHT_HEADLINE.fontSize).toFixed(4)}em`,
     whiteSpace: "nowrap",
-    color: color.ink,
+    color: colors.onSurface,
   }),
   fiberPhotoBox: (left: string, top: string, width: string, height: string) => ({
     position: "absolute",

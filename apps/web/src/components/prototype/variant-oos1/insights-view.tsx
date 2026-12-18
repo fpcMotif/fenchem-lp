@@ -18,7 +18,7 @@ import {
 } from "./insights-data";
 import { ProductsBanner, ProductsBannerImage, ProductsSubBar } from "./products-view";
 import { kitStyles } from "./subpage-kit";
-import { color, ease, media } from "./tokens.stylex";
+import { ease, media } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.12)";
 const DESKTOP = breakpoints.xl;
@@ -62,7 +62,7 @@ const styles = stylex.create({
     margin: 0,
     aspectRatio: "16 / 10",
     overflow: "hidden",
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   articleFigureEnd: {
     order: { default: 0, [breakpoints.md]: 2 },
@@ -89,19 +89,19 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.3,
     letterSpacing: "-0.01em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   compactLead: {
     margin: 0,
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.75,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   compactExcerpt: {
     margin: 0,
     fontSize: { default: 14, [DESKTOP]: 15 },
     lineHeight: 1.8,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
     display: "-webkit-box",
     WebkitBoxOrient: "vertical",
     WebkitLineClamp: 2,
@@ -129,13 +129,13 @@ const styles = stylex.create({
     marginBlock: 6,
     paddingBlock: { default: 18, [DESKTOP]: 22 },
     paddingInline: { default: 20, [DESKTOP]: 26 },
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   coreViewParagraph: {
     margin: 0,
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.85,
-    color: color.ink,
+    color: colors.onSurface,
   },
   coreViewLabel: {
     fontWeight: 700,
@@ -151,14 +151,14 @@ const styles = stylex.create({
     margin: 0,
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.9,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     textWrap: "pretty",
   },
   expandMeta: {
     margin: 0,
     fontSize: 14,
     lineHeight: 1.5,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
     fontVariantNumeric: "tabular-nums",
   },
   expandButton: {
@@ -194,7 +194,7 @@ const styles = stylex.create({
     outlineOffset: 2,
   },
   expandButtonOutline: {
-    backgroundColor: { default: "transparent", ":hover": color.pageTint },
+    backgroundColor: { default: "transparent", ":hover": colors.surfaceDim },
     color: colors.brandBlue700,
   },
   expandIcon: {
@@ -230,7 +230,7 @@ const styles = stylex.create({
     fontWeight: 700,
     lineHeight: 1.35,
     letterSpacing: "-0.01em",
-    color: color.ink,
+    color: colors.onSurface,
   },
   bulletList: {
     margin: 0,
@@ -242,7 +242,7 @@ const styles = stylex.create({
   bulletItem: {
     fontSize: { default: 15, [DESKTOP]: 16 },
     lineHeight: 1.85,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
 
   // Clean horizontal-ruled editorial rows (No gray boxes, no card clutter)
@@ -273,7 +273,7 @@ const styles = stylex.create({
     fontSize: { default: 16, [DESKTOP]: 17 },
     fontWeight: 700,
     lineHeight: 1.5,
-    color: color.ink,
+    color: colors.onSurface,
   },
 
   // Section 六: 开发提示 box + 说明
@@ -281,13 +281,13 @@ const styles = stylex.create({
     marginTop: 6,
     paddingBlock: { default: 16, [DESKTOP]: 20 },
     paddingInline: { default: 20, [DESKTOP]: 24 },
-    backgroundColor: color.pageTint,
+    backgroundColor: colors.surfaceDim,
   },
   devPromptParagraph: {
     margin: 0,
     fontSize: { default: 14, [DESKTOP]: 15 },
     lineHeight: 1.8,
-    color: color.ink,
+    color: colors.onSurface,
   },
   devPromptLabel: {
     fontWeight: 700,
@@ -298,7 +298,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 13,
     lineHeight: 1.75,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
 });
 

@@ -1,5 +1,5 @@
 import { Collapse } from "../shared/collapse";
-import { breakpoints } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { Plus } from "lucide-react";
 import { useId, useState } from "react";
@@ -14,7 +14,6 @@ import {
 } from "./news-data";
 import { ProductsBanner, ProductsBannerImage } from "./products-view";
 import { SubPageNav, kitStyles } from "./subpage-kit";
-import { color } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.12)";
 const DESKTOP = breakpoints.xl;
@@ -45,7 +44,7 @@ const styles = stylex.create({
     marginTop: 10,
     fontSize: 15,
     lineHeight: 1.6,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
   list: {
     margin: 0,
@@ -76,7 +75,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 14,
     lineHeight: 1.5,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
   trigger: {
     display: "flex",
@@ -110,7 +109,7 @@ const styles = stylex.create({
   published: {
     fontSize: 13,
     lineHeight: 1.4,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
   icon: {
     display: "grid",
@@ -121,7 +120,7 @@ const styles = stylex.create({
     width: 28,
     height: 28,
     marginTop: 2,
-    color: color.ink,
+    color: colors.onSurface,
   },
   body: {
     display: "grid",
@@ -133,7 +132,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 15,
     lineHeight: 1.75,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
   },
   empty: {
     margin: 0,
@@ -147,7 +146,7 @@ const styles = stylex.create({
     borderBottomColor: HAIRLINE,
     fontSize: 15,
     lineHeight: 1.6,
-    color: color.muted,
+    color: colors.onSurfaceVariant,
   },
 });
 

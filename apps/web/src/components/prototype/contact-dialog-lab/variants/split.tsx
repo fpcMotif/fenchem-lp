@@ -12,7 +12,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
-import { color, ease } from "../../variant-oos1/tokens.stylex";
+import { ease } from "../../variant-oos1/tokens.stylex";
 import {
   COMPANY,
   CONTACT_DETAILS,
@@ -187,7 +187,7 @@ const styles = stylex.create({
     padding: { default: "24px 20px", [DESKTOP]: "40px 36px" },
     overflowY: { default: "visible", [DESKTOP]: "auto" },
     overscrollBehavior: "contain",
-    backgroundColor: color.navyDeep,
+    backgroundColor: colors.inverseSurface,
     color: ON_NAVY,
   },
   companyName: {
@@ -334,13 +334,13 @@ const styles = stylex.create({
     fontSize: { default: 22, [DESKTOP]: 26 },
     fontWeight: 700,
     lineHeight: 1.3,
-    color: color.ink,
+    color: colors.onSurface,
   },
   closeOnNavy: {
     position: { default: "absolute", [DESKTOP]: "static" },
     top: 8,
     right: 8,
-    color: { default: colors.paper, [DESKTOP]: color.ink },
+    color: { default: colors.paper, [DESKTOP]: colors.onSurface },
   },
   form: {
     display: "flex",
@@ -383,7 +383,7 @@ const styles = stylex.create({
     whiteSpace: "nowrap",
   },
   chevron: {
-    color: color.ink,
+    color: colors.onSurface,
     transitionProperty: "transform",
     transitionDuration: { default: "0s", [breakpoints.motionOk]: "200ms" },
     transitionTimingFunction: ease.out,
@@ -421,7 +421,7 @@ const styles = stylex.create({
     borderRadius: OPTION_RADIUS,
     fontSize: 16,
     lineHeight: 1.4,
-    color: color.ink,
+    color: colors.onSurface,
     cursor: "pointer",
   },
   optionActive: {
@@ -499,7 +499,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 22,
     fontWeight: 700,
-    color: color.ink,
+    color: colors.onSurface,
     outlineStyle: "none",
   },
 });

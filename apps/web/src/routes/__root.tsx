@@ -73,7 +73,7 @@ function RootDocument() {
   // The public landing page on "/" brings its own navigation; hide the app chrome there.
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const appShell = (
-    <html lang="en" className="dark">
+    <html lang="en" className={pathname === "/" ? undefined : "dark"}>
       <head>
         <HeadContent />
         <script>{PERF_DEBUG_SCRIPT}</script>

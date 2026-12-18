@@ -4,7 +4,7 @@ import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
-import { color, ease } from "./tokens.stylex";
+import { ease } from "./tokens.stylex";
 
 export type CodexBookmarkItem = {
   id: string;
@@ -74,7 +74,7 @@ const styles = stylex.create({
   },
   barOpen: {
     transform: "scaleX(1)",
-    backgroundColor: color.ink,
+    backgroundColor: colors.onSurface,
   },
   barNear: {
     transform: "scaleX(0.727)",
@@ -82,7 +82,7 @@ const styles = stylex.create({
   },
   barActive: {
     transform: "scaleX(0.818)",
-    backgroundColor: color.ink,
+    backgroundColor: colors.onSurface,
   },
   barRest: {
     transform: "scaleX(0.545)",
@@ -120,7 +120,7 @@ const styles = stylex.create({
     fontSize: 13,
     fontWeight: 600,
     lineHeight: 1.35,
-    color: color.ink,
+    color: colors.onSurface,
     overflow: "hidden",
     textOverflow: "ellipsis",
     whiteSpace: "nowrap",
@@ -130,7 +130,7 @@ const styles = stylex.create({
     margin: 0,
     fontSize: 12,
     lineHeight: 1.55,
-    color: color.bodyText,
+    color: colors.onSurfaceVariant,
     display: "-webkit-box",
     WebkitBoxOrient: "vertical",
     WebkitLineClamp: 2,
