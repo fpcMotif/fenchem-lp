@@ -1231,22 +1231,20 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
   );
   const area = browse.area;
   const selectedId = browse.status === "showing" ? browse.selectedId : undefined;
-  const [filterOpen, setFilterOpen] = useState(false);
+  const filterKey = `${categoryId}:${area}`;
+  const [openFilterKey, setOpenFilterKey] = useState<string | null>(null);
+  const filterOpen = openFilterKey === filterKey;
   const filterRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setFilterOpen(false);
-  }, [area, categoryId]);
 
   useEffect(() => {
     if (!filterOpen) return;
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target;
       if (target instanceof Node && filterRef.current?.contains(target)) return;
-      setFilterOpen(false);
+      setOpenFilterKey(null);
     };
     const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") setFilterOpen(false);
+      if (event.key === "Escape") setOpenFilterKey(null);
     };
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -1390,7 +1388,10 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                   key={entry.id}
                   type="button"
                   aria-pressed={isActive}
-                  onClick={() => send({ type: "pickArea", area: entry.id })}
+                  onClick={() => {
+                    send({ type: "pickArea", area: entry.id });
+                    setOpenFilterKey(null);
+                  }}
                   {...stylex.props(styles.area, isActive && styles.areaActive)}
                 >
                   <span {...stylex.props(styles.areaLabel)}>{entry.label}</span>
@@ -1406,7 +1407,9 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
               aria-haspopup="listbox"
               aria-expanded={filterOpen}
               aria-controls={`${uid}-solutions`}
-              onClick={() => setFilterOpen((open) => !open)}
+              onClick={() =>
+                setOpenFilterKey((current) => (current === filterKey ? null : filterKey))
+              }
               {...stylex.props(styles.solutionFilterButton)}
             >
               <span {...stylex.props(styles.solutionFilterLabel)}>{selected.title}</span>
@@ -1438,7 +1441,7 @@ export function ProductSolutions({ categoryId }: { categoryId: string }) {
                       aria-selected={isSelected}
                       onClick={() => {
                         send({ type: "pickSolution", id: item.id });
-                        setFilterOpen(false);
+                        setOpenFilterKey(null);
                       }}
                       {...stylex.props(
                         styles.solutionFilterOption,
