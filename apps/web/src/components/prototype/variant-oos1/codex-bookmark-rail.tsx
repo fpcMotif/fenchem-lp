@@ -1,10 +1,10 @@
-import { colors } from "@fenchem-lp/ui/tokens.stylex";
+import { colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { AnimatePresence, m } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
-import { color, ease } from "./tokens.stylex";
+import { color, ease, elevation, hairline } from "./tokens.stylex";
 
 export type CodexBookmarkItem = {
   id: string;
@@ -57,13 +57,13 @@ const styles = stylex.create({
     outlineWidth: 2,
     outlineColor: colors.brandBlue700,
     outlineOffset: 2,
-    borderRadius: 4,
+    borderRadius: radii.sm,
   },
   bar: {
     display: "block",
     width: 22,
     height: 2,
-    borderRadius: 1,
+    borderRadius: radii.full,
     transformOrigin: "center",
     transitionProperty: "transform, background-color",
     transitionDuration: {
@@ -102,11 +102,11 @@ const styles = stylex.create({
     width: 240,
     maxWidth: "min(260px, calc(100vw - 80px))",
     backgroundColor: "#ffffff",
-    borderRadius: 10,
+    borderRadius: radii.lg,
     borderWidth: 1,
     borderStyle: "solid",
-    borderColor: "rgba(0, 0, 0, 0.08)",
-    boxShadow: "0 4px 20px -2px rgba(0, 0, 0, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04)",
+    borderColor: hairline.cobalt,
+    boxShadow: elevation.card,
     padding: "10px 12px",
     textAlign: "start",
     userSelect: "none",

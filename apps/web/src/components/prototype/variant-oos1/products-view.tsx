@@ -1,5 +1,5 @@
 import { Flow } from "../shared/flow";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useSearch } from "@tanstack/react-router";
 import { ChevronRight } from "lucide-react";
@@ -22,7 +22,7 @@ import {
 } from "./products-data";
 import { ProductCatalog, ProductSolutions } from "./products-sections";
 import { kitStyles } from "./subpage-kit";
-import { color, ease, font, layout, media, zIndex } from "./tokens.stylex";
+import { color, ease, elevation, font, layout, media, zIndex } from "./tokens.stylex";
 
 const MUTED_LABEL = "#52525b";
 const PHOTO_OUTLINE = "rgba(0, 0, 0, 0.1)";
@@ -116,9 +116,8 @@ const styles = stylex.create({
     position: "sticky",
     top: layout.headerHeight,
     zIndex: zIndex.subBar,
-    backgroundColor: "rgba(255, 255, 255, 0.95)",
-    backdropFilter: "blur(16px)",
-    boxShadow: "0 1px 0 0 rgba(26, 26, 26, 0.08)",
+    backgroundColor: colors.paper,
+    boxShadow: elevation.hairlineBottom,
   },
   subBarInner: {
     display: "flex",
@@ -152,7 +151,7 @@ const styles = stylex.create({
     outlineWidth: 2,
     outlineColor: colors.brandBlue700,
     outlineOffset: 2,
-    borderRadius: 4,
+    borderRadius: radii.sm,
     "::before": {
       content: '""',
       position: "absolute",
@@ -192,7 +191,7 @@ const styles = stylex.create({
     flexShrink: 0,
     height: 36,
     paddingInline: 18,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: { default: color.chip, ":hover": color.chipHover },
     fontSize: 13,
     fontWeight: 500,
@@ -262,7 +261,7 @@ const styles = stylex.create({
     display: "block",
     width: "100%",
     aspectRatio: "1266 / 952",
-    borderRadius: 0,
+    borderRadius: radii.none,
     objectFit: "cover",
     outlineWidth: 1,
     outlineStyle: "solid",

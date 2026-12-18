@@ -1,5 +1,5 @@
 import { LightboxStage } from "../shared/lightbox-stage";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -234,7 +234,7 @@ const styles = stylex.create({
     maxHeight: "calc(100dvh - 200px)",
     width: "auto",
     height: "auto",
-    borderRadius: 8,
+    borderRadius: radii.md,
   },
   lightboxCaption: {
     fontSize: 15,
@@ -250,7 +250,7 @@ const styles = stylex.create({
     height: 48,
     padding: 0,
     borderWidth: 0,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: { default: "rgba(255, 255, 255, 0.1)", ":hover": "rgba(255, 255, 255, 0.2)" },
     color: colors.paper,
     cursor: "pointer",

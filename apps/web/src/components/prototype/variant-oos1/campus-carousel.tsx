@@ -1,10 +1,10 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useInView } from "motion/react";
 import { type KeyboardEvent, type PointerEvent, type WheelEvent, useRef, useState } from "react";
 
 import { CAMPUS_GALLERY } from "./campus-gallery";
-import { color, font } from "./tokens.stylex";
+import { color, elevation, font } from "./tokens.stylex";
 
 const COUNT = CAMPUS_GALLERY.length;
 const LAST = COUNT - 1;
@@ -84,9 +84,9 @@ const styles = stylex.create({
     overflow: "hidden",
     padding: 0,
     borderWidth: 0,
-    borderRadius: { default: 4, [DESKTOP]: 6 },
+    borderRadius: radii.sm,
     backgroundColor: "#dfe5ee",
-    boxShadow: "0 28px 56px -28px rgba(6, 28, 66, 0.45)",
+    boxShadow: elevation.carouselCard,
     cursor: "pointer",
     willChange: "transform, filter, opacity",
     transitionProperty: "transform, opacity, filter",
@@ -141,9 +141,9 @@ const styles = stylex.create({
     height: 26,
     boxSizing: "border-box",
     padding: 3,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: colors.paper,
-    boxShadow: "0 0 0 1.5px rgba(255, 255, 255, 0.6)",
+    boxShadow: elevation.avatarRing,
     objectFit: "cover",
     objectPosition: "0% 50%",
   },
@@ -174,7 +174,7 @@ const styles = stylex.create({
     height: 3,
     marginInline: "auto",
     marginTop: { default: 14, [DESKTOP]: 18 },
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: "rgba(120, 120, 128, 0.16)",
     cursor: "pointer",
     touchAction: "none",
@@ -196,7 +196,7 @@ const styles = stylex.create({
     top: -1.5,
     width: THUMB_PX,
     height: 6,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: "rgba(17, 17, 17, 0.92)",
     pointerEvents: "none",
     transitionProperty: "inset-inline-start",

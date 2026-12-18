@@ -46,3 +46,27 @@ export const zIndex = stylex.defineConsts({
   subBar: 30,
   header: 40,
 });
+
+export const hairline = stylex.defineConsts({
+  cobalt: "rgba(7, 67, 174, 0.12)",
+  neutral: "#d0d0d0",
+});
+
+export const elevation = stylex.defineConsts({
+  none: "none",
+  hairlineBottom: "0 1px 0 0 rgba(7, 67, 174, 0.12)",
+  subtle: "0 1px 2px rgba(7, 67, 174, 0.06)",
+  tab: "0 1px 3px rgba(7, 67, 174, 0.1)",
+  card: "0 1px 2px rgba(7, 67, 174, 0.04), 0 16px 40px -24px rgba(7, 67, 174, 0.18)",
+  chipActive: "0 4px 12px -2px rgba(7, 67, 174, 0.28)",
+  badge: "0 0 0 1px rgba(7, 67, 174, 0.12), 0 16px 40px -24px rgba(7, 67, 174, 0.24)",
+  mapOverlay: "0 1px 2px rgba(7, 67, 174, 0.04), 0 18px 40px -18px rgba(7, 67, 174, 0.28)",
+  pinLabel: "0 6px 16px -6px rgba(7, 67, 174, 0.28)",
+  pinHead: "0 8px 16px -6px rgba(7, 67, 174, 0.42)",
+  carouselCard: "0 24px 48px -24px rgba(7, 67, 174, 0.32)",
+  avatarRing: "0 0 0 1.5px rgba(255, 255, 255, 0.6)",
+});
+
+export const shape = stylex.defineConsts({
+  mapPin: "50% 50% 50% 0",
+});

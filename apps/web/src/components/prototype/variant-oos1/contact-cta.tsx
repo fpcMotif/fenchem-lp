@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { useId } from "react";
 
@@ -100,7 +100,7 @@ const styles = stylex.create({
     height: 48,
     paddingInline: 24,
     borderWidth: 0,
-    borderRadius: 0,
+    borderRadius: radii.none,
     fontFamily: "inherit",
     fontSize: 16,
     fontWeight: 400,

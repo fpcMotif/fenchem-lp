@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronRight } from "lucide-react";
 import { useInView } from "motion/react";
@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, type ReactNode } from "react";
 
 import { useReducedMotion } from "@/components/prototype/use-reduced-motion";
 
-import { color, ease, font, layout, media, texture, zIndex } from "./tokens.stylex";
+import { color, ease, elevation, font, layout, media, texture, zIndex } from "./tokens.stylex";
 import { useActiveSection } from "./use-active-section";
 
 /*
@@ -211,9 +211,8 @@ const styles = stylex.create({
     position: "sticky",
     top: layout.headerHeight,
     zIndex: zIndex.subBar,
-    backgroundColor: "rgba(255, 255, 255, 0.95)",
-    backdropFilter: "blur(16px)",
-    boxShadow: "0 1px 0 0 rgba(26, 26, 26, 0.08)",
+    backgroundColor: colors.paper,
+    boxShadow: elevation.hairlineBottom,
   },
   subBarInner: {
     display: "flex",
@@ -270,7 +269,7 @@ const styles = stylex.create({
     flexShrink: 0,
     height: 36,
     paddingInline: 18,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: { default: color.chip, ":hover": { default: null, [HOVER]: color.chipHover } },
     fontFamily: "inherit",
     fontSize: 13,
@@ -298,7 +297,7 @@ const styles = stylex.create({
       ":hover": { default: null, [HOVER]: colors.brandBlue800 },
     },
     color: { default: colors.paper, ":hover": { default: null, [HOVER]: colors.paper } },
-    boxShadow: "0 4px 12px -2px rgba(29, 78, 216, 0.32)",
+    boxShadow: elevation.chipActive,
   },
 });
 

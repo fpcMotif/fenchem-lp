@@ -1,4 +1,4 @@
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ArrowRight, Check, CheckCircle2, Copy, Download, MapPin, Plus } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
@@ -25,7 +25,7 @@ import {
 } from "./contact-data";
 import { RiseReveal } from "./rise-reveal";
 import { SubPageBanner, SubPageNav, kitStyles } from "./subpage-kit";
-import { color, ease, font, layout, media } from "./tokens.stylex";
+import { color, ease, elevation, font, layout, media, shape } from "./tokens.stylex";
 
 const HAIRLINE = "rgba(26, 26, 26, 0.14)";
 const FIELD_BORDER = "#8a93a3";
@@ -39,7 +39,6 @@ const MAP_ROAD = "#ffffff";
 const MAP_ROAD_CASING = "#d6dde7";
 const MAP_HIGHWAY = "#f2d896";
 const MAP_HIGHWAY_CASING = "#e0bf72";
-const MAP_SHADOW = "0 18px 40px -18px rgba(11, 42, 92, 0.35)";
 
 const DESKTOP = breakpoints.xl;
 const HOVER = "@media (hover: hover)";
@@ -320,7 +319,7 @@ const styles = stylex.create({
       ":hover": { default: null, [HOVER]: color.ink },
       ":focus-visible": colors.brandBlue700,
     },
-    borderRadius: 0,
+    borderRadius: radii.none,
     backgroundColor: colors.paper,
     fontFamily: "inherit",
     fontSize: 15,
@@ -383,7 +382,7 @@ const styles = stylex.create({
     paddingInlineStart: 28,
     paddingInlineEnd: 26,
     borderWidth: 0,
-    borderRadius: 0,
+    borderRadius: radii.none,
     backgroundColor: {
       default: colors.brandBlue700,
       ":hover": { default: null, [HOVER]: colors.brandBlue800 },
@@ -490,7 +489,7 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.brandBlue700,
-    borderRadius: 0,
+    borderRadius: radii.none,
     backgroundColor: {
       default: colors.paper,
       ":hover": { default: null, [HOVER]: color.blueTint },
@@ -536,7 +535,7 @@ const styles = stylex.create({
     width: 360,
     height: 360,
     translate: "-50% -50%",
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundImage: `radial-gradient(closest-side, color-mix(in srgb, ${colors.brandBlue700} 16%, transparent), transparent)`,
     pointerEvents: "none",
   },
@@ -547,7 +546,7 @@ const styles = stylex.create({
     width: 72,
     height: 72,
     transform: "translate(-50%, -50%)",
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: `color-mix(in srgb, ${colors.brandBlue700} 30%, transparent)`,
     opacity: { default: 0.5, [breakpoints.motionOk]: 0 },
     animationName: { default: null, [breakpoints.motionOk]: pinPulse },
@@ -570,9 +569,9 @@ const styles = stylex.create({
   mapPinLabel: {
     paddingBlock: 6,
     paddingInline: 12,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: colors.paper,
-    boxShadow: "0 6px 16px -6px rgba(11, 42, 92, 0.35)",
+    boxShadow: elevation.pinLabel,
     fontSize: 12,
     fontWeight: 700,
     letterSpacing: "0.06em",
@@ -584,15 +583,15 @@ const styles = stylex.create({
     placeItems: "center",
     width: 34,
     height: 34,
-    borderRadius: "50% 50% 50% 0",
+    borderRadius: shape.mapPin,
     rotate: "-45deg",
     backgroundColor: colors.brandBlue700,
-    boxShadow: "0 8px 16px -6px rgba(11, 42, 92, 0.55)",
+    boxShadow: elevation.pinHead,
   },
   mapPinDot: {
     width: 12,
     height: 12,
-    borderRadius: "50%",
+    borderRadius: radii.full,
     backgroundColor: colors.paper,
   },
   visitCard: {
@@ -607,7 +606,7 @@ const styles = stylex.create({
     width: { default: "100%", [breakpoints.lg]: 380 },
     padding: { default: 24, [DESKTOP]: 28 },
     backgroundColor: colors.paper,
-    boxShadow: { default: "none", [breakpoints.lg]: MAP_SHADOW },
+    boxShadow: { default: elevation.none, [breakpoints.lg]: elevation.mapOverlay },
   },
   visitName: {
     margin: 0,
@@ -726,7 +725,7 @@ const styles = stylex.create({
     flexShrink: 0,
     width: 32,
     height: 32,
-    borderRadius: 999,
+    borderRadius: radii.full,
     backgroundColor: color.chip,
     color: color.ink,
     transitionProperty: "transform, background-color, color",

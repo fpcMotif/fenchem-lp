@@ -1,5 +1,5 @@
 import { Flow } from "../shared/flow";
-import { breakpoints, colors } from "@fenchem-lp/ui/tokens.stylex";
+import { breakpoints, colors, radii } from "@fenchem-lp/ui/tokens.stylex";
 import * as stylex from "@stylexjs/stylex";
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, m } from "motion/react";
@@ -170,7 +170,7 @@ const styles = stylex.create({
     height: 40,
     paddingInlineStart: 20,
     paddingInlineEnd: 16,
-    borderRadius: 999,
+    borderRadius: radii.full,
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: colors.brandBlue700,
